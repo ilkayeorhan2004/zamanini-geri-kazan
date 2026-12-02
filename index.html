@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAMANINI GERİ KAZAN! — Sosyal Medya Farkındalık Platformu</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            hacettepe: {
+              red: '#C8102E',
+              crimson: '#E11D48',
+              maroon: '#7A0C1E',
+              burgundy: '#4A040F',
+              blush: '#FFF1F2',
+              rose: '#FFE4E6',
+              ink: '#1E1417',
+              muted: '#5C4A50',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons (Standart & Güvenli Sürüm) -->
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+
+  <!-- QRCode.js (Güvenli Fallback Destekli) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    /* Genel sayfa ve dokunmatik iyileştirmeleri */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #FFF9FA;
+      color: #1E1417;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Yumuşak giriş animasyonu */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+
+    /* Hacettepe kurumsal gradyanlar */
+    .bg-hacettepe-hero {
+      background: linear-gradient(135deg, #4A040F 0%, #7A0C1E 52%, #C8102E 100%);
+    }
+
+    .bg-hacettepe-accent {
+      background: linear-gradient(135deg, #C8102E 0%, #9F1239 100%);
+    }
+
+    /* Özel kaydırma çubuğu */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF1F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1A3AB;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7A0C1E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-hacettepe-red selection:text-white">
+
+  <!-- ÜST GEZİNME ÇUBUĞU -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Marka / Ana Sayfa Butonu -->
+      <button
+        type="button"
+        onclick="navigateTo('welcome')"
+        class="flex items-center gap-2.5 text-left rounded-xl p-1.5 hover:bg-rose-50 transition group min-h-[44px]"
+        aria-label="Ana Sayfaya Dön"
+      >
+        <div class="w-9 h-9 rounded-xl bg-hacettepe-accent text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          <i data-lucide="clock-rewind" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-hacettepe-maroon leading-none">
+            ZAMANINI GERİ KAZAN!
+          </span>
+          <span class="hidden sm:block text-[11px] font-medium text-hacettepe-muted mt-0.5">
+            Sosyal medyada geçirdiğin zamanı fark et, hayatına yeniden zaman ayır.
+          </span>
+        </div>
+      </button>
+
+      <!-- Sağ Aksiyoner Butonlar -->
+      <nav class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="navigateTo('welcome')"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-hacettepe-muted hover:text-hacettepe-maroon hover:bg-rose-50 transition min-h-[40px]"
+        >
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Giriş</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openAdminView()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-rose-200 bg-rose-50/70 text-hacettepe-maroon hover:bg-hacettepe-maroon hover:text-white hover:border-hacettepe-maroon transition min-h-[42px]"
+        >
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Yönetici Paneli</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SAYFA İÇİ BİLDİRİM / MESAJ BANDI (alert() yerine) -->
+  <div id="toastBanner" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:max-w-md z-50 hidden">
+    <div id="toastCard" class="rounded-2xl px-4 py-3.5 shadow-xl border flex items-center justify-between gap-3 bg-hacettepe-maroon text-white border-rose-800">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <i id="toastIcon" data-lucide="info" class="w-4 h-4 shrink-0 text-rose-200"></i>
+        <span id="toastText">Bilgilendirme mesajı</span>
+      </div>
+      <button
+        type="button"
+        onclick="hideToast()"
+        class="p-1.5 rounded-lg hover:bg-white/15 transition shrink-0"
+        aria-label="Bildirimi Kapat"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- SAYFA 1: KARŞILAMA                                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-welcome" class="space-y-6 animate-fade-up">
+      <div class="bg-hacettepe-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <!-- Dekoratif arka plan halkaları -->
+        <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10"></div>
+        <div class="pointer-events-none absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-black/15"></div>
+
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-rose-50 mb-5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Üniversite Öğrencileri Dijital Farkındalık Çalışması</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.12] mb-4">
+            Günde kaç saatin sosyal medyada geçiyor?
+          </h1>
+
+          <p class="text-base sm:text-lg text-rose-100 leading-relaxed mb-7 max-w-xl">
+            Belki de farkında olmadığın kadar çok zaman harcıyorsun. 2 dakikada dijital alışkanlıklarını keşfet.
+          </p>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <button
+              type="button"
+              onclick="startSurvey()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white text-hacettepe-maroon font-extrabold text-base sm:text-lg shadow-lg hover:bg-rose-50 active:scale-[0.99] transition min-h-[54px]"
+            >
+              <span>Zamanımı Keşfet</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-rose-200/95 font-medium mt-4 flex items-center flex-wrap gap-2">
+            <span>Ücretsiz</span>
+            <span>•</span>
+            <span>Anonim</span>
+            <span>•</span>
+            <span>Yaklaşık 2 dakika</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Alt Bilgi & Mobil Erişim QR Kartları -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Nasıl Çalışır Kartı -->
+        <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-rose-50 text-hacettepe-red flex items-center justify-center mb-3">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-lg font-bold text-hacettepe-maroon mb-2">Yargılayıcı Olmayan Farkındalık</h2>
+            <p class="text-sm text-hacettepe-muted leading-relaxed">
+              Kendi verdiğin tahmini süreler üzerinden günlük, haftalık, aylık ve yıllık zaman karşılıklarını görür; istersen 7 günlük dengeli bir hedef oluşturabilirsin. Hesap açma veya kişisel bilgi paylaşımı gerekmez.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-rose-50 text-xs text-hacettepe-muted flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-hacettepe-red shrink-0"></i>
+            <span>Kayıt gerekmez • Ekran süresi verisi otomatik okunmaz</span>
+          </div>
+        </div>
+
+        <!-- QR Kod ile Paylaşım Kartı -->
+        <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+          <div class="shrink-0 p-3 bg-white rounded-2xl border-2 border-rose-100 shadow-inner flex items-center justify-center min-w-[132px] min-h-[132px]">
+            <div id="qrCodeContainer" class="flex items-center justify-center"></div>
+            <canvas id="qrFallbackCanvas" width="108" height="108" class="hidden"></canvas>
+          </div>
+          <div class="text-center sm:text-left space-y-2">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-hacettepe-red">
+              Kampüs &amp; Paylaşım QR
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-hacettepe-maroon">Telefonla Hemen Aç</h2>
+            <p class="text-xs sm:text-sm text-hacettepe-muted leading-relaxed">
+              Afişlerde veya sunumlarda bu QR kodu okutarak uygulamaya doğrudan erişebilirsin.
+            </p>
+            <button
+              type="button"
+              onclick="copyPageLink()"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-hacettepe-red hover:text-hacettepe-maroon py-1.5 transition"
+            >
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              <span>Sayfa Bağlantısını Kopyala</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SAYFA 2: KULLANIM ANKETİ (7 SORU + İLERLEME ÇUBUĞU)                   -->
+    <!-- ===================================================================== -->
+    <section id="view-survey" class="hidden space-y-6 animate-fade-up">
+      <!-- İlerleme Çubuğu Kartı -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-sm">
+        <div class="flex items-center justify-between gap-3 mb-2.5">
+          <span id="surveyStepLabel" class="text-xs sm:text-sm font-bold text-hacettepe-maroon">
+            Soru 1 / 7
+          </span>
+          <span id="surveyPercentLabel" class="text-xs sm:text-sm font-extrabold text-hacettepe-red">
+            14%
+          </span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-rose-100 overflow-hidden">
+          <div
+            id="surveyProgressBar"
+            class="h-full bg-hacettepe-accent rounded-full transition-all duration-300"
+            style="width: 14%;"
+          ></div>
+        </div>
+        <p class="text-[11px] sm:text-xs text-hacettepe-muted mt-2.5">
+          İsteğe bağlı soruları boş bırakabilir veya atlayabilirsin. Cevaplarını kaydetmeden anında sonuç alabilirsin.
+        </p>
+      </div>
+
+      <!-- Soru Kartı Alanı -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-md">
+        <div id="questionContainer"></div>
+
+        <!-- Alt Navigasyon Butonları -->
+        <div class="mt-8 pt-6 border-t border-rose-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            id="prevQuestionBtn"
+            onclick="prevQuestion()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-rose-200 text-hacettepe-maroon font-bold text-sm hover:bg-rose-50 transition min-h-[48px]"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Önceki Soru</span>
+          </button>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <button
+              type="button"
+              id="skipQuestionBtn"
+              onclick="skipOrNextQuestion()"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-2xl text-hacettepe-muted hover:text-hacettepe-maroon hover:bg-rose-50 font-semibold text-sm transition min-h-[48px]"
+            >
+              <span>Boş Bırak / Geç</span>
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+
+            <button
+              type="button"
+              id="nextQuestionBtn"
+              onclick="nextQuestion()"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-hacettepe-accent text-white font-extrabold text-sm sm:text-base shadow-md hover:opacity-95 active:scale-[0.99] transition min-h-[48px]"
+            >
+              <span id="nextQuestionBtnText">Sonraki Soru</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SAYFA 3: KİŞİSEL SONUÇ EKRANI                                         -->
+    <!-- ===================================================================== -->
+    <section id="view-results" class="hidden space-y-6 animate-fade-up">
+      <!-- Büyük Vurgu Kartı -->
+      <div class="bg-hacettepe-hero text-white rounded-3xl p-6 sm:p-9 shadow-xl text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide mb-3">
+          YILLIK ZAMAN KARŞILIĞI
+        </span>
+        <h2 id="yearlyDaysHeadline" class="text-2xl sm:text-4xl font-black tracking-tight leading-snug mb-2">
+          Bir yılda sosyal medyada yaklaşık 0 gün geçiriyorsun!
+        </h2>
+        <p id="dailyInputSummary" class="text-sm sm:text-base text-rose-100 max-w-xl mx-auto">
+          Tahmini günlük kullanım sürene göre hesaplanmıştır.
+        </p>
+      </div>
+
+      <!-- Süre Sayaçları Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-sm text-center">
+          <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted mb-1">Günlük Süre</span>
+          <span id="statDaily" class="block text-xl sm:text-2xl font-black text-hacettepe-red">0 dk</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-sm text-center">
+          <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted mb-1">Haftalık (×7)</span>
+          <span id="statWeekly" class="block text-xl sm:text-2xl font-black text-hacettepe-maroon">0 saat</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-sm text-center">
+          <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted mb-1">30 Günlük (×30)</span>
+          <span id="statMonthly" class="block text-xl sm:text-2xl font-black text-hacettepe-maroon">0 saat</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-sm text-center">
+          <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted mb-1">Yıllık (×365)</span>
+          <span id="statYearlyHours" class="block text-xl sm:text-2xl font-black text-hacettepe-maroon">0 saat</span>
+        </div>
+      </div>
+
+      <!-- Kişiselleştirilmiş Değerlendirme Kartı -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-rose-100 shadow-sm space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-hacettepe-red flex items-center justify-center">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-hacettepe-maroon">Sana Özel Farkındalık Değerlendirmesi</h3>
+        </div>
+
+        <div id="personalizedFeedbackList" class="space-y-3 text-sm sm:text-base text-hacettepe-ink leading-relaxed"></div>
+      </div>
+
+      <!-- Bilimsel ve Etik Not -->
+      <div class="bg-rose-50/90 border border-rose-200 rounded-3xl p-5 sm:p-6 space-y-2">
+        <div class="flex items-center gap-2 text-hacettepe-maroon font-bold text-sm">
+          <i data-lucide="scale" class="w-4 h-4 text-hacettepe-red shrink-0"></i>
+          <span>Bilimsel ve Etik Not</span>
+        </div>
+        <p class="text-xs sm:text-sm text-hacettepe-muted leading-relaxed">
+          Sosyal medya kullanım süresi tek başına bağımlılık tanısı koydurmaz; bu değerlendirme klinik bir tanı veya bağımlılık testi değildir. Projenin amacı üniversite öğrencilerinde zaman farkındalığını artırmak ve sağlıklı, dengeli dijital alışkanlıkları desteklemektir.
+        </p>
+      </div>
+
+      <!-- Alt Aksiyon Butonları -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('survey')"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-rose-200 bg-white text-hacettepe-maroon font-bold text-sm hover:bg-rose-50 transition min-h-[48px]"
+        >
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>Cevapları Düzenle</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateTo('reclaim')"
+          class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-hacettepe-accent text-white font-extrabold text-sm sm:text-base shadow-md hover:opacity-95 transition min-h-[50px]"
+        >
+          <span>Zamanını Yeniden Keşfet</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SAYFA 4: ZAMANINI YENİDEN KEŞFET                                      -->
+    <!-- ===================================================================== -->
+    <section id="view-reclaim" class="hidden space-y-6 animate-fade-up">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-hacettepe-red mb-3">
+          GERÇEKÇİ ZAMAN KAZANIM SENARYOLARI
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-hacettepe-maroon mb-2">
+          Zamanını Yeniden Keşfet
+        </h2>
+        <p id="reclaimIntroText" class="text-sm sm:text-base text-hacettepe-muted leading-relaxed">
+          Sosyal medya kullanımının tamamını tek bir alana taşımak yerine, günlük sürenden küçük bir bölümü seçtiğin alanlara ayırdığında yılda ne kadar zaman kazanabileceğini inceleyebilirsin.
+        </p>
+      </div>
+
+      <!-- 30 dk / 1 saat / 2 saat Senaryo Kartları -->
+      <div id="scenariosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <!-- Alternatif Aktivite Önerileri Kartı -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-rose-100 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-hacettepe-maroon">Alternatif Aktivite Alanları</h3>
+          <span id="preferredActivityBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-rose-100 text-hacettepe-maroon"></span>
+        </div>
+
+        <div id="activitiesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Alt Butonlar -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('results')"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-rose-200 bg-white text-hacettepe-maroon font-bold text-sm hover:bg-rose-50 transition min-h-[48px]"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Sonuçlara Dön</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateTo('goal')"
+          class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-hacettepe-accent text-white font-extrabold text-sm sm:text-base shadow-md hover:opacity-95 transition min-h-[50px]"
+        >
+          <span>Kendi Hedefini Belirle</span>
+          <i data-lucide="target" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SAYFA 5: KENDİ HEDEFİNİ BELİRLE & SONUÇ KARTI                         -->
+    <!-- ===================================================================== -->
+    <section id="view-goal" class="hidden space-y-6 animate-fade-up">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-6">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-hacettepe-red mb-2">
+            7 GÜNLÜK DİJİTAL DENGE PLANI
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-hacettepe-maroon">
+            Kendi Hedefini Belirle
+          </h2>
+          <p class="text-sm sm:text-base text-hacettepe-muted mt-1">
+            Önümüzdeki 7 gün için ulaşılabilir bir günlük azaltma miktarı seç.
+          </p>
+        </div>
+
+        <!-- Hedef Seçenekleri -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            type="button"
+            data-goal="15 dakika"
+            onclick="selectGoal('15 dakika')"
+            class="goal-option-btn p-4 rounded-2xl border-2 text-left transition min-h-[64px] border-rose-200 hover:border-hacettepe-red"
+          >
+            <span class="block text-base font-extrabold text-hacettepe-maroon">15 dakika</span>
+            <span class="block text-xs text-hacettepe-muted mt-0.5">Hafif ve başlangıç dostu</span>
+          </button>
+
+          <button
+            type="button"
+            data-goal="30 dakika"
+            onclick="selectGoal('30 dakika')"
+            class="goal-option-btn p-4 rounded-2xl border-2 text-left transition min-h-[64px] border-hacettepe-red bg-rose-50"
+          >
+            <span class="block text-base font-extrabold text-hacettepe-maroon">30 dakika</span>
+            <span class="block text-xs text-hacettepe-muted mt-0.5">Dengeli günlük adım</span>
+          </button>
+
+          <button
+            type="button"
+            data-goal="1 saat"
+            onclick="selectGoal('1 saat')"
+            class="goal-option-btn p-4 rounded-2xl border-2 text-left transition min-h-[64px] border-rose-200 hover:border-hacettepe-red"
+          >
+            <span class="block text-base font-extrabold text-hacettepe-maroon">1 saat</span>
+            <span class="block text-xs text-hacettepe-muted mt-0.5">Daha güçlü zaman kazanımı</span>
+          </button>
+        </div>
+
+        <!-- Hedef Metni Kutusu -->
+        <div class="rounded-2xl bg-hacettepe-hero text-white p-5 sm:p-6 shadow-md">
+          <p id="goalStatementText" class="text-base sm:text-xl font-bold leading-snug">
+            "Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı 30 dakika azaltmayı deneyeceğim."
+          </p>
+          <p id="goalWeeklyGainText" class="text-xs sm:text-sm text-rose-100 mt-2">
+            7 günde toplam 3 saat 30 dakika zaman kazanma potansiyeli.
+          </p>
+        </div>
+
+        <!-- Açık Rıza İle Anonim Katkı Kutusu -->
+        <div class="rounded-2xl bg-rose-50/80 border border-rose-200 p-4 sm:p-5">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="consentCheckbox"
+              onchange="handleConsentToggle()"
+              class="mt-1 w-5 h-5 rounded accent-[#C8102E] shrink-0 cursor-pointer"
+            />
+            <span class="text-xs sm:text-sm text-hacettepe-ink leading-relaxed">
+              <strong>Açık Rıza ile Anonim İstatistik Katkısı:</strong> Hiçbir ad, e-posta, IP veya kimlik bilgisi içermeyen anket yanıtlarımın ve seçtiğim hedefimin, yönetici panelinde anonim toplu istatistiklere dahil edilmesine onay veriyorum.
+            </span>
+          </label>
+          <p id="consentStatusBadge" class="text-xs font-semibold text-hacettepe-muted mt-2 pl-8">
+            Anonim istatistik kaydı şu an kapalı (isteğe bağlı).
+          </p>
+        </div>
+
+        <!-- PNG Sonuç Kartı Önizleme & Paylaşım -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-hacettepe-maroon">Paylaşılabilir Sonuç Kartı</h3>
+            <span class="text-xs text-hacettepe-muted">Yüksek çözünürlüklü PNG</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-rose-200 bg-rose-50/40 p-2 sm:p-3">
+            <canvas id="resultCardCanvas" width="1080" height="1080" class="w-full h-auto rounded-xl shadow-sm block"></canvas>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button
+              type="button"
+              onclick="downloadResultCardPNG()"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-hacettepe-accent text-white font-bold text-sm shadow hover:opacity-95 transition min-h-[48px]"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Sonuç Kartını PNG İndir</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="shareResultCard()"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border-2 border-hacettepe-maroon bg-white text-hacettepe-maroon font-bold text-sm hover:bg-rose-50 transition min-h-[48px]"
+            >
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>Hedefimi Paylaş</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Gezinme & Teste Yeniden Başla -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('reclaim')"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-rose-200 bg-white text-hacettepe-maroon font-bold text-sm hover:bg-rose-50 transition min-h-[48px]"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Önerilere Dön</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="restartTest()"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-hacettepe-maroon text-white font-extrabold text-sm hover:bg-hacettepe-burgundy transition min-h-[48px]"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Teste Yeniden Başla</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- YÖNETİCİ PANELİ (ŞİFRE: hctp2941)                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden space-y-6 animate-fade-up">
+      <!-- Giriş Ekranı -->
+      <div id="adminLoginBox" class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-md space-y-5">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-hacettepe-maroon flex items-center justify-center">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-hacettepe-maroon">Yönetici Paneli Girişi</h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1">
+            Açık rıza ile toplanan anonim toplu istatistiklere ve katılımcı kayıtlarına erişmek için yönetici şifresini girin.
+          </p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-hacettepe-maroon mb-1.5">
+              Yönetici Şifresi
+            </label>
+            <input
+              type="password"
+              id="adminPasswordInput"
+              required
+              autocomplete="current-password"
+              placeholder="Şifreyi girin"
+              class="w-full px-4 py-3 rounded-2xl border border-rose-200 focus:outline-none focus:border-hacettepe-red text-sm font-medium"
+            />
+            <p id="adminLoginError" class="hidden text-xs font-semibold text-hacettepe-red mt-1.5">
+              Hatalı yönetici şifresi. Lütfen tekrar deneyin.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-hacettepe-accent text-white font-extrabold text-sm shadow hover:opacity-95 transition min-h-[48px]"
+          >
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>Panele Giriş Yap</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Kimliği Doğrulanmış Yönetici İçeriği -->
+      <div id="adminDashboardBox" class="hidden space-y-6">
+        <!-- Üst Başlık ve İşlemler -->
+        <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-hacettepe-red mb-1">
+              ANONİM TOPLU VERİ ANALİZİ
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black text-hacettepe-maroon">Yönetici İstatistik Paneli</h2>
+            <p class="text-xs sm:text-sm text-hacettepe-muted">
+              Yalnızca açık rıza veren katılımcıların kimliksiz yanıtları gösterilir.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="toggleDeleteConfirm()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50 text-hacettepe-red font-bold text-xs sm:text-sm hover:bg-hacettepe-red hover:text-white transition min-h-[42px]"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span>Verileri Sil</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="logoutAdmin()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-200 text-hacettepe-maroon font-bold text-xs sm:text-sm hover:bg-rose-50 transition min-h-[42px]"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span>Çıkış</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Onay Kutusu (Veri Silme) -->
+        <div id="deleteConfirmBox" class="hidden bg-rose-50 border-2 border-hacettepe-red rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm text-hacettepe-maroon font-semibold">
+            Tüm anonim katılımcı kayıtları kalıcı olarak silinecek. Bu işlemi onaylıyor musunuz?
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="deleteAllAnonymousData()"
+              class="px-4 py-2 rounded-xl bg-hacettepe-red text-white font-bold text-xs hover:bg-hacettepe-maroon transition min-h-[38px]"
+            >
+              Evet, Tümünü Sil
+            </button>
+            <button
+              type="button"
+              onclick="toggleDeleteConfirm(false)"
+              class="px-4 py-2 rounded-xl bg-white border border-rose-200 text-hacettepe-muted font-bold text-xs hover:bg-rose-100/50 transition min-h-[38px]"
+            >
+              İptal
+            </button>
+          </div>
+        </div>
+
+        <!-- Özet KPI Kartları -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-rose-100 shadow-sm">
+            <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted">Rızalı Katılımcı Sayısı</span>
+            <span id="kpiParticipantCount" class="block text-2xl sm:text-3xl font-black text-hacettepe-maroon mt-1">0</span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-rose-100 shadow-sm">
+            <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted">Ortalama Günlük Süre</span>
+            <span id="kpiAvgDaily" class="block text-2xl sm:text-3xl font-black text-hacettepe-red mt-1">—</span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-rose-100 shadow-sm">
+            <span class="block text-xs font-bold uppercase tracking-wider text-hacettepe-muted">7 Günlük Hedef Belirleyen</span>
+            <span id="kpiGoalCount" class="block text-2xl sm:text-3xl font-black text-hacettepe-maroon mt-1">—</span>
+          </div>
+        </div>
+
+        <!-- Eşik Uyarısı (En az 3 katılımcı olmadan toplu grafik ve ortalama gizli) -->
+        <div id="thresholdNoticeCard" class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-200 shadow-sm text-center space-y-2">
+          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-hacettepe-red flex items-center justify-center mx-auto">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-hacettepe-maroon">Anonimlik Eşiği Henüz Tamamlanmadı</h3>
+          <p id="thresholdNoticeText" class="text-sm text-hacettepe-muted max-w-lg mx-auto">
+            Katılımcı gizliliğini korumak için genel ortalamalar ve soru bazlı dağılım grafikleri en az 3 açık rızalı katılımcı oluştuğunda gösterilir.
+          </p>
+        </div>
+
+        <!-- Google Anketler Tarzı Soru Bazlı Dağılım Grafikleri -->
+        <div id="questionChartsContainer" class="hidden space-y-4"></div>
+
+        <!-- Anonim Katılımcı #1, #2, #3... Listesi -->
+        <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-lg font-bold text-hacettepe-maroon">Anonim Katılımcı Kayıtları</h3>
+            <span class="text-xs text-hacettepe-muted">Kişisel veri içermez</span>
+          </div>
+          <div id="anonymousParticipantsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="border-t border-rose-100 bg-white py-6 px-4 sm:px-6 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-hacettepe-muted text-center sm:text-left">
+      <p>
+        <strong class="text-hacettepe-maroon">ZAMANINI GERİ KAZAN!</strong> • Sosyal medyada geçirdiğin zamanı fark et, hayatına yeniden zaman ayır.
+      </p>
+      <p>
+        Bilgilendirme ve farkındalık çalışmasıdır; tıbbi/klinik tanı niteliği taşımaz.
+      </p>
+    </div>
+  </footer>
+
+  <!-- UYGULAMA MANTIĞI -->
+  <script>
+    // =========================================================================
+    // SABİTLER VE DURUM YÖNETİMİ
+    // =========================================================================
+    const ADMIN_PASSWORD_HASH_TARGET = 'hctp2941';
+    const STORAGE_KEY_RECORDS = 'zgk_hacettepe_anonymous_records_v1';
+    const MIN_PARTICIPANTS_FOR_AGGREGATES = 3;
+
+    const APPS_LIST = [
+      'Instagram',
+      'TikTok',
+      'YouTube',
+      'X',
+      'Facebook',
+      'Snapchat',
+      'Diğer'
+    ];
+
+    const ACTIVITIES_LIST = [
+      {
+        id: 'Yürüyüş ve egzersiz',
+        label: 'Yürüyüş ve egzersiz',
+        reclaimLabel: 'yürüyüş ve egzersize',
+        tip: 'Kampüste veya açık havada kısa bir yürüyüş zihnini tazeler ve uyku kalitesini destekler.'
+      },
+      {
+        id: 'Ders ve kişisel gelişim',
+        label: 'Ders ve kişisel gelişim',
+        reclaimLabel: 'ders çalışma ve kişisel gelişime',
+        tip: 'Sınav dönemlerinde odaklanmış 25-30 dakikalık etüt blokları erteleme hissini azaltır.'
+      },
+      {
+        id: 'Arkadaşlar ve sosyal yaşam',
+        label: 'Arkadaşlar ve sosyal yaşam',
+        reclaimLabel: 'arkadaşlarla vakit geçirmeye',
+        tip: 'Yüz yüze sohbetler ve ortak kampüs molaları daha derin bağ kurmanı sağlar.'
+      },
+      {
+        id: 'Kitap ve hobiler',
+        label: 'Kitap ve hobiler',
+        reclaimLabel: 'kitap ve hobilerime',
+        tip: 'Akşam saatlerinde ekran yerine kitap veya üretken bir hobi seçmek zihni dinlendirir.'
+      }
+    ];
+
+    const state = {
+      currentView: 'welcome',
+      currentQuestionIndex: 0,
+      isAdminAuthenticated: false,
+      answers: {
+        hours: 2,
+        minutes: 30,
+        apps: [],
+        bedtimeUse: null,      // 'Her gece' | 'Bazen' | 'Hayır' | null
+        timeControl: null,     // 'Evet' | 'Bazen' | 'Hayır' | null
+        postponing: null,      // 'Evet' | 'Bazen' | 'Hayır' | null
+        checkUrge: null,       // 'Evet' | 'Bazen' | 'Hayır' | null
+        preferredActivity: null // null varsayılan: kullanıcı boş bırakabilir
+      },
+      selectedGoal: '30 dakika',
+      consentGiven: false,
+      lastSavedRecordId: null
+    };
+
+    // =========================================================================
+    // GÜVENLİ YARDIMCI FONKSİYONLAR
+    // =========================================================================
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        // İkon kütüphanesi yüklenemezse akışı kesme
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message, isError = false) {
+      try {
+        const banner = document.getElementById('toastBanner');
+        const card = document.getElementById('toastCard');
+        const text = document.getElementById('toastText');
+        const icon = document.getElementById('toastIcon');
+        if (!banner || !card || !text) return;
+
+        text.textContent = message;
+        if (isError) {
+          card.className = 'rounded-2xl px-4 py-3.5 shadow-xl border flex items-center justify-between gap-3 bg-hacettepe-red text-white border-red-900';
+          if (icon) icon.setAttribute('data-lucide', 'alert-circle');
+        } else {
+          card.className = 'rounded-2xl px-4 py-3.5 shadow-xl border flex items-center justify-between gap-3 bg-hacettepe-maroon text-white border-rose-800';
+          if (icon) icon.setAttribute('data-lucide', 'check-circle-2');
+        }
+
+        banner.classList.remove('hidden');
+        refreshIcons();
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, 3600);
+      } catch (_) {}
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function safeLoadRecords() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_RECORDS);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function safeSaveRecords(records) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function formatMinutesToReadable(totalMinutes) {
+      const mins = Math.max(0, Math.round(totalMinutes));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m} dakika`;
+      if (m === 0) return `${h} saat`;
+      return `${h} saat ${m} dk`;
+    }
+
+    function formatHoursDecimal(hoursVal) {
+      const rounded = Math.round(hoursVal * 10) / 10;
+      return `${rounded.toLocaleString('tr-TR')} saat`;
+    }
+
+    function getDailyMinutes() {
+      const h = Math.max(0, Math.min(24, Number(state.answers.hours) || 0));
+      const m = Math.max(0, Math.min(59, Number(state.answers.minutes) || 0));
+      return h * 60 + m;
+    }
+
+    // =========================================================================
+    // GÖRÜNÜM YÖNETİMİ
+    // =========================================================================
+    function navigateTo(viewName) {
+      const views = ['welcome', 'survey', 'results', 'reclaim', 'goal', 'admin'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      state.currentView = viewName;
+
+      if (viewName === 'survey') {
+        renderQuestion();
+      } else if (viewName === 'results') {
+        renderResults();
+      } else if (viewName === 'reclaim') {
+        renderReclaim();
+      } else if (viewName === 'goal') {
+        renderGoalPage();
+      } else if (viewName === 'admin') {
+        renderAdminView();
+      }
+
+      refreshIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSurvey() {
+      state.currentQuestionIndex = 0;
+      navigateTo('survey');
+    }
+
+    function restartTest() {
+      state.currentQuestionIndex = 0;
+      state.answers = {
+        hours: 2,
+        minutes: 30,
+        apps: [],
+        bedtimeUse: null,
+        timeControl: null,
+        postponing: null,
+        checkUrge: null,
+        preferredActivity: null
+      };
+      state.selectedGoal = '30 dakika';
+      state.consentGiven = false;
+      state.lastSavedRecordId = null;
+
+      const consentCb = document.getElementById('consentCheckbox');
+      if (consentCb) consentCb.checked = false;
+
+      showToast('Anket sıfırlandı. Yeni bir değerlendirmeye başlayabilirsin.');
+      navigateTo('welcome');
+    }
+
+    // =========================================================================
+    // QR KOD VE SAYFA PAYLAŞIMI
+    // =========================================================================
+    function renderQRCode() {
+      const container = document.getElementById('qrCodeContainer');
+      const fallbackCanvas = document.getElementById('qrFallbackCanvas');
+      if (!container) return;
+
+      const targetUrl = window.location.href || 'https://zamaninigerikazan.example.edu.tr';
+      container.innerHTML = '';
+
+      try {
+        if (typeof window.QRCode === 'function') {
+          new window.QRCode(container, {
+            text: targetUrl,
+            width: 108,
+            height: 108,
+            colorDark: '#7A0C1E',
+            colorLight: '#FFFFFF',
+            correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 1
+          });
+          return;
+        }
+      } catch (_) {}
+
+      // Fallback çizimi
+      if (fallbackCanvas && fallbackCanvas.getContext) {
+        fallbackCanvas.classList.remove('hidden');
+        const ctx = fallbackCanvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 108, 108);
+        ctx.fillStyle = '#7A0C1E';
+        ctx.fillRect(8, 8, 28, 28);
+        ctx.fillRect(72, 8, 28, 28);
+        ctx.fillRect(8, 72, 28, 28);
+        ctx.fillStyle = '#C8102E';
+        ctx.fillRect(46, 46, 16, 16);
+      }
+    }
+
+    function copyPageLink() {
+      const url = window.location.href || '';
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Sayfa bağlantısı panoya kopyalandı.');
+      } catch (_) {
+        showToast('Bağlantı: ' + url);
+      }
+    }
+
+    // =========================================================================
+    // SAYFA 2: 7 SORULUK ANKET MANTIĞI
+    // =========================================================================
+    function updateSurveyProgress() {
+      const total = 7;
+      const current = state.currentQuestionIndex + 1;
+      const pct = Math.round((current / total) * 100);
+
+      const stepLabel = document.getElementById('surveyStepLabel');
+      const pctLabel = document.getElementById('surveyPercentLabel');
+      const bar = document.getElementById('surveyProgressBar');
+      const prevBtn = document.getElementById('prevQuestionBtn');
+      const nextBtnText = document.getElementById('nextQuestionBtnText');
+
+      if (stepLabel) stepLabel.textContent = `Soru ${current} / ${total}`;
+      if (pctLabel) pctLabel.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      if (prevBtn) {
+        prevBtn.disabled = state.currentQuestionIndex === 0;
+        prevBtn.classList.toggle('opacity-40', state.currentQuestionIndex === 0);
+        prevBtn.classList.toggle('cursor-not-allowed', state.currentQuestionIndex === 0);
+      }
+
+      if (nextBtnText) {
+        nextBtnText.textContent = state.currentQuestionIndex === total - 1 ? 'Sonuçları Gör' : 'Sonraki Soru';
+      }
+    }
+
+    function renderSingleChoiceGroup(fieldName, options) {
+      const currentVal = state.answers[fieldName];
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+          ${options.map(opt => {
+            const isSelected = currentVal === opt;
+            return `
+              <button
+                type="button"
+                onclick="selectSingleOption('${fieldName}', '${opt.replace(/'/g, "\\'")}')"
+                class="p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base transition min-h-[56px] flex items-center justify-between gap-2 ${
+                  isSelected
+                    ? 'border-hacettepe-red bg-rose-50 text-hacettepe-maroon shadow-sm'
+                    : 'border-rose-200 bg-white text-hacettepe-ink hover:border-hacettepe-crimson/60 hover:bg-rose-50/40'
+                }"
+              >
+                <span>${opt}</span>
+                <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                  isSelected ? 'border-hacettepe-red bg-hacettepe-red' : 'border-rose-300'
+                }">
+                  ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                </span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderQuestion() {
+      const container = document.getElementById('questionContainer');
+      if (!container) return;
+
+      updateSurveyProgress();
+      const idx = state.currentQuestionIndex;
+      let html = '';
+
+      if (idx === 0) {
+        const hourOptions = Array.from({ length: 17 }, (_, i) => i); // 0..16 saat
+        const minuteOptions = [0, 15, 30, 45];
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">1. SORU • ZAMAN TAHMİNİ</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            Günde ortalama kaç saat sosyal medya kullanıyorsun?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            Saat ve dakika olarak yaklaşık süreni seçebilirsin.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100">
+              <label for="hourSelect" class="block text-xs font-bold uppercase tracking-wider text-hacettepe-maroon mb-2">
+                Saat
+              </label>
+              <select
+                id="hourSelect"
+                onchange="updateTimeSelection()"
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-rose-200 font-bold text-hacettepe-ink text-base focus:outline-none focus:border-hacettepe-red"
+              >
+                ${hourOptions.map(h => `
+                  <option value="${h}" ${Number(state.answers.hours) === h ? 'selected' : ''}>${h} saat</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100">
+              <label for="minuteSelect" class="block text-xs font-bold uppercase tracking-wider text-hacettepe-maroon mb-2">
+                Dakika
+              </label>
+              <select
+                id="minuteSelect"
+                onchange="updateTimeSelection()"
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-rose-200 font-bold text-hacettepe-ink text-base focus:outline-none focus:border-hacettepe-red"
+              >
+                ${minuteOptions.map(m => `
+                  <option value="${m}" ${Number(state.answers.minutes) === m ? 'selected' : ''}>${m} dakika</option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-2xl bg-white border border-rose-200 flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-semibold text-hacettepe-muted">Seçilen Günlük Süre:</span>
+            <span id="liveDailyPreview" class="text-base sm:text-lg font-black text-hacettepe-red">
+              ${formatMinutesToReadable(getDailyMinutes())}
+            </span>
+          </div>
+        `;
+      } else if (idx === 1) {
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">2. SORU • UYGULAMALAR (İSTEĞE BAĞLI)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            En çok hangi uygulamaları kullanıyorsun?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            Birden fazla seçim yapabilir veya boş bırakabilirsin.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
+            ${APPS_LIST.map(appName => {
+              const active = state.answers.apps.includes(appName);
+              return `
+                <button
+                  type="button"
+                  onclick="toggleAppSelection('${appName}')"
+                  class="p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm transition min-h-[54px] flex items-center justify-between gap-2 ${
+                    active
+                      ? 'border-hacettepe-red bg-rose-50 text-hacettepe-maroon shadow-sm'
+                      : 'border-rose-200 bg-white text-hacettepe-ink hover:border-hacettepe-crimson/60'
+                  }"
+                >
+                  <span>${appName}</span>
+                  <i data-lucide="${active ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${active ? 'text-hacettepe-red' : 'text-rose-300'}"></i>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (idx === 2) {
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">3. SORU • UYKU ÖNCESİ (İSTEĞE BAĞLI)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            Yatmadan önce sosyal medya kullanıyor musun?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            İstersen bir seçenek belirleyebilir veya boş bırakabilirsin.
+          </p>
+          ${renderSingleChoiceGroup('bedtimeUse', ['Her gece', 'Bazen', 'Hayır'])}
+        `;
+      } else if (idx === 3) {
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">4. SORU • ZAMAN FARKINDALIĞI (İSTEĞE BAĞLI)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            Sosyal medyada geçirdiğin zamanı kontrol edebiliyor musun?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            İstersen bir seçenek belirleyebilir veya boş bırakabilirsin.
+          </p>
+          ${renderSingleChoiceGroup('timeControl', ['Evet', 'Bazen', 'Hayır'])}
+        `;
+      } else if (idx === 4) {
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">5. SORU • GÜNLÜK DÜZEN (İSTEĞE BAĞLI)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            Sosyal medya nedeniyle derslerini, sorumluluklarını veya günlük işlerini ertelediğin oluyor mu?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            İstersen bir seçenek belirleyebilir veya boş bırakabilirsin.
+          </p>
+          ${renderSingleChoiceGroup('postponing', ['Evet', 'Bazen', 'Hayır'])}
+        `;
+      } else if (idx === 5) {
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">6. SORU • KONTROL İHTİYACI (İSTEĞE BAĞLI)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            Sosyal medya kullanmadığında telefonunu kontrol etme ihtiyacı hissediyor musun?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            İstersen bir seçenek belirleyebilir veya boş bırakabilirsin.
+          </p>
+          ${renderSingleChoiceGroup('checkUrge', ['Evet', 'Bazen', 'Hayır'])}
+        `;
+      } else if (idx === 6) {
+        const activityOptions = ACTIVITIES_LIST.map(a => a.id);
+        html = `
+          <span class="text-xs font-bold uppercase tracking-wider text-hacettepe-red">7. SORU • ZAMAN TERCİHİ (İSTEĞE BAĞLI)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-hacettepe-maroon mt-1">
+            Sosyal medyada geçirdiğin zamanı hangi aktiviteye ayırmak isterdin?
+          </h2>
+          <p class="text-xs sm:text-sm text-hacettepe-muted mt-1.5">
+            Varsayılan olarak boş bırakılmıştır; istersen bir alan seçebilir veya boş bırakarak devam edebilirsin.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+            ${activityOptions.map(opt => {
+              const isSelected = state.answers.preferredActivity === opt;
+              return `
+                <button
+                  type="button"
+                  onclick="togglePreferredActivity('${opt.replace(/'/g, "\\'")}')"
+                  class="p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base transition min-h-[56px] flex items-center justify-between gap-2 ${
+                    isSelected
+                      ? 'border-hacettepe-red bg-rose-50 text-hacettepe-maroon shadow-sm'
+                      : 'border-rose-200 bg-white text-hacettepe-ink hover:border-hacettepe-crimson/60'
+                  }"
+                >
+                  <span>${opt}</span>
+                  <i data-lucide="${isSelected ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${isSelected ? 'text-hacettepe-red' : 'text-rose-300'}"></i>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      refreshIcons();
+    }
+
+    function updateTimeSelection() {
+      const hEl = document.getElementById('hourSelect');
+      const mEl = document.getElementById('minuteSelect');
+      if (hEl) state.answers.hours = Number(hEl.value) || 0;
+      if (mEl) state.answers.minutes = Number(mEl.value) || 0;
+
+      const preview = document.getElementById('liveDailyPreview');
+      if (preview) {
+        preview.textContent = formatMinutesToReadable(getDailyMinutes());
+      }
+    }
+
+    function toggleAppSelection(appName) {
+      const idx = state.answers.apps.indexOf(appName);
+      if (idx >= 0) {
+        state.answers.apps.splice(idx, 1);
+      } else {
+        state.answers.apps.push(appName);
+      }
+      renderQuestion();
+    }
+
+    function selectSingleOption(fieldName, value) {
+      state.answers[fieldName] = value;
+      renderQuestion();
+    }
+
+    function togglePreferredActivity(activityName) {
+      if (state.answers.preferredActivity === activityName) {
+        state.answers.preferredActivity = null;
+      } else {
+        state.answers.preferredActivity = activityName;
+      }
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentQuestionIndex === 0) return;
+      if (state.currentQuestionIndex === 0) updateTimeSelection();
+      state.currentQuestionIndex -= 1;
+      renderQuestion();
+    }
+
+    function skipOrNextQuestion() {
+      if (state.currentQuestionIndex === 0) {
+        updateTimeSelection();
+      }
+      if (state.currentQuestionIndex < 6) {
+        state.currentQuestionIndex += 1;
+        renderQuestion();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentQuestionIndex === 0) {
+        updateTimeSelection();
+      }
+      if (state.currentQuestionIndex < 6) {
+        state.currentQuestionIndex += 1;
+        renderQuestion();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    // =========================================================================
+    // SAYFA 3: KİŞİSEL SONUÇ EKRANI
+    // =========================================================================
+    function animateValue(elementId, targetValue, formatterFn, durationMs = 650) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = targetValue * eased;
+        el.textContent = formatterFn(current);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = formatterFn(targetValue);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderResults() {
+      const dailyMins = getDailyMinutes();
+      const dailyHours = dailyMins / 60;
+      const weeklyHours = dailyHours * 7;
+      const monthlyHours = dailyHours * 30;
+      const yearlyHours = dailyHours * 365;
+      const yearlyDays = Math.round(yearlyHours / 24);
+
+      const headline = document.getElementById('yearlyDaysHeadline');
+      if (headline) {
+        headline.textContent = `Bir yılda sosyal medyada yaklaşık ${yearlyDays.toLocaleString('tr-TR')} gün geçiriyorsun!`;
+      }
+
+      const summary = document.getElementById('dailyInputSummary');
+      if (summary) {
+        const appsText = state.answers.apps.length > 0
+          ? `Öne çıkan uygulamalar: ${state.answers.apps.join(', ')}.`
+          : 'Uygulama seçimi boş bırakıldı.';
+        summary.textContent = `Günlük tahmini süren ${formatMinutesToReadable(dailyMins)}. ${appsText}`;
+      }
+
+      animateValue('statDaily', dailyMins, v => formatMinutesToReadable(v));
+      animateValue('statWeekly', weeklyHours, v => formatHoursDecimal(v));
+      animateValue('statMonthly', monthlyHours, v => formatHoursDecimal(v));
+      animateValue('statYearlyHours', yearlyHours, v => formatHoursDecimal(v));
+
+      // Kişiselleştirilmiş yargılayıcı olmayan bilgilendirme notları
+      const notes = [];
+
+      if (state.answers.bedtimeUse === 'Her gece') {
+        notes.push('Yatmadan önce her gece sosyal medyada vakit geçirmek uykuya geçiş süresini uzatabilir. Uyumadan 20-30 dakika önce ekranı kapatmak dinlenmene destek olabilir.');
+      } else if (state.answers.bedtimeUse === 'Bazen') {
+        notes.push('Uyumadan önce zaman zaman sosyal medyaya bakmak yaygın bir alışkanlıktır; yorgun hissettiğin gecelerde kısa bir mola uykunu daha verimli kılabilir.');
+      } else if (state.answers.bedtimeUse === 'Hayır') {
+        notes.push('Yatmadan önce sosyal medya kullanmama alışkanlığın, akşam saatlerinde zihninin toparlanmasına olumlu katkı sağlayabilir.');
+      }
+
+      if (state.answers.timeControl === 'Hayır') {
+        notes.push('Süreyi kontrol etmekte zorlanmak, kısa bir video veya akışın fark edilmeden uzamasından kaynaklanabilir. Başlamadan önce kısa bir süre sınırı koymak farkındalığı artırır.');
+      } else if (state.answers.timeControl === 'Bazen') {
+        notes.push('Zaman zaman sürenin planladığından fazla uzaması oldukça doğaldır. Zamanlayıcı kullanmak küçük farkındalık durakları oluşturmana yardımcı olur.');
+      } else if (state.answers.timeControl === 'Evet') {
+        notes.push('Sosyal medyada geçirdiğin zamanı kontrol edebildiğini belirtmen, mevcut alışkanlıklarını kendi temponda şekillendirebileceğin güçlü bir temel sunar.');
+      }
+
+      if (state.answers.postponing === 'Evet') {
+        notes.push('Ders veya günlük sorumlulukların zaman zaman ertelenmesi, yoğun dönemlerde zihinsel yükün birikmesine işaret edebilir. Önce küçük bir görevi tamamlamak ardından ekran molası vermek denge kurmayı kolaylaştırır.');
+      } else if (state.answers.postponing === 'Bazen') {
+        notes.push('Sorumlulukların ara sıra ertelenmesi üniversite hayatında sık karşılaşılan bir durumdur; görevleri küçük adımlara bölmek başlangıcı kolaylaştırır.');
+      }
+
+      if (state.answers.checkUrge === 'Evet' || state.answers.checkUrge === 'Bazen') {
+        notes.push('Boş anlarda telefonu kontrol etme isteği çoğu zaman otomatik bir alışkanlık döngüsüyle ilgilidir. Bildirimleri sadeleştirmek bu isteğin yoğunluğunu azaltabilir.');
+      }
+
+      if (notes.length === 0) {
+        notes.push('Kendi zaman alışkanlıklarını gözlemlemek için ilk adımı attın. İstersen sonraki sayfalarda günde küçük süreleri farklı alanlara ayırmanın yıllık karşılığını görebilirsin.');
+      }
+
+      const listEl = document.getElementById('personalizedFeedbackList');
+      if (listEl) {
+        listEl.innerHTML = notes.map(n => `
+          <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-100 flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-hacettepe-red mt-2 shrink-0"></span>
+            <p>${n}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // SAYFA 4: ZAMANINI YENİDEN KEŞFET
+    // =========================================================================
+    function renderReclaim() {
+      const preferred = state.answers.preferredActivity;
+      const activityObj = ACTIVITIES_LIST.find(a => a.id === preferred) || null;
+
+      const badge = document.getElementById('preferredActivityBadge');
+      if (badge) {
+        badge.textContent = activityObj
+          ? `Seçilen Alan: ${activityObj.label}`
+          : 'Tercih: Genel Alternatifler';
+      }
+
+      const scenariosGrid = document.getElementById('scenariosGrid');
+      if (scenariosGrid) {
+        const scenarios = [
+          { label: 'Günde 30 dakika', dailyHours: 0.5, yearlyHours: 182.5 },
+          { label: 'Günde 1 saat', dailyHours: 1, yearlyHours: 365 },
+          { label: 'Günde 2 saat', dailyHours: 2, yearlyHours: 730 }
+        ];
+
+        scenariosGrid.innerHTML = scenarios.map(sc => {
+          const targetPhrase = activityObj ? activityObj.reclaimLabel : 'farklı bir aktiviteye';
+          const yearlyFormatted = sc.yearlyHours % 1 === 0
+            ? `${sc.yearlyHours.toLocaleString('tr-TR')} saat`
+            : `${sc.yearlyHours.toLocaleString('tr-TR')} saat`;
+
+          return `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-hacettepe-red mb-2">
+                  ${sc.label}
+                </span>
+                <p class="text-sm sm:text-base font-bold text-hacettepe-maroon leading-snug">
+                  ${sc.label}ni ${targetPhrase} ayırsaydın yılda ${yearlyFormatted} kazanabilirdin.
+                </p>
+              </div>
+              <p class="text-xs text-hacettepe-muted border-t border-rose-50 pt-3">
+                Tüm kullanımını tek bir alana aktarmak yerine yalnızca bu kadarlık bölümü değerlendirmen yeterlidir.
+              </p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const activitiesList = document.getElementById('activitiesList');
+      if (activitiesList) {
+        activitiesList.innerHTML = ACTIVITIES_LIST.map(act => {
+          const isChosen = preferred === act.id;
+          return `
+            <div class="p-4 rounded-2xl border ${
+              isChosen ? 'border-hacettepe-red bg-rose-50/80' : 'border-rose-100 bg-rose-50/30'
+            }">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h4 class="font-bold text-sm sm:text-base text-hacettepe-maroon">${act.label}</h4>
+                ${isChosen ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-hacettepe-red text-white">Senin Seçimin</span>' : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-hacettepe-muted leading-relaxed">${act.tip}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // SAYFA 5: KENDİ HEDEFİNİ BELİRLE, CANVAS PNG KART & RIZA KAYDI
+    // =========================================================================
+    function getGoalWeeklyMinutes(goalStr) {
+      if (goalStr === '15 dakika') return 15 * 7; // 105 dk
+      if (goalStr === '1 saat') return 60 * 7;    // 420 dk
+      return 30 * 7;                              // 210 dk (30 dakika)
+    }
+
+    function selectGoal(goalValue) {
+      state.selectedGoal = goalValue;
+
+      document.querySelectorAll('.goal-option-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-goal') === goalValue;
+        btn.className = `goal-option-btn p-4 rounded-2xl border-2 text-left transition min-h-[64px] ${
+          isMatch
+            ? 'border-hacettepe-red bg-rose-50 shadow-sm'
+            : 'border-rose-200 hover:border-hacettepe-red'
+        }`;
+      });
+
+      renderGoalPage();
+      if (state.consentGiven) {
+        syncConsentRecord();
+      }
+    }
+
+    function renderGoalPage() {
+      const statementEl = document.getElementById('goalStatementText');
+      const gainEl = document.getElementById('goalWeeklyGainText');
+
+      if (statementEl) {
+        statementEl.textContent = `"Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı ${state.selectedGoal} azaltmayı deneyeceğim."`;
+      }
+
+      if (gainEl) {
+        const weeklyMins = getGoalWeeklyMinutes(state.selectedGoal);
+        gainEl.textContent = `7 günde toplam ${formatMinutesToReadable(weeklyMins)} zaman kazanma hedefi.`;
+      }
+
+      const consentCb = document.getElementById('consentCheckbox');
+      if (consentCb) consentCb.checked = state.consentGiven;
+      updateConsentBadge();
+
+      drawResultCardCanvas();
+    }
+
+    function handleConsentToggle() {
+      const cb = document.getElementById('consentCheckbox');
+      state.consentGiven = Boolean(cb && cb.checked);
+
+      if (state.consentGiven) {
+        syncConsentRecord();
+        showToast('Anonim verin açık rızanla kaydedildi.');
+      } else {
+        removeConsentRecordIfExists();
+        showToast('Anonim istatistik kaydı kapatıldı.');
+      }
+      updateConsentBadge();
+    }
+
+    function updateConsentBadge() {
+      const badge = document.getElementById('consentStatusBadge');
+      if (!badge) return;
+      if (state.consentGiven) {
+        badge.textContent = 'Açık rızan ile anonim kaydın aktif (kimlik bilgisi tutulmaz).';
+        badge.className = 'text-xs font-bold text-hacettepe-red mt-2 pl-8';
+      } else {
+        badge.textContent = 'Anonim istatistik kaydı şu an kapalı (isteğe bağlı).';
+        badge.className = 'text-xs font-semibold text-hacettepe-muted mt-2 pl-8';
+      }
+    }
+
+    function buildAnonymousPayload() {
+      return {
+        id: state.lastSavedRecordId || ('anon_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        createdAt: new Date().toISOString(),
+        dailyMinutes: getDailyMinutes(),
+        apps: [...state.answers.apps],
+        bedtimeUse: state.answers.bedtimeUse,
+        timeControl: state.answers.timeControl,
+        postponing: state.answers.postponing,
+        checkUrge: state.answers.checkUrge,
+        preferredActivity: state.answers.preferredActivity,
+        goal: state.selectedGoal
+      };
+    }
+
+    function syncConsentRecord() {
+      const records = safeLoadRecords();
+      const payload = buildAnonymousPayload();
+      state.lastSavedRecordId = payload.id;
+
+      const existingIdx = records.findIndex(r => r.id === payload.id);
+      if (existingIdx >= 0) {
+        records[existingIdx] = payload;
+      } else {
+        records.push(payload);
+      }
+      safeSaveRecords(records);
+    }
+
+    function removeConsentRecordIfExists() {
+      if (!state.lastSavedRecordId) return;
+      const records = safeLoadRecords().filter(r => r.id !== state.lastSavedRecordId);
+      safeSaveRecords(records);
+      state.lastSavedRecordId = null;
+    }
+
+    // Yüksek Çözünürlüklü PNG Sonuç Kartı Çizimi (Hacettepe Kırmızı / Bordo / Beyaz)
+    function drawResultCardCanvas() {
+      const canvas = document.getElementById('resultCardCanvas');
+      if (!canvas || !canvas.getContext) return;
+
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Arka plan gradyanı (Koyu Bordo -> Kırmızı)
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#4A040F');
+      grad.addColorStop(0.55, '#7A0C1E');
+      grad.addColorStop(1, '#C8102E');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Dekoratif daireler
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.beginPath();
+      ctx.arc(w - 110, 120, 220, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.beginPath();
+      ctx.arc(120, h - 100, 240, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dış beyaz ince çerçeve
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, w - 72, h - 72);
+
+      // Üst rozet
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.fillRect(84, 88, 390, 46);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText('ZAMANINI GERİ KAZAN! • 7 GÜNLÜK HEDEF', 102, 118);
+
+      // Ana başlık
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 54px Inter, sans-serif';
+      ctx.fillText('Dijital Denge Hedefim', 84, 210);
+
+      // Beyaz ana hedef kartı
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(84, 255, w - 168, 290);
+
+      ctx.fillStyle = '#7A0C1E';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.fillText('ÖNÜMÜZDEKİ 7 GÜN BOYUNCA', 124, 312);
+
+      ctx.fillStyle = '#C8102E';
+      ctx.font = '900 56px Inter, sans-serif';
+      ctx.fillText(`${state.selectedGoal} Azaltma`, 124, 385);
+
+      ctx.fillStyle = '#1E1417';
+      ctx.font = '600 26px Inter, sans-serif';
+      const quote = `“Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı ${state.selectedGoal} azaltmayı deneyeceğim.”`;
+      wrapCanvasText(ctx, quote, 124, 442, w - 248, 36);
+
+      // Alt metrik kutuları
+      const dailyMins = getDailyMinutes();
+      const yearlyDays = Math.round(((dailyMins / 60) * 365) / 24);
+      const weeklyGainStr = formatMinutesToReadable(getGoalWeeklyMinutes(state.selectedGoal));
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fillRect(84, 585, (w - 192) / 2, 185);
+      ctx.fillRect(84 + (w - 192) / 2 + 24, 585, (w - 192) / 2, 185);
+
+      ctx.fillStyle = '#FFE4E6';
+      ctx.font = '700 20px Inter, sans-serif';
+      ctx.fillText('Mevcut Günlük Süre', 112, 635);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 38px Inter, sans-serif';
+      ctx.fillText(formatMinutesToReadable(dailyMins), 112, 692);
+      ctx.fillStyle = '#FFE4E6';
+      ctx.font = '500 20px Inter, sans-serif';
+      ctx.fillText(`Yıllık karşılık: ~${yearlyDays} gün`, 112, 738);
+
+      const rightBoxX = 84 + (w - 192) / 2 + 24;
+      ctx.fillStyle = '#FFE4E6';
+      ctx.font = '700 20px Inter, sans-serif';
+      ctx.fillText('7 Günlük Kazanç', rightBoxX + 28, 635);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 38px Inter, sans-serif';
+      ctx.fillText(weeklyGainStr, rightBoxX + 28, 692);
+      ctx.fillStyle = '#FFE4E6';
+      ctx.font = '500 20px Inter, sans-serif';
+      ctx.fillText(state.answers.preferredActivity || 'Kendi alanıma zaman', rightBoxX + 28, 738);
+
+      // Alt slogan ve etik not
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 24px Inter, sans-serif';
+      ctx.fillText('Sosyal medyada geçirdiğin zamanı fark et, hayatına yeniden zaman ayır.', 84, 855);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.font = '500 18px Inter, sans-serif';
+      ctx.fillText('Farkındalık ve sağlıklı dijital alışkanlık çalışması • Klinik tanı niteliği taşımaz.', 84, 905);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[i] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+    }
+
+    function downloadResultCardPNG() {
+      drawResultCardCanvas();
+      const canvas = document.getElementById('resultCardCanvas');
+      if (!canvas) return;
+
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'zamanini-geri-kazan-hedef-kartim.png';
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Sonuç kartı PNG olarak indirildi.');
+      } catch (_) {
+        showToast('PNG indirme sırasında bir sorun oluştu.', true);
+      }
+    }
+
+    async function shareResultCard() {
+      drawResultCardCanvas();
+      const canvas = document.getElementById('resultCardCanvas');
+      const shareText = `Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı ${state.selectedGoal} azaltmayı deneyeceğim. #ZamanınıGeriKazan`;
+
+      try {
+        if (navigator.share && canvas && canvas.toBlob) {
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          if (blob) {
+            const file = new File([blob], 'zamanini-geri-kazan.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: 'ZAMANINI GERİ KAZAN!',
+                text: shareText,
+                files: [file]
+              });
+              showToast('Hedef kartın paylaşıldı.');
+              return;
+            }
+          }
+          await navigator.share({
+            title: 'ZAMANINI GERİ KAZAN!',
+            text: shareText
+          });
+          showToast('Hedefin paylaşıldı.');
+          return;
+        }
+      } catch (_) {}
+
+      // Fallback: metni panoya kopyala
+      try {
+        const temp = document.createElement('input');
+        temp.value = shareText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Paylaşım metni kopyalandı; indirilen PNG kartla paylaşabilirsin.');
+      } catch (_) {
+        showToast('PNG kartı indirip dilediğin platformda paylaşabilirsin.');
+      }
+    }
+
+    // =========================================================================
+    // YÖNETİCİ PANELİ (ŞİFRE: hctp2941, EŞİK KORUMALI GRAFİKLER, KATILIMCI #1...)
+    // =========================================================================
+    function openAdminView() {
+      navigateTo('admin');
+    }
+
+    function renderAdminView() {
+      const loginBox = document.getElementById('adminLoginBox');
+      const dashBox = document.getElementById('adminDashboardBox');
+      const errEl = document.getElementById('adminLoginError');
+      const passInput = document.getElementById('adminPasswordInput');
+
+      if (errEl) errEl.classList.add('hidden');
+      if (passInput) passInput.value = '';
+
+      if (state.isAdminAuthenticated) {
+        if (loginBox) loginBox.classList.add('hidden');
+        if (dashBox) dashBox.classList.remove('hidden');
+        renderAdminAnalytics();
+      } else {
+        if (loginBox) loginBox.classList.remove('hidden');
+        if (dashBox) dashBox.classList.add('hidden');
+      }
+      refreshIcons();
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const passInput = document.getElementById('adminPasswordInput');
+      const errEl = document.getElementById('adminLoginError');
+      const entered = passInput ? passInput.value.trim() : '';
+
+      if (entered === ADMIN_PASSWORD_HASH_TARGET) {
+        state.isAdminAuthenticated = true;
+        if (errEl) errEl.classList.add('hidden');
+        showToast('Yönetici paneline giriş yapıldı.');
+        renderAdminView();
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+        showToast('Yönetici şifresi hatalı.', true);
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdminAuthenticated = false;
+      toggleDeleteConfirm(false);
+      showToast('Yönetici oturumu kapatıldı.');
+      renderAdminView();
+    }
+
+    function toggleDeleteConfirm(forceState) {
+      const box = document.getElementById('deleteConfirmBox');
+      if (!box) return;
+      if (typeof forceState === 'boolean') {
+        box.classList.toggle('hidden', !forceState);
+      } else {
+        box.classList.toggle('hidden');
+      }
+    }
+
+    function deleteAllAnonymousData() {
+      safeSaveRecords([]);
+      state.lastSavedRecordId = null;
+      toggleDeleteConfirm(false);
+      showToast('Tüm anonim katılımcı verileri silindi.');
+      renderAdminAnalytics();
+    }
+
+    function renderAdminAnalytics() {
+      const records = safeLoadRecords();
+      const count = records.length;
+
+      const kpiCount = document.getElementById('kpiParticipantCount');
+      const kpiAvg = document.getElementById('kpiAvgDaily');
+      const kpiGoal = document.getElementById('kpiGoalCount');
+      const thresholdCard = document.getElementById('thresholdNoticeCard');
+      const thresholdText = document.getElementById('thresholdNoticeText');
+      const chartsContainer = document.getElementById('questionChartsContainer');
+
+      if (kpiCount) kpiCount.textContent = String(count);
+
+      const hasEnoughForAggregates = count >= MIN_PARTICIPANTS_FOR_AGGREGATES;
+
+      if (!hasEnoughForAggregates) {
+        if (kpiAvg) kpiAvg.textContent = '—';
+        if (kpiGoal) kpiGoal.textContent = '—';
+        if (thresholdCard) thresholdCard.classList.remove('hidden');
+        if (thresholdText) {
+          thresholdText.textContent = `Anonimlik eşiği en az ${MIN_PARTICIPANTS_FOR_AGGREGATES} katılımcıdır. Şu an ${count} açık rızalı katılımcı bulunuyor; en az ${MIN_PARTICIPANTS_FOR_AGGREGATES} katılımcıya ulaşıldığında ortalama süre ve soru bazlı grafikler açılacaktır.`;
+        }
+        if (chartsContainer) {
+          chartsContainer.classList.add('hidden');
+          chartsContainer.innerHTML = '';
+        }
+      } else {
+        const totalMins = records.reduce((acc, r) => acc + (Number(r.dailyMinutes) || 0), 0);
+        const avgMins = totalMins / count;
+        const goalSetCount = records.filter(r => Boolean(r.goal)).length;
+
+        if (kpiAvg) kpiAvg.textContent = formatMinutesToReadable(avgMins);
+        if (kpiGoal) kpiGoal.textContent = `${goalSetCount} / ${count}`;
+        if (thresholdCard) thresholdCard.classList.add('hidden');
+        if (chartsContainer) {
+          chartsContainer.classList.remove('hidden');
+          chartsContainer.innerHTML = buildGoogleFormsStyleCharts(records);
+        }
+      }
+
+      renderAnonymousParticipantsList(records);
+      refreshIcons();
+    }
+
+    function buildDistributionCard(questionTitle, optionCounts, totalResponses) {
+      const rowsHtml = optionCounts.map(item => {
+        const pct = totalResponses > 0 ? Math.round((item.count / totalResponses) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+              <span class="text-hacettepe-ink">${item.label}</span>
+              <span class="text-hacettepe-maroon font-bold">${item.count} kişi (%${pct})</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-rose-100 overflow-hidden">
+              <div
+                class="h-full bg-hacettepe-accent rounded-full transition-all duration-500"
+                style="width: ${pct}%;"
+              ></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-rose-50 pb-3">
+            <h4 class="text-sm sm:text-base font-extrabold text-hacettepe-maroon">${questionTitle}</h4>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-hacettepe-red shrink-0">
+              ${totalResponses} yanıt
+            </span>
+          </div>
+          <div class="space-y-3">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildGoogleFormsStyleCharts(records) {
+      const n = records.length;
+
+      // 1. Günlük Süre Aralıkları
+      const timeBuckets = [
+        { label: '1 saatten az', count: 0 },
+        { label: '1 – 2 saat arası', count: 0 },
+        { label: '2 – 4 saat arası', count: 0 },
+        { label: '4 saat ve üzeri', count: 0 }
+      ];
+      records.forEach(r => {
+        const h = (Number(r.dailyMinutes) || 0) / 60;
+        if (h < 1) timeBuckets[0].count += 1;
+        else if (h < 2) timeBuckets[1].count += 1;
+        else if (h <= 4) timeBuckets[2].count += 1;
+        else timeBuckets[3].count += 1;
+      });
+
+      // 2. Uygulamalar (Çoklu seçim)
+      const appCountsMap = {};
+      APPS_LIST.forEach(a => { appCountsMap[a] = 0; });
+      records.forEach(r => {
+        if (Array.isArray(r.apps)) {
+          r.apps.forEach(app => {
+            if (Object.prototype.hasOwnProperty.call(appCountsMap, app)) {
+              appCountsMap[app] += 1;
+            }
+          });
+        }
+      });
+      const appItems = APPS_LIST.map(a => ({ label: a, count: appCountsMap[a] }));
+
+      // 3. Yatmadan önce kullanım
+      const bedtimeOptions = ['Her gece', 'Bazen', 'Hayır', 'Boş Bırakıldı'].map(lbl => ({
+        label: lbl,
+        count: records.filter(r => (r.bedtimeUse || 'Boş Bırakıldı') === lbl).length
+      }));
+
+      // 4. Zamanı kontrol etme
+      const controlOptions = ['Evet', 'Bazen', 'Hayır', 'Boş Bırakıldı'].map(lbl => ({
+        label: lbl,
+        count: records.filter(r => (r.timeControl || 'Boş Bırakıldı') === lbl).length
+      }));
+
+      // 5. Erteleme durumu
+      const postponeOptions = ['Evet', 'Bazen', 'Hayır', 'Boş Bırakıldı'].map(lbl => ({
+        label: lbl,
+        count: records.filter(r => (r.postponing || 'Boş Bırakıldı') === lbl).length
+      }));
+
+      // 6. Telefon kontrol isteği
+      const urgeOptions = ['Evet', 'Bazen', 'Hayır', 'Boş Bırakıldı'].map(lbl => ({
+        label: lbl,
+        count: records.filter(r => (r.checkUrge || 'Boş Bırakıldı') === lbl).length
+      }));
+
+      // 7. Tercih edilen aktivite
+      const actOptions = [...ACTIVITIES_LIST.map(a => a.id), 'Boş Bırakıldı'].map(lbl => ({
+        label: lbl,
+        count: records.filter(r => (r.preferredActivity || 'Boş Bırakıldı') === lbl).length
+      }));
+
+      // 8. 7 Günlük Hedef Seçimi
+      const goalOptions = ['15 dakika', '30 dakika', '1 saat'].map(lbl => ({
+        label: lbl,
+        count: records.filter(r => r.goal === lbl).length
+      }));
+
+      return [
+        buildDistributionCard('1. Günde ortalama kaç saat sosyal medya kullanıyorsun?', timeBuckets, n),
+        buildDistributionCard('2. En çok hangi uygulamaları kullanıyorsun?', appItems, n),
+        buildDistributionCard('3. Yatmadan önce sosyal medya kullanıyor musun?', bedtimeOptions, n),
+        buildDistributionCard('4. Sosyal medyada geçirdiğin zamanı kontrol edebiliyor musun?', controlOptions, n),
+        buildDistributionCard('5. Sosyal medya nedeniyle derslerini, sorumluluklarını veya günlük işlerini ertelediğin oluyor mu?', postponeOptions, n),
+        buildDistributionCard('6. Sosyal medya kullanmadığında telefonunu kontrol etme ihtiyacı hissediyor musun?', urgeOptions, n),
+        buildDistributionCard('7. Sosyal medyada geçirdiğin zamanı hangi aktiviteye ayırmak isterdin?', actOptions, n),
+        buildDistributionCard('7 Günlük Hedef Tercihi', goalOptions, n)
+      ].join('');
+    }
+
+    function renderAnonymousParticipantsList(records) {
+      const container = document.getElementById('anonymousParticipantsList');
+      if (!container) return;
+
+      if (records.length === 0) {
+        container.innerHTML = `
+          <p class="text-xs sm:text-sm text-hacettepe-muted py-4 text-center">
+            Henüz açık rıza ile kaydedilmiş anonim katılımcı bulunmuyor.
+          </p>
+        `;
+        return;
+      }
+
+      container.innerHTML = records.map((rec, index) => {
+        const participantNum = index + 1;
+        const appsText = Array.isArray(rec.apps) && rec.apps.length > 0 ? rec.apps.join(', ') : 'Belirtilmedi';
+        const dateStr = rec.createdAt ? new Date(rec.createdAt).toLocaleString('tr-TR') : '';
+
+        return `
+          <div class="p-4 rounded-2xl border border-rose-100 bg-rose-50/40 space-y-2">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-hacettepe-maroon">
+                <span class="w-6 h-6 rounded-full bg-hacettepe-accent text-white text-xs flex items-center justify-center">
+                  ${participantNum}
+                </span>
+                <span>Katılımcı #${participantNum}</span>
+              </span>
+              <span class="text-[11px] text-hacettepe-muted">${dateStr}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-hacettepe-ink pt-1">
+              <div><strong class="text-hacettepe-maroon">Günlük Süre:</strong> ${formatMinutesToReadable(rec.dailyMinutes || 0)}</div>
+              <div><strong class="text-hacettepe-maroon">Uygulamalar:</strong> ${appsText}</div>
+              <div><strong class="text-hacettepe-maroon">Hedef:</strong> ${rec.goal || 'Belirtilmedi'}</div>
+              <div><strong class="text-hacettepe-maroon">Yatmadan Önce:</strong> ${rec.bedtimeUse || 'Boş'}</div>
+              <div><strong class="text-hacettepe-maroon">Zaman Kontrolü:</strong> ${rec.timeControl || 'Boş'}</div>
+              <div><strong class="text-hacettepe-maroon">Erteleme:</strong> ${rec.postponing || 'Boş'}</div>
+              <div><strong class="text-hacettepe-maroon">Kontrol İsteği:</strong> ${rec.checkUrge || 'Boş'}</div>
+              <div class="sm:col-span-2"><strong class="text-hacettepe-maroon">Aktivite Tercihi:</strong> ${rec.preferredActivity || 'Boş'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // BAŞLANGIÇ YÜKLEMESİ
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQRCode();
+      drawResultCardCanvas();
+      navigateTo('welcome');
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
