@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAMANINI GERİ KAZAN! | Dijital Farkındalık ve Zaman Yönetimi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            huRed: '#C8102E',
+            huDark: '#7A0A1C',
+            huDeep: '#4A0410',
+            huSoft: '#FFF5F6',
+            huBorder: '#F5D0D6',
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(122, 10, 28, 0.08)',
+            'card': '0 4px 20px -2px rgba(24, 24, 27, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+      color: #18181B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-ring {
+      animation: pulseRing 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 0.45; }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C8102E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-huRed selection:text-white">
+
+  <!-- ÜST GEZİNTİ ÇUBUĞU -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/80">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Logo / Proje Adı -->
+      <button onclick="navigateTo('landing')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-huRed to-huDark text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <i data-lucide="hourglass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="block font-extrabold text-sm sm:text-base tracking-tight text-zinc-900 leading-none">ZAMANINI GERİ KAZAN!</span>
+          <span class="block text-[11px] font-medium text-huRed mt-0.5">Dijital Denge & Farkındalık</span>
+        </div>
+      </button>
+
+      <!-- Sağ Aksiyon Butonları -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openBreathingModal()" title="30 Saniyelik Odak Molası" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-huSoft text-huRed hover:bg-red-100 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="wind" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Odak Molası</span>
+        </button>
+        <button onclick="openQrModal()" title="Kampüs Paylaşım QR Kodu" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:bg-zinc-200 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">QR Kod</span>
+        </button>
+        <button onclick="openAdminModal()" title="Proje Yöneticisi Paneli" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-zinc-900 text-white hover:bg-huDark transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Yönetici</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main id="app-container" class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ==================== SAYFA 1: KARŞILAMA ==================== -->
+    <section id="view-landing" class="fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-zinc-100 relative overflow-hidden">
+        <!-- Dekoratif Arka Plan Vurgusu -->
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-huRed/5 pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-huDark/5 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-6 text-center sm:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-huSoft border border-huBorder text-huRed text-xs font-bold tracking-wide">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Akışa Kapılma, Kendi Rotanı Çiz!</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 tracking-tight leading-[1.15]">
+            Günde kaç saatin <span class="text-huRed">sosyal medyada</span> geçiyor?
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+            Belki de farkında olmadığın kadar çok zaman harcıyorsun. 2 dakikada dijital alışkanlıklarını keşfet; sosyal medyada geçirdiğin zamanı fark et, hayatına yeniden zaman ayır.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center gap-4">
+            <button onclick="startSurvey()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-huRed to-huDark hover:from-huDark hover:to-huDeep text-white font-bold text-base sm:text-lg shadow-lg shadow-red-900/20 flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
+              <span>Zamanımı Keşfet</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+
+            <button onclick="openInfoDrawer()" class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="book-open" class="w-4 h-4 text-huRed"></i>
+              <span>Proje & Etik İlkeler</span>
+            </button>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-medium text-zinc-500">
+            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-huRed"></i> Ücretsiz</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="user-x" class="w-4 h-4 text-huRed"></i> %100 Anonim</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-huRed"></i> Yaklaşık 2 dakika</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Bilgi Kartları -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-zinc-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-huSoft text-huRed flex items-center justify-center mb-3">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-zinc-900 text-sm">Hesaplama</h3>
+          <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Günlük kullanımının haftalık, aylık ve yıllık karşılığını saniyeler içinde gör.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-zinc-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-huSoft text-huRed flex items-center justify-center mb-3">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-zinc-900 text-sm">Alternatif Senaryolar</h3>
+          <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Tüm süreni sıfırlamadan, günde sadece 30-60 dakika kazanarak neler yapabileceğini keşfet.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-zinc-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-huSoft text-huRed flex items-center justify-center mb-3">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-zinc-900 text-sm">7 Günlük Denge Planı</h3>
+          <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Kendi hızına uygun hedefini seç, 7 günlük takip kartını oluştur ve paylaş.</p>
+        </div>
+      </div>
+
+      <!-- OTOMATİK DEĞİŞEN 55 SOSYAL OKURYAZARLIK & DİJİTAL FARKINDALIK BİLGİ KARTI -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-huBorder shadow-soft relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-huRed text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="lightbulb" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-none">Dijital Farkındalık Kazan</h3>
+              <span id="literacy-category-badge" class="inline-block text-[11px] font-bold text-huRed mt-1">Algoritma Okuryazarlığı</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span id="literacy-counter" class="text-xs font-extrabold text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-lg mr-1">1 / 55</span>
+            <button onclick="prevLiteracyCard()" title="Önceki Kart" class="p-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition-colors">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleLiteracyAutoplay()" id="btn-literacy-play" title="Otomatik Geçişi Duraklat / Başlat" class="p-2 rounded-xl bg-huSoft hover:bg-red-100 text-huRed transition-colors">
+              <i data-lucide="pause" class="w-4 h-4"></i>
+            </button>
+            <button onclick="nextLiteracyCard()" title="Sonraki Kart" class="p-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition-colors">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kart İçeriği -->
+        <div id="literacy-card-body" class="p-5 rounded-2xl bg-gradient-to-br from-huSoft/80 via-white to-zinc-50 border border-zinc-200/80 min-h-[128px] flex flex-col justify-center transition-opacity duration-300">
+          <h4 id="literacy-card-title" class="font-black text-base sm:text-lg text-zinc-900 mb-1.5">
+            Sonsuz Kaydırma (Infinite Scroll) Nasıl Çalışır?
+          </h4>
+          <p id="literacy-card-text" class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            Sayfa sonu olmayan akış tasarımları, beynin durma sinyali üretmesini geciktirir. Bilinçli bir zaman sınırı koymak kontrolü yeniden sana verir.
+          </p>
+        </div>
+
+        <!-- Otomatik Geçiş Süre Çubuğu -->
+        <div class="mt-3 w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden">
+          <div id="literacy-progress-bar" class="h-full bg-huRed rounded-full transition-all duration-100" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SAYFA 2: KULLANIM ANKETİ ==================== -->
+    <section id="view-survey" class="hidden fade-in">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-zinc-100">
+        <!-- Üst İlerleme Çubuğu -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-bold text-zinc-500 mb-2">
+            <span id="survey-step-label" class="text-huRed">SORU 1 / 7</span>
+            <span id="survey-percent-label">%14</span>
+          </div>
+          <div class="w-full h-2.5 bg-zinc-100 rounded-full overflow-hidden">
+            <div id="survey-progress-bar" class="h-full bg-gradient-to-r from-huRed to-huDark rounded-full transition-all duration-300" style="width: 14%"></div>
+          </div>
+        </div>
+
+        <!-- Soru İçeriği Dinamik Alanı -->
+        <div id="survey-question-container" class="min-h-[260px] flex flex-col justify-between">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+
+        <!-- Alt Navigasyon Butonları -->
+        <div class="mt-8 pt-5 border-t border-zinc-100 flex items-center justify-between gap-3">
+          <button id="btn-prev-step" onclick="prevStep()" class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-sm flex items-center gap-2 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Geri</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-skip-step" onclick="skipStep()" class="hidden px-4 py-3 rounded-xl text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 font-medium text-xs sm:text-sm transition-colors">
+              Boş Bırak
+            </button>
+            <button id="btn-next-step" onclick="nextStep()" class="px-6 py-3 rounded-xl bg-huRed hover:bg-huDark text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-red-900/15 transition-all">
+              <span id="btn-next-text">Devam Et</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SAYFA 3: KİŞİSEL SONUÇ EKRANI ==================== -->
+    <section id="view-results" class="hidden fade-in space-y-6">
+      <!-- Ana Vurgu Kartı -->
+      <div class="bg-gradient-to-br from-huDark via-huRed to-red-700 rounded-3xl p-6 sm:p-9 text-white shadow-soft relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-56 h-56 bg-white/5 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="relative z-10 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+            <span>KİŞİSEL ZAMAN ANALİZİN</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+            Bir yılda sosyal medyada yaklaşık <span id="res-yearly-days-hero" class="underline decoration-white/60 decoration-4 underline-offset-4">0 gün</span> geçiriyorsun!
+          </h2>
+
+          <p class="text-sm sm:text-base text-red-100 max-w-2xl leading-relaxed">
+            Günde ortalama <strong id="res-daily-text" class="text-white">0 saat</strong> sosyal medya kullanımın, yıl boyunca kesintisiz <strong id="res-yearly-hours-text" class="text-white">0 saate</strong> denk geliyor.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4'lü Zaman Kırılımı Kartları -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-zinc-100 shadow-card">
+          <span class="text-xs font-semibold text-zinc-400 uppercase">Günlük</span>
+          <div id="stat-daily" class="text-xl sm:text-2xl font-black text-zinc-900 mt-1">0 sa</div>
+          <span class="text-[11px] text-zinc-500 mt-1 block">Ortalama süre</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-zinc-100 shadow-card">
+          <span class="text-xs font-semibold text-zinc-400 uppercase">Haftalık</span>
+          <div id="stat-weekly" class="text-xl sm:text-2xl font-black text-zinc-900 mt-1">0 sa</div>
+          <span class="text-[11px] text-zinc-500 mt-1 block">7 günlük toplam</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-zinc-100 shadow-card">
+          <span class="text-xs font-semibold text-zinc-400 uppercase">30 Günlük</span>
+          <div id="stat-monthly" class="text-xl sm:text-2xl font-black text-huRed mt-1">0 sa</div>
+          <span class="text-[11px] text-zinc-500 mt-1 block">1 aylık birikim</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-zinc-100 shadow-card">
+          <span class="text-xs font-semibold text-zinc-400 uppercase">Yıllık</span>
+          <div id="stat-yearly" class="text-xl sm:text-2xl font-black text-huDark mt-1">0 sa</div>
+          <span id="stat-yearly-days-sub" class="text-[11px] font-semibold text-huRed mt-1 block">≈ 0 tam gün</span>
+        </div>
+      </div>
+
+      <!-- Kişiselleştirilmiş Değerlendirme Kartları -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-zinc-100 shadow-card space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-huSoft text-huRed flex items-center justify-center">
+            <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-zinc-900 text-base">FARKINDA OL</h3>
+            <p class="text-xs text-zinc-500">Verdiğin yanıtlara göre oluşturulan yargılayıcı olmayan geri bildirimler</p>
+          </div>
+        </div>
+
+        <div id="personalized-insights" class="space-y-3">
+          <!-- JS tarafından dinamik doldurulacak -->
+        </div>
+
+        <!-- Kampüs Kıyaslama Kartı (Eğer açık rızalı katılımcı >= 3 ise görünür) -->
+        <div id="campus-benchmark-box" class="hidden mt-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs sm:text-sm text-zinc-700 leading-relaxed" id="campus-benchmark-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilimsel ve Etik Uyarı Notu -->
+      <div class="rounded-2xl bg-amber-50/90 border border-amber-200/80 p-4 sm:p-5 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+        <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+          <strong>Bilimsel ve Etik Not:</strong> Sosyal medya kullanım süresi tek başına klinik bir tanı veya bağımlılık ölçütü değildir. Bu değerlendirme tıbbi tanı koymaz; amacı yalnızca dijital alışkanlıklarına dair farkındalık kazandırmak ve sağlıklı zaman yönetimini desteklemektir.
+        </p>
+      </div>
+
+      <!-- Sonraki Adım Butonu -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+        <button onclick="navigateTo('survey')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="edit-3" class="w-4 h-4"></i>
+          <span>Yanıtlarımı Düzenle</span>
+        </button>
+
+        <button onclick="navigateTo('discover')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-huRed hover:bg-huDark text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-red-900/15 transition-all">
+          <span>Zamanını Yeniden Keşfet</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SAYFA 4: ZAMANINI YENİDEN KEŞFET ==================== -->
+    <section id="view-discover" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-100 shadow-soft space-y-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-huSoft text-huRed text-xs font-bold mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>GERÇEKÇİ KAZANIM SENARYOLARI</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-zinc-900">Sosyal medyayı tamamen bırakman gerekmiyor</h2>
+          <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
+            Günlük kullanımının yalnızca küçük bir bölümünü sevdiğin bir aktiviteye ayırdığında yılda ne kadar zaman kazanabileceğini incele:
+          </p>
+        </div>
+
+        <!-- Seçilen Tercih Edilen Aktivite Özel Öneri Kutusu -->
+        <div id="preferred-activity-banner" class="rounded-2xl bg-gradient-to-r from-huSoft to-white border border-huBorder p-5">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+
+        <!-- Senaryo Seçici Sekmeler (30 dk / 1 saat / 2 saat) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2.5">Günlük Azaltma Senaryosu Seç:</label>
+          <div class="grid grid-cols-3 gap-2.5" id="scenario-tabs">
+            <button onclick="selectScenario(30)" data-mins="30" class="scenario-btn py-3.5 px-3 rounded-2xl border-2 border-zinc-200 font-bold text-sm text-zinc-700 hover:border-huRed transition-all">
+              Günde 30 dk
+            </button>
+            <button onclick="selectScenario(60)" data-mins="60" class="scenario-btn py-3.5 px-3 rounded-2xl border-2 border-huRed bg-huSoft font-bold text-sm text-huRed transition-all">
+              Günde 1 saat
+            </button>
+            <button onclick="selectScenario(120)" data-mins="120" class="scenario-btn py-3.5 px-3 rounded-2xl border-2 border-zinc-200 font-bold text-sm text-zinc-700 hover:border-huRed transition-all">
+              Günde 2 saat
+            </button>
+          </div>
+          <p id="scenario-warning" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3">
+            Not: Seçtiğin azaltma miktarı mevcut günlük kullanım sürene yakın veya üzerinde olduğu için, senaryo mevcut kullanım sürenle sınırlandırılarak hesaplandı.
+          </p>
+        </div>
+
+        <!-- Yıllık Kazanç Özeti -->
+        <div class="rounded-2xl bg-zinc-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold text-zinc-400 uppercase">Yıllık Kazanılan Süre</span>
+            <div class="text-2xl sm:text-3xl font-black text-white mt-0.5">
+              Yılda <span id="scenario-yearly-hours" class="text-huRed">365 saat</span> kazanabilirsin!
+            </div>
+            <p id="scenario-yearly-sub" class="text-xs text-zinc-300 mt-1">Bu süre yaklaşık 15.2 tam güne eşittir.</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-huRed/20 text-huRed flex items-center justify-center shrink-0">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <!-- 4 Alternatif Aktivite Karşılığı -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="alternative-activities-grid">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+      </div>
+
+      <!-- Alt Butonlar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button onclick="navigateTo('results')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Sonuçlara Dön</span>
+        </button>
+
+        <button onclick="navigateTo('goal')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-huRed hover:bg-huDark text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-red-900/15 transition-all">
+          <span>Kendi Hedefini Belirle</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SAYFA 5: KENDİ HEDEFİNİ BELİRLE ==================== -->
+    <section id="view-goal" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-100 shadow-soft space-y-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-huSoft text-huRed text-xs font-bold mb-2">
+            <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+            <span>7 GÜNLÜK DİJİTAL DENGE MEYDAN OKUMASI</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-zinc-900">Kendine uygulanabilir bir hedef seç</h2>
+          <p class="text-sm text-zinc-600 mt-1">Küçük ama sürdürülebilir adımlar kalıcı alışkanlık oluşturur.</p>
+        </div>
+
+        <!-- Hedef Seçenekleri -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="goal-options">
+          <button onclick="selectGoal(15)" data-goal="15" class="goal-btn p-4 rounded-2xl border-2 border-zinc-200 text-left hover:border-huRed transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-lg text-zinc-900">15 Dakika</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Başlangıç</span>
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Haftada 1 saat 45 dk kazanç</p>
+          </button>
+
+          <button onclick="selectGoal(30)" data-goal="30" class="goal-btn p-4 rounded-2xl border-2 border-huRed bg-huSoft text-left transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-lg text-huRed">30 Dakika</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-huRed text-white">Önerilen</span>
+            </div>
+            <p class="text-xs text-zinc-600 mt-1">Haftada 3.5 saat kazanç</p>
+          </button>
+
+          <button onclick="selectGoal(60)" data-goal="60" class="goal-btn p-4 rounded-2xl border-2 border-zinc-200 text-left hover:border-huRed transition-all">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-lg text-zinc-900">1 Saat</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 text-zinc-700">Kararlı</span>
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Haftada 7 saat kazanç</p>
+          </button>
+        </div>
+
+        <!-- Taahhüt Kartı -->
+        <div class="rounded-2xl bg-gradient-to-br from-huDark to-huRed p-6 text-white shadow-md space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-200">KİŞİSEL TAAHHÜT KARTIN</span>
+            <i data-lucide="shield-check" class="w-5 h-5 text-red-200"></i>
+          </div>
+          <p id="goal-statement-text" class="text-lg sm:text-xl font-extrabold leading-snug">
+            "Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı 30 dakika azaltmayı deneyeceğim."
+          </p>
+          <div class="pt-2 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-red-100">
+            <span>Odak Alanı: <strong id="goal-focus-label" class="text-white">Genel Dijital Denge</strong></span>
+            <span>Haftalık Kazanç: <strong id="goal-weekly-gain" class="text-white">3.5 saat</strong></span>
+          </div>
+        </div>
+
+        <!-- İnteraktif 7 Günlük Takip Çizelgesi -->
+        <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-zinc-900 flex items-center gap-1.5">
+                <i data-lucide="calendar-check-2" class="w-4 h-4 text-huRed"></i>
+                <span>7 Günlük İlerleme Takipçisi</span>
+              </h3>
+              <p class="text-xs text-zinc-500">Hedefine ulaştığın her gün kutucuğa dokunarak işaretle</p>
+            </div>
+            <span id="tracker-badge" class="px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-extrabold text-huRed">0 / 7 Gün</span>
+          </div>
+
+          <div class="grid grid-cols-7 gap-2 pt-1" id="seven-day-tracker">
+            <!-- JS ile 7 gün oluşturulacak -->
+          </div>
+        </div>
+
+        <!-- Açık Rıza ile Anonim Veri Katkısı Kutusu -->
+        <div id="consent-box" class="rounded-2xl border border-zinc-200 p-4 sm:p-5 bg-white space-y-3">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="consent-checkbox" class="mt-1 w-5 h-5 rounded accent-huRed cursor-pointer" />
+            <div class="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+              <strong class="text-zinc-900">Anonim İstatistik Katkısı (İsteğe Bağlı):</strong> Adım, e-posta adresim veya cihaz kimliğim toplanmadan; yalnızca anket yanıtlarımın ve seçtiğim hedefin <em>Zamanını Geri Kazan!</em> sosyal sorumluluk projesi toplu istatistiklerine anonim olarak eklenmesine açık rıza veriyorum.
+            </div>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-2 pl-8">
+            <button id="btn-submit-anonymous" onclick="submitAnonymousContribution()" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-huDark text-white font-semibold text-xs flex items-center gap-2 transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Anonim Verimi Projeye Ekle</span>
+            </button>
+            <span id="consent-status-msg" class="text-xs font-medium text-zinc-500"></span>
+          </div>
+        </div>
+
+        <!-- PNG İndirme / Paylaşım / Tekrar Başla Aksiyonları -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <button onclick="downloadResultCard()" class="py-3.5 px-4 rounded-2xl bg-huRed hover:bg-huDark text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-red-900/15 transition-all">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Sonuç Kartını İndir (PNG)</span>
+          </button>
+
+          <button onclick="shareResultCard()" class="py-3.5 px-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>Kartı Paylaş</span>
+          </button>
+
+          <button onclick="restartTest()" class="py-3.5 px-4 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Tekrar Teste Başla</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gizli Yüksek Çözünürlüklü PNG Kart Canvas (1080x1080) -->
+      <canvas id="share-canvas" width="1080" height="1080" class="hidden"></canvas>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="border-t border-zinc-200/80 bg-white mt-10">
+    <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-zinc-800">ZAMANINI GERİ KAZAN! — Sosyal Sorumluluk & Dijital Farkındalık Projesi</p>
+        <p class="mt-0.5">Kişisel veri toplamaz • Klinik tanı koymaz • Tamamen ücretsiz ve anonimdir.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openInfoDrawer()" class="hover:text-huRed font-semibold transition-colors">Bilimsel & Etik İlkeler</button>
+        <button onclick="openQrModal()" class="hover:text-huRed font-semibold transition-colors">Kampüs QR Kodu</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: 30 SANİYELİK ODAK / NEFES MOLASI ==================== -->
+  <div id="modal-breathing" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-huRed">DİJİTAL DÜRTÜ FRENİ</span>
+        <button onclick="closeBreathingModal()" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xl font-black text-zinc-900">Telefonu eline almadan önce 30 saniye dur</h3>
+        <p class="text-xs text-zinc-500">Otomatik kaydırma refleksini kırmak için nefes ritmine odaklan.</p>
+      </div>
+
+      <div class="py-4 flex flex-col items-center justify-center">
+        <div class="w-36 h-36 rounded-full bg-huSoft border-4 border-huRed/30 flex items-center justify-center pulse-ring">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-huRed to-huDark text-white flex flex-col items-center justify-center shadow-lg">
+            <span id="breath-timer" class="text-2xl font-black">30</span>
+            <span class="text-[10px] uppercase tracking-wider">saniye</span>
+          </div>
+        </div>
+        <p id="breath-instruction" class="mt-4 text-sm font-bold text-huDark">Derin bir nefes al ve ekranı kapatmayı düşün...</p>
+      </div>
+
+      <button onclick="closeBreathingModal()" class="w-full py-3.5 rounded-2xl bg-zinc-900 hover:bg-huDark text-white font-bold text-sm transition-colors">
+        Hazırım, Geri Dön
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: QR KOD PAYLAŞIM ==================== -->
+  <div id="modal-qr" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 text-center space-y-5 shadow-2xl fade-in">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-huRed">KAMPÜS PAYLAŞIM BAĞLANTISI</span>
+        <button onclick="closeQrModal()" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-black text-zinc-900">Arkadaşlarınla Paylaş</h3>
+        <p class="text-xs text-zinc-500 mt-1">Kameranı okutarak 2 dakikalık testi hemen başlatabilirsin.</p>
+      </div>
+
+      <div class="flex justify-center p-4 bg-huSoft rounded-2xl border border-huBorder">
+        <div id="qrcode-container" class="bg-white p-3 rounded-xl shadow-sm"></div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input id="share-url-input" type="text" readonly class="w-full px-3 py-2.5 rounded-xl bg-zinc-100 text-xs text-zinc-700 font-medium focus:outline-none" />
+        <button onclick="copyShareUrl()" class="px-4 py-2.5 rounded-xl bg-huRed hover:bg-huDark text-white text-xs font-bold shrink-0 transition-colors">
+          Kopyala
+        </button>
+      </div>
+      <p id="copy-feedback" class="text-xs font-semibold text-emerald-600 h-4"></p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: BİLİMSEL & ETİK İLKELER ==================== -->
+  <div id="modal-info" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl max-h-[88vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-huRed">PROJE METODOLOJİSİ VE ETİK</span>
+        <button onclick="closeInfoDrawer()" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <h3 class="text-xl font-black text-zinc-900">Bilimsel ve Etik Yaklaşımımız</h3>
+
+      <div class="space-y-3 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-huSoft border border-huBorder">
+          <strong class="text-huDark block mb-1">1. Klinik Tanı Değildir</strong>
+          Sosyal medya kullanım süresi tek başına psikolojik veya klinik bir bağımlılık tanısı koydurmaz. Bu araç yalnızca kişisel zaman farkındalığı yaratmak amacıyla tasarlanmıştır.
+        </div>
+        <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
+          <strong class="text-zinc-900 block mb-1">2. Yargılamayan ve Güçlendirici Dil</strong>
+          Dijital araçlar modern üniversite yaşamının bir parçasıdır. Amacımız yasaklamak veya korkutmak değil, bilinçli zaman tercihleri yapabilmeni desteklemektir.
+        </div>
+        <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
+          <strong class="text-zinc-900 block mb-1">3. Gizlilik ve Açık Rıza İlkesi</strong>
+          Telefon ekran süresi verilerine otomatik erişim yapılmaz; tüm bilgiler senin beyanına dayanır. Açık rıza kutucuğunu işaretlemediğin sürece hiçbir yanıt veritabanına kaydedilmez.
+        </div>
+      </div>
+
+      <button onclick="closeInfoDrawer()" class="w-full py-3.5 rounded-2xl bg-huRed hover:bg-huDark text-white font-bold text-sm transition-colors">
+        Anladım
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: YÖNETİCİ GİRİŞİ VE ANALİZ PANELİ ==================== -->
+  <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <!-- Panel Üst Başlık -->
+      <div class="px-6 py-4 bg-zinc-900 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shield-check" class="w-5 h-5 text-huRed"></i>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base">Proje Yöneticisi — Anonim Veri & Analiz Paneli</h3>
+            <p id="db-connection-badge" class="text-[11px] text-zinc-400">Bağlantı kontrol ediliyor...</p>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-white/10 text-zinc-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Şifre Giriş Ekranı -->
+      <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto w-full text-center space-y-5 my-auto">
+        <div class="w-14 h-14 rounded-2xl bg-huSoft text-huRed flex items-center justify-center mx-auto">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <h4 class="text-xl font-black text-zinc-900">Yönetici Doğrulaması</h4>
+          <p class="text-xs text-zinc-500 mt-1">Anonim toplu istatistiklere ve katılımcı analizlerine erişmek için proje şifresini girin.</p>
+        </div>
+        <div class="space-y-3">
+          <input id="admin-password-input" type="password" placeholder="Yönetici şifresi" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-4 py-3.5 rounded-2xl border border-zinc-300 text-center font-bold tracking-widest focus:outline-none focus:border-huRed" />
+          <p id="admin-login-error" class="text-xs font-semibold text-huRed h-4"></p>
+          <button onclick="verifyAdminPassword()" class="w-full py-3.5 rounded-2xl bg-huRed hover:bg-huDark text-white font-bold text-sm transition-colors">
+            Panele Giriş Yap
+          </button>
+        </div>
+      </div>
+
+      <!-- Yönetici Dashboard İçeriği -->
+      <div id="admin-dashboard-view" class="hidden flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+        <!-- Üst Özet Kartları -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-huSoft border border-huBorder">
+            <span class="text-[11px] font-bold text-huDark uppercase">Toplam Katılımcı</span>
+            <div id="adm-total-count" class="text-2xl font-black text-huRed mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
+            <span class="text-[11px] font-bold text-zinc-500 uppercase">Ort. Günlük Süre</span>
+            <div id="adm-avg-daily" class="text-2xl font-black text-zinc-900 mt-1">0 sa</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
+            <span class="text-[11px] font-bold text-zinc-500 uppercase">Hedef Belirleyen</span>
+            <div id="adm-goal-count" class="text-2xl font-black text-zinc-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
+            <span class="text-[11px] font-bold text-zinc-500 uppercase">Ort. Yıllık Gün</span>
+            <div id="adm-avg-yearly-days" class="text-2xl font-black text-zinc-900 mt-1">0 gün</div>
+          </div>
+        </div>
+
+        <!-- Sekme Geçişi ve Dışa Aktarma / Silme Butonları -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-3">
+          <div class="flex items-center gap-2">
+            <button onclick="switchAdminTab('charts')" id="tab-btn-charts" class="px-4 py-2 rounded-xl bg-huRed text-white font-bold text-xs transition-colors">
+              Genel İstatistik Grafikleri
+            </button>
+            <button onclick="switchAdminTab('participants')" id="tab-btn-participants" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 font-bold text-xs hover:bg-zinc-200 transition-colors">
+              Anonim Katılımcı Listesi
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="exportAdminCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+              <span>CSV İndir</span>
+            </button>
+            <button onclick="requestClearAllData()" class="px-3.5 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-huDark font-bold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Verileri Sil</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Eşik Uyarısı (En az 3 katılımcı koruması) -->
+        <div id="admin-threshold-warning" class="hidden p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-2">
+          <i data-lucide="shield-alert" class="w-8 h-8 text-amber-600 mx-auto"></i>
+          <h4 class="font-bold text-amber-900 text-sm">Anonimlik Eşiği Henüz Dolmadı</h4>
+          <p class="text-xs text-amber-800 max-w-md mx-auto leading-relaxed">
+            Katılımcı gizliliğini korumak amacıyla toplu grafikler ve bireysel yanıt dökümleri en az <strong>3 açık rızalı katılımcı</strong> verisi oluştuğunda görüntülenir. (Mevcut: <span id="threshold-current-count">0</span> / 3)
+          </p>
+        </div>
+
+        <!-- Sekme 1: Google Anketler Tarzı Soru Bazlı Grafikler -->
+        <div id="admin-tab-charts" class="space-y-5">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+
+        <!-- Sekme 2: Anonim Katılımcı #1, #2, #3... Listesi -->
+        <div id="admin-tab-participants" class="hidden space-y-3">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÖZEL BİLDİRİM / ONAY KUTUSU (alert / confirm yerine) -->
+  <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-zinc-900 text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium fade-in">
+    <i data-lucide="check-circle" class="w-5 h-5 text-huRed shrink-0"></i>
+    <span id="toast-message">İşlem tamamlandı.</span>
+  </div>
+
+  <div id="confirm-dialog" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-huRed flex items-center justify-center mx-auto">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h4 class="text-lg font-black text-zinc-900">Tüm Veriler Silinsin mi?</h4>
+      <p class="text-xs text-zinc-600 leading-relaxed">
+        Bu işlem Firebase Firestore veritabanındaki tüm anonim katılımcı kayıtlarını kalıcı olarak temizler.
+      </p>
+      <div class="flex items-center gap-2 pt-2">
+        <button onclick="closeConfirmDialog()" class="flex-1 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold text-xs">Vazgeç</button>
+        <button onclick="executeClearAllData()" class="flex-1 py-3 rounded-xl bg-huRed hover:bg-huDark text-white font-bold text-xs">Evet, Tümünü Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE FIRESTORE MODÜLER SDK SERVİSİ (YALNIZCA FIRESTORE) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase Console proje yapılandırması (yalnızca bulut Firestore kullanılır)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCiC-YHg-7V9ppB5G25Q9LoDtb8jsbUxfA",
+      authDomain: "bagim-9d8ee.firebaseapp.com",
+      databaseURL: "https://bagim-9d8ee-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "bagim-9d8ee",
+      storageBucket: "bagim-9d8ee.firebasestorage.app",
+      messagingSenderId: "253108340779",
+      appId: "1:253108340779:web:4064dcb08ad9891a5a826e",
+      measurementId: "G-58PLN9C045"
+    };
+
+    let db = null;
+    let responsesCol = null;
+    let isFirebaseReady = false;
+
+    try {
+      if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        responsesCol = collection(db, "responses");
+        isFirebaseReady = true;
+      }
+    } catch (err) {
+      console.error("Firebase Firestore başlatılamadı:", err);
+      isFirebaseReady = false;
+    }
+
+    function ensureReady() {
+      if (!isFirebaseReady || !responsesCol || !db) {
+        throw new Error("Firebase Firestore bağlantısı hazır değil.");
+      }
+    }
+
+    // Yerel depolama kullanılmayan, yalnızca Firebase Firestore ile çalışan depolama servisi
+    window.StorageService = {
+      isCloudActive() {
+        return isFirebaseReady;
+      },
+      async saveResponse(payload) {
+        ensureReady();
+        const record = {
+          ...payload,
+          createdAt: Date.now()
+        };
+        await addDoc(responsesCol, record);
+        return { ok: true, mode: "cloud" };
+      },
+      async fetchAll() {
+        ensureReady();
+        const q = query(responsesCol, orderBy("createdAt", "asc"));
+        const snap = await getDocs(q);
+        return snap.docs.map((d, idx) => ({
+          id: d.id,
+          participantNumber: idx + 1,
+          ...d.data()
+        }));
+      },
+      async clearAll() {
+        ensureReady();
+        const snap = await getDocs(responsesCol);
+        await Promise.all(snap.docs.map(item => deleteDoc(doc(db, "responses", item.id))));
+      }
+    };
+  </script>
+
+  <!-- ==================== ANA UYGULAMA MANTIĞI ==================== -->
+  <script>
+    // Güvenli ikon yenileme fonksiyonu
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+    }
+
+    // Bildirim Toast Mesajı
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-notification');
+      const txt = document.getElementById('toast-message');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    // Uygulama Durumu (State)
+    const state = {
+      currentView: 'landing',
+      currentStep: 0,
+      answers: {
+        hours: 3,
+        minutes: 30,
+        apps: [],
+        beforeSleep: null,
+        canControl: null,
+        procrastinate: null,
+        checkUrge: null,
+        preferredActivity: null
+      },
+      selectedScenarioMins: 60,
+      selectedGoalMins: 30,
+      trackerDays: [false, false, false, false, false, false, false],
+      hasSubmittedConsent: false,
+      cachedAdminResponses: []
+    };
+
+    // 7 Anket Sorusu Tanımı
+    const SURVEY_QUESTIONS = [
+      {
+        id: 'duration',
+        title: 'Günde ortalama kaç saat sosyal medya kullanıyorsun?',
+        subtitle: 'Telefon ekran süreni tahmin ederek saat ve dakika seçebilirsin.',
+        optional: false,
+        type: 'time'
+      },
+      {
+        id: 'apps',
+        title: 'En çok hangi uygulamaları kullanıyorsun?',
+        subtitle: 'Birden fazla uygulama seçebilir veya boş bırakabilirsin.',
+        optional: true,
+        type: 'multi',
+        options: ['Instagram', 'TikTok', 'YouTube', 'X', 'Facebook', 'Snapchat', 'Diğer']
+      },
+      {
+        id: 'beforeSleep',
+        title: 'Yatmadan önce sosyal medya kullanıyor musun?',
+        subtitle: 'Uyku öncesi ekran alışkanlığını değerlendir.',
+        optional: true,
+        type: 'single',
+        options: ['Her gece', 'Bazen', 'Hayır']
+      },
+      {
+        id: 'canControl',
+        title: 'Sosyal medyada geçirdiğin zamanı kontrol edebiliyor musun?',
+        subtitle: 'Planladığın süreden daha uzun kaldığın oluyor mu?',
+        optional: true,
+        type: 'single',
+        options: ['Evet', 'Bazen', 'Hayır']
+      },
+      {
+        id: 'procrastinate',
+        title: 'Sosyal medya nedeniyle derslerini, sorumluluklarını veya günlük işlerini ertelediğin oluyor mu?',
+        subtitle: 'Akademik ve günlük planlarına etkisini düşün.',
+        optional: true,
+        type: 'single',
+        options: ['Evet', 'Bazen', 'Hayır']
+      },
+      {
+        id: 'checkUrge',
+        title: 'Sosyal medya kullanmadığında telefonunu kontrol etme ihtiyacı hissediyor musun?',
+        subtitle: 'Bildirim veya gündem merakı sıklığını değerlendir.',
+        optional: true,
+        type: 'single',
+        options: ['Evet', 'Bazen', 'Hayır']
+      },
+      {
+        id: 'preferredActivity',
+        title: 'Sosyal medyada geçirdiğin zamanı hangi aktiviteye ayırmak isterdin?',
+        subtitle: 'Sana özel alternatif zaman önerileri hazırlamamız için bir alan seçebilirsin.',
+        optional: true,
+        type: 'single',
+        options: [
+          'Yürüyüş ve egzersiz',
+          'Ders ve kişisel gelişim',
+          'Arkadaşlar ve sosyal yaşam',
+          'Kitap ve hobiler'
+        ]
+      }
+    ];
+
+    // Sayfa Geçiş Yönetimi
+    function navigateTo(viewName) {
+      const views = ['landing', 'survey', 'results', 'discover', 'goal'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById('view-' + viewName);
+      if (target) {
+        target.classList.remove('hidden');
+        state.currentView = viewName;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (viewName === 'results') renderResults();
+      if (viewName === 'discover') renderDiscover();
+      if (viewName === 'goal') renderGoalView();
+      refreshIcons();
+    }
+
+    // Anketi Başlat
+    function startSurvey() {
+      state.currentStep = 0;
+      navigateTo('survey');
+      renderSurveyStep();
+    }
+
+    // Anket Adımını Render Et
+    function renderSurveyStep() {
+      const q = SURVEY_QUESTIONS[state.currentStep];
+      const total = SURVEY_QUESTIONS.length;
+      const pct = Math.round(((state.currentStep + 1) / total) * 100);
+
+      document.getElementById('survey-step-label').textContent = `SORU ${state.currentStep + 1} / ${total}`;
+      document.getElementById('survey-percent-label').textContent = `%${pct}`;
+      document.getElementById('survey-progress-bar').style.width = `${pct}%`;
+
+      const skipBtn = document.getElementById('btn-skip-step');
+      if (q.optional) skipBtn.classList.remove('hidden');
+      else skipBtn.classList.add('hidden');
+
+      document.getElementById('btn-next-text').textContent =
+        state.currentStep === total - 1 ? 'Sonuçlarımı Hesapla' : 'Devam Et';
+
+      const container = document.getElementById('survey-question-container');
+      let html = `
+        <div class="space-y-2 mb-6">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-black text-zinc-900 leading-snug">${q.title}</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-500">${q.subtitle} ${q.optional ? '<span class="text-zinc-400">(İsteğe bağlı)</span>' : ''}</p>
+        </div>
+      `;
+
+      if (q.type === 'time') {
+        const hourOpts = Array.from({ length: 17 }, (_, i) => i)
+          .map(h => `<option value="${h}" ${state.answers.hours === h ? 'selected' : ''}>${h} Saat</option>`).join('');
+        const minOpts = [0, 10, 15, 20, 30, 40, 45, 50]
+          .map(m => `<option value="${m}" ${state.answers.minutes === m ? 'selected' : ''}>${m} Dakika</option>`).join('');
+
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-huSoft/70 p-5 rounded-2xl border border-huBorder">
+            <div>
+              <label class="block text-xs font-bold text-huDark uppercase mb-2">Saat Seçimi</label>
+              <select id="select-hours" onchange="updateTimeAnswer()" class="w-full p-4 rounded-xl bg-white border-2 border-zinc-200 font-bold text-base text-zinc-900 focus:border-huRed focus:outline-none">
+                ${hourOpts}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-huDark uppercase mb-2">Dakika Seçimi</label>
+              <select id="select-minutes" onchange="updateTimeAnswer()" class="w-full p-4 rounded-xl bg-white border-2 border-zinc-200 font-bold text-base text-zinc-900 focus:border-huRed focus:outline-none">
+                ${minOpts}
+              </select>
+            </div>
+            <div class="sm:col-span-2 text-center pt-1">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600">
+                <i data-lucide="clock" class="w-4 h-4 text-huRed"></i>
+                Seçilen Günlük Ortalama: <strong id="live-time-preview" class="text-huRed">${formatDuration(state.answers.hours * 60 + state.answers.minutes)}</strong>
+              </span>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'multi') {
+        html += `<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">`;
+        q.options.forEach(opt => {
+          const selected = state.answers.apps.includes(opt);
+          html += `
+            <button type="button" onclick="toggleMultiOption('${opt}')" class="p-4 rounded-2xl border-2 text-left font-bold text-sm flex items-center justify-between transition-all ${
+              selected
+                ? 'border-huRed bg-huSoft text-huRed shadow-sm'
+                : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300'
+            }">
+              <span>${opt}</span>
+              <i data-lucide="${selected ? 'check-square' : 'square'}" class="w-4 h-4 ${selected ? 'text-huRed' : 'text-zinc-300'}"></i>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'single') {
+        html += `<div class="space-y-3">`;
+        q.options.forEach(opt => {
+          const selected = state.answers[q.id] === opt;
+          html += `
+            <button type="button" onclick="selectSingleOption('${q.id}', '${opt}')" class="w-full p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-center justify-between transition-all ${
+              selected
+                ? 'border-huRed bg-huSoft text-huRed shadow-sm'
+                : 'border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300'
+            }">
+              <span>${opt}</span>
+              <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${selected ? 'border-huRed' : 'border-zinc-300'}">
+                ${selected ? '<div class="w-2.5 h-2.5 rounded-full bg-huRed"></div>' : ''}
+              </div>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+      refreshIcons();
+    }
+
+    function updateTimeAnswer() {
+      const h = parseInt(document.getElementById('select-hours').value, 10) || 0;
+      const m = parseInt(document.getElementById('select-minutes').value, 10) || 0;
+      state.answers.hours = h;
+      state.answers.minutes = m;
+      const preview = document.getElementById('live-time-preview');
+      if (preview) preview.textContent = formatDuration(h * 60 + m);
+    }
+
+    function toggleMultiOption(opt) {
+      const idx = state.answers.apps.indexOf(opt);
+      if (idx > -1) state.answers.apps.splice(idx, 1);
+      else state.answers.apps.push(opt);
+      renderSurveyStep();
+    }
+
+    function selectSingleOption(field, value) {
+      state.answers[field] = state.answers[field] === value ? null : value;
+      renderSurveyStep();
+    }
+
+    function prevStep() {
+      if (state.currentStep === 0) {
+        navigateTo('landing');
+        return;
+      }
+      state.currentStep--;
+      renderSurveyStep();
+    }
+
+    function skipStep() {
+      const q = SURVEY_QUESTIONS[state.currentStep];
+      if (q.type === 'multi') state.answers.apps = [];
+      else if (q.type === 'single') state.answers[q.id] = null;
+      nextStep();
+    }
+
+    function nextStep() {
+      if (state.currentStep === 0) {
+        const totalMins = state.answers.hours * 60 + state.answers.minutes;
+        if (totalMins <= 0) {
+          showToast('Lütfen günlük kullanım süren için en az 10 dakika seç.');
+          return;
+        }
+      }
+      if (state.currentStep < SURVEY_QUESTIONS.length - 1) {
+        state.currentStep++;
+        renderSurveyStep();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    // Süre Formatlayıcı
+    function formatDuration(totalMinutes) {
+      const mins = Math.round(totalMinutes);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m} dk`;
+      if (m === 0) return `${h} saat`;
+      return `${h} sa ${m} dk`;
+    }
+
+    // Animasyonlu Sayaç
+    function animateNumber(el, target, suffix = '', decimals = 0) {
+      if (!el) return;
+      const duration = 700;
+      const startTime = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = (decimals > 0 ? current.toFixed(decimals) : Math.round(current)) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // SAYFA 3: KİŞİSEL SONUÇLARI HESAPLA VE GÖSTER
+    async function renderResults() {
+      const dailyMins = state.answers.hours * 60 + state.answers.minutes;
+      const dailyHours = dailyMins / 60;
+      const weeklyHours = dailyHours * 7;
+      const monthlyHours = dailyHours * 30;
+      const yearlyHours = dailyHours * 365;
+      const yearlyDays = yearlyHours / 24;
+
+      animateNumber(document.getElementById('res-yearly-days-hero'), yearlyDays, ' gün', 1);
+      document.getElementById('res-daily-text').textContent = formatDuration(dailyMins);
+      document.getElementById('res-yearly-hours-text').textContent = `${Math.round(yearlyHours)} saate`;
+
+      document.getElementById('stat-daily').textContent = formatDuration(dailyMins);
+      animateNumber(document.getElementById('stat-weekly'), weeklyHours, ' sa', 1);
+      animateNumber(document.getElementById('stat-monthly'), monthlyHours, ' sa', 0);
+      animateNumber(document.getElementById('stat-yearly'), yearlyHours, ' sa', 0);
+      document.getElementById('stat-yearly-days-sub').textContent = `≈ ${yearlyDays.toFixed(1)} tam gün`;
+
+      // Kişiselleştirilmiş Değerlendirme Notları
+      const insights = [];
+
+      if (dailyHours >= 4) {
+        insights.push({
+          icon: 'clock',
+          title: 'Yüksek Ekran Zamanı Farkındalığı',
+          text: `Günde ${formatDuration(dailyMins)} sosyal medya kullanımı, uyanık kaldığın zamanın önemli bir bölümünü oluşturuyor. Küçük zaman blokları oluşturmak gün içi enerjini korumanı sağlayabilir.`
+        });
+      } else {
+        insights.push({
+          icon: 'check-circle-2',
+          title: 'Dengeli Kullanım Potansiyeli',
+          text: `Günlük ${formatDuration(dailyMins)} kullanım süreni bilinçli sınırlar içinde tutarak hedeflerine daha fazla alan açabilirsin.`
+        });
+      }
+
+      if (state.answers.beforeSleep === 'Her gece' || state.answers.beforeSleep === 'Bazen') {
+        insights.push({
+          icon: 'moon',
+          title: 'Uyku Öncesi Ekran Alışkanlığı',
+          text: 'Yatmadan önce sosyal medyaya bakmak uykuya dalma süresini uzatabilir ve sabah dinç uyanmayı zorlaştırabilir. Uyumadan 20-30 dakika önce telefonu uzağa bırakmayı deneyebilirsin.'
+        });
+      }
+
+      if (state.answers.canControl === 'Hayır' || state.answers.canControl === 'Bazen') {
+        insights.push({
+          icon: 'sliders',
+          title: 'Zaman Sınırı Kontrolü',
+          text: 'Kısa bir mola için girip akışta planladığından uzun kalmak çok yaygın bir durumdur. Uygulama içi günlük zaman hatırlatıcıları açmak kontrolü yeniden eline almana yardımcı olur.'
+        });
+      }
+
+      if (state.answers.procrastinate === 'Evet' || state.answers.procrastinate === 'Bazen') {
+        insights.push({
+          icon: 'book-open-check',
+          title: 'Sorumluluklar ve Odak Dengesi',
+          text: 'Ders veya günlük işler öncesinde kısa süreli sosyal medya molaları odaklanmayı geciktirebilir. Önce 25 dakikalık bir çalışma bloğu tamamlayıp ardından mola vermeyi deneyebilirsin.'
+        });
+      }
+
+      if (state.answers.checkUrge === 'Evet') {
+        insights.push({
+          icon: 'bell-off',
+          title: 'Bildirim ve Kontrol Refleksi',
+          text: 'Zorunlu olmayan uygulama bildirimlerini sessize almak, telefonunu istemsizce kontrol etme dürtüsünü gün içinde belirgin biçimde azaltır.'
+        });
+      }
+
+      const insightsContainer = document.getElementById('personalized-insights');
+      insightsContainer.innerHTML = insights.map(item => `
+        <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-white border border-zinc-200 text-huRed flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-zinc-900">${item.title}</h4>
+            <p class="text-xs sm:text-sm text-zinc-600 mt-0.5 leading-relaxed">${item.text}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Kampüs Kıyaslama Kartı (Firestore'dan en az 3 katılımcı verisi geldiğinde görünür)
+      const benchBox = document.getElementById('campus-benchmark-box');
+      const benchText = document.getElementById('campus-benchmark-text');
+      try {
+        if (window.StorageService && window.StorageService.isCloudActive()) {
+          const all = await window.StorageService.fetchAll();
+          if (all.length >= 3) {
+            const avgMins = all.reduce((acc, r) => acc + (r.dailyMinutes || 0), 0) / all.length;
+            const diffMins = Math.round(dailyMins - avgMins);
+            let comparisonMsg = '';
+            if (Math.abs(diffMins) < 15) {
+              comparisonMsg = `Ankete katılan <strong>${all.length} üniversite öğrencisinin</strong> günlük ortalaması <strong>${formatDuration(avgMins)}</strong>. Senin kullanımın kampüs ortalamasıyla neredeyse aynı seviyede.`;
+            } else if (diffMins > 0) {
+              comparisonMsg = `Ankete katılan <strong>${all.length} üniversite öğrencisinin</strong> günlük ortalaması <strong>${formatDuration(avgMins)}</strong>. Senin kullanımın kampüs ortalamasının yaklaşık <strong>${formatDuration(diffMins)}</strong> üzerinde.`;
+            } else {
+              comparisonMsg = `Ankete katılan <strong>${all.length} üniversite öğrencisinin</strong> günlük ortalaması <strong>${formatDuration(avgMins)}</strong>. Senin kullanımın kampüs ortalamasının yaklaşık <strong>${formatDuration(Math.abs(diffMins))}</strong> altında.`;
+            }
+            benchText.innerHTML = comparisonMsg;
+            benchBox.classList.remove('hidden');
+          } else {
+            benchBox.classList.add('hidden');
+          }
+        } else {
+          benchBox.classList.add('hidden');
+        }
+      } catch (e) {
+        benchBox.classList.add('hidden');
+      }
+
+      refreshIcons();
+    }
+
+    // SAYFA 4: ZAMANINI YENİDEN KEŞFET
+    function renderDiscover() {
+      const pref = state.answers.preferredActivity;
+      const banner = document.getElementById('preferred-activity-banner');
+
+      const prefAdviceMap = {
+        'Yürüyüş ve egzersiz': 'Ankette <strong>Yürüyüş ve egzersiz</strong> alanını seçtin! Günde sadece 30-60 dakikalık ekran süresini açık hava yürüyüşüne dönüştürerek hem fiziksel enerjini hem de odaklanma kapasiteni güçlendirebilirsin.',
+        'Ders ve kişisel gelişim': 'Ankette <strong>Ders ve kişisel gelişim</strong> alanını seçtin! Sosyal medya akışından kazanacağın düzenli zaman blokları, yabancı dil pratiği veya sınav hazırlığında büyük fark yaratır.',
+        'Arkadaşlar ve sosyal yaşam': 'Ankette <strong>Arkadaşlar ve sosyal yaşam</strong> alanını seçtin! Ekran başındaki pasif takip yerine kampüste yüz yüze sohbetlere ve kulüp etkinliklerine daha fazla zaman ayırabilirsin.',
+        'Kitap ve hobiler': 'Ankette <strong>Kitap ve hobiler</strong> alanını seçtin! Günde ayıracağın 30-60 dakika bile yıl sonunda onlarca kitap bitirmeni veya yeni bir hobi edinmeni sağlar.'
+      };
+
+      if (pref && prefAdviceMap[pref]) {
+        banner.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-huRed text-white flex items-center justify-center shrink-0">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-huRed">SANA ÖZEL AKTİVİTE ÖNERİSİ</span>
+              <p class="text-xs sm:text-sm text-zinc-700 mt-1 leading-relaxed">${prefAdviceMap[pref]}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-huRed text-white flex items-center justify-center shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-huRed">DENGELİ ZAMAN DÖNÜŞÜMÜ</span>
+              <p class="text-xs sm:text-sm text-zinc-700 mt-1 leading-relaxed">Aşağıdaki azaltma senaryolarından birini seçerek, yalnızca küçük bir zaman dilimiyle bir yılda neler başarabileceğini görebilirsin.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      selectScenario(state.selectedScenarioMins);
+    }
+
+    function selectScenario(mins) {
+      state.selectedScenarioMins = mins;
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        const bMins = parseInt(btn.getAttribute('data-mins'), 10);
+        if (bMins === mins) {
+          btn.className = 'scenario-btn py-3.5 px-3 rounded-2xl border-2 border-huRed bg-huSoft font-bold text-sm text-huRed transition-all';
+        } else {
+          btn.className = 'scenario-btn py-3.5 px-3 rounded-2xl border-2 border-zinc-200 font-bold text-sm text-zinc-700 hover:border-huRed transition-all';
+        }
+      });
+
+      const userDailyMins = state.answers.hours * 60 + state.answers.minutes;
+      const effectiveMins = Math.min(mins, userDailyMins);
+      const warningEl = document.getElementById('scenario-warning');
+      if (mins > userDailyMins) warningEl.classList.remove('hidden');
+      else warningEl.classList.add('hidden');
+
+      const yearlyHours = (effectiveMins / 60) * 365;
+      const yearlyDays = yearlyHours / 24;
+
+      document.getElementById('scenario-yearly-hours').textContent = `${Math.round(yearlyHours)} saat`;
+      document.getElementById('scenario-yearly-sub').textContent =
+        `Günde ${formatDuration(effectiveMins)} ayırarak yılda yaklaşık ${yearlyDays.toFixed(1)} tam gün kazanırsın.`;
+
+      const activities = [
+        {
+          name: 'Yürüyüş ve Egzersiz',
+          icon: 'footprints',
+          metric: `≈ ${Math.round(yearlyHours * 4.5)} km yürüyüş`,
+          desc: `Yılda ${Math.round(yearlyHours)} saat aktif hareket ile düzenli spor alışkanlığı.`
+        },
+        {
+          name: 'Kitap Okuma',
+          icon: 'book-open',
+          metric: `≈ ${Math.max(1, Math.round(yearlyHours / 6.5))} kitap`,
+          desc: `Ortalama 200 sayfalık bir kitabı ~6.5 saatte bitirme hızıyla yıllık okuma kazanımı.`
+        },
+        {
+          name: 'Ders Çalışma ve Kişisel Gelişim',
+          icon: 'graduation-cap',
+          metric: `≈ ${Math.max(1, Math.round(yearlyHours / 25))} yeni yetkinlik / kurs`,
+          desc: `Sınav hazırlığı, yabancı dil veya sertifika programları için derin odak süresi.`
+        },
+        {
+          name: 'Arkadaşlarla Vakit Geçirme',
+          icon: 'users',
+          metric: `≈ ${Math.round(yearlyHours / 2)} keyifli buluşma`,
+          desc: `Ekran dışı gerçek sosyal bağlar ve kampüs anıları için ayrılan kaliteli zaman.`
+        }
+      ];
+
+      const grid = document.getElementById('alternative-activities-grid');
+      grid.innerHTML = activities.map(act => {
+        const isPreferred = state.answers.preferredActivity === act.name;
+        return `
+          <div class="p-5 rounded-2xl border ${isPreferred ? 'border-huRed bg-huSoft/50' : 'border-zinc-200 bg-white'} space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg ${isPreferred ? 'bg-huRed text-white' : 'bg-zinc-100 text-huRed'} flex items-center justify-center">
+                  <i data-lucide="${act.icon}" class="w-4 h-4"></i>
+                </div>
+                <h4 class="font-bold text-sm text-zinc-900">${act.name}</h4>
+              </div>
+              ${isPreferred ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-huRed text-white">TERCİHİN</span>' : ''}
+            </div>
+            <div class="text-lg font-black text-huRed">${act.metric}</div>
+            <p class="text-xs text-zinc-600 leading-relaxed">${act.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    // SAYFA 5: HEDEF BELİRLEME VE 7 GÜNLÜK TAKİPÇİ
+    function renderGoalView() {
+      selectGoal(state.selectedGoalMins);
+      renderSevenDayTracker();
+    }
+
+    function selectGoal(mins) {
+      state.selectedGoalMins = mins;
+      document.querySelectorAll('.goal-btn').forEach(btn => {
+        const g = parseInt(btn.getAttribute('data-goal'), 10);
+        if (g === mins) {
+          btn.className = 'goal-btn p-4 rounded-2xl border-2 border-huRed bg-huSoft text-left transition-all';
+        } else {
+          btn.className = 'goal-btn p-4 rounded-2xl border-2 border-zinc-200 text-left hover:border-huRed transition-all';
+        }
+      });
+
+      const labelText = mins === 60 ? '1 saat' : `${mins} dakika`;
+      const weeklyHours = ((mins * 7) / 60).toFixed(2).replace(/\.00$/, '');
+
+      document.getElementById('goal-statement-text').textContent =
+        `"Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı ${labelText} azaltmayı deneyeceğim."`;
+      document.getElementById('goal-focus-label').textContent =
+        state.answers.preferredActivity || 'Genel Dijital Denge';
+      document.getElementById('goal-weekly-gain').textContent = `${weeklyHours} saat`;
+    }
+
+    function renderSevenDayTracker() {
+      const container = document.getElementById('seven-day-tracker');
+      const completedCount = state.trackerDays.filter(Boolean).length;
+      document.getElementById('tracker-badge').textContent = `${completedCount} / 7 Gün`;
+
+      container.innerHTML = state.trackerDays.map((done, idx) => `
+        <button type="button" onclick="toggleTrackerDay(${idx})" class="py-3 px-1 rounded-xl border-2 flex flex-col items-center justify-center gap-1 transition-all ${
+          done
+            ? 'border-huRed bg-huRed text-white shadow-sm'
+            : 'border-zinc-200 bg-white text-zinc-600 hover:border-huRed/50'
+        }">
+          <span class="text-[10px] font-bold">Gün ${idx + 1}</span>
+          <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+        </button>
+      `).join('');
+      refreshIcons();
+    }
+
+    function toggleTrackerDay(idx) {
+      state.trackerDays[idx] = !state.trackerDays[idx];
+      renderSevenDayTracker();
+      if (state.trackerDays.every(Boolean)) {
+        showToast('Tebrikler! 7 günlük dijital denge hedefini tamamladın!');
+      }
+    }
+
+    // AÇIK RIZA İLE DOĞRUDAN FIREBASE FIRESTORE'A VERİ GÖNDERİMİ
+    async function submitAnonymousContribution() {
+      const checkbox = document.getElementById('consent-checkbox');
+      const statusMsg = document.getElementById('consent-status-msg');
+      const btn = document.getElementById('btn-submit-anonymous');
+
+      if (!checkbox.checked) {
+        showToast('Lütfen önce açık rıza onay kutucuğunu işaretle.');
+        return;
+      }
+      if (state.hasSubmittedConsent) {
+        showToast('Katkın zaten anonim olarak kaydedildi. Teşekkürler!');
+        return;
+      }
+      if (!window.StorageService || !window.StorageService.isCloudActive()) {
+        showToast('Firebase Firestore bağlantısı kurulamadı. Lütfen bağlantıyı kontrol et.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      statusMsg.textContent = 'Firebase Firestore veritabanına kaydediliyor...';
+
+      const dailyMins = state.answers.hours * 60 + state.answers.minutes;
+      const payload = {
+        dailyMinutes: dailyMins,
+        apps: state.answers.apps,
+        beforeSleep: state.answers.beforeSleep || 'Belirtilmedi',
+        canControl: state.answers.canControl || 'Belirtilmedi',
+        procrastinate: state.answers.procrastinate || 'Belirtilmedi',
+        checkUrge: state.answers.checkUrge || 'Belirtilmedi',
+        preferredActivity: state.answers.preferredActivity || 'Belirtilmedi',
+        goalMinutes: state.selectedGoalMins
+      };
+
+      try {
+        await window.StorageService.saveResponse(payload);
+        state.hasSubmittedConsent = true;
+        statusMsg.textContent = '✓ Anonim yanıtın Firebase Firestore istatistiklerine eklendi.';
+        statusMsg.className = 'text-xs font-bold text-emerald-700';
+        showToast('Teşekkürler! Anonim katkın Firebase Firestore veritabanına kaydedildi.');
+      } catch (e) {
+        console.error(e);
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        statusMsg.textContent = 'Kayıt sırasında bir hata oluştu.';
+        statusMsg.className = 'text-xs font-bold text-huRed';
+        showToast('Veri kaydedilirken bir hata oluştu.');
+      }
+    }
+
+    // 1080x1080 PNG SONUÇ KARTI OLUŞTURMA
+    function generateResultCanvas() {
+      const canvas = document.getElementById('share-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const dailyMins = state.answers.hours * 60 + state.answers.minutes;
+      const yearlyHours = Math.round((dailyMins / 60) * 365);
+      const yearlyDays = (yearlyHours / 24).toFixed(1);
+      const goalLabel = state.selectedGoalMins === 60 ? '1 saat' : `${state.selectedGoalMins} dakika`;
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, '#4A0410');
+      grad.addColorStop(0.5, '#7A0A1C');
+      grad.addColorStop(1, '#C8102E');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.beginPath();
+      ctx.arc(950, 140, 260, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(120, 960, 220, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 70, 80, 940, 920, 44);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFF5F6';
+      roundRect(ctx, 130, 140, 480, 54, 27);
+      ctx.fill();
+
+      ctx.fillStyle = '#C8102E';
+      ctx.font = '800 22px Inter, sans-serif';
+      ctx.fillText('ZAMANINI GERİ KAZAN! • DİJİTAL DENGE', 160, 175);
+
+      ctx.fillStyle = '#18181B';
+      ctx.font = '900 50px Inter, sans-serif';
+      ctx.fillText('Bir yılda sosyal medyada', 130, 275);
+      ctx.fillStyle = '#C8102E';
+      ctx.fillText(`yaklaşık ${yearlyDays} gün geçiriyorum!`, 130, 340);
+
+      ctx.fillStyle = '#FAFAFA';
+      roundRect(ctx, 130, 395, 395, 170, 28);
+      ctx.fill();
+      roundRect(ctx, 555, 395, 395, 170, 28);
+      ctx.fill();
+
+      ctx.fillStyle = '#71717A';
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.fillText('GÜNLÜK ORTALAMA', 165, 445);
+      ctx.fillText('YILLIK TOPLAM', 590, 445);
+
+      ctx.fillStyle = '#18181B';
+      ctx.font = '900 46px Inter, sans-serif';
+      ctx.fillText(formatDuration(dailyMins), 165, 515);
+      ctx.fillStyle = '#C8102E';
+      ctx.fillText(`${yearlyHours} saat`, 590, 515);
+
+      ctx.fillStyle = '#FFF5F6';
+      roundRect(ctx, 130, 605, 820, 220, 30);
+      ctx.fill();
+
+      ctx.fillStyle = '#7A0A1C';
+      ctx.font = '800 22px Inter, sans-serif';
+      ctx.fillText('7 GÜNLÜK DİJİTAL DENGE HEDEFİM', 170, 660);
+
+      ctx.fillStyle = '#18181B';
+      ctx.font = '800 32px Inter, sans-serif';
+      ctx.fillText(`"Önümüzdeki 7 gün boyunca günlük sosyal medya`, 170, 720);
+      ctx.fillText(`kullanımımı ${goalLabel} azaltmayı deneyeceğim."`, 170, 768);
+
+      ctx.fillStyle = '#71717A';
+      ctx.font = '600 22px Inter, sans-serif';
+      ctx.fillText('Sosyal medyada geçirdiğin zamanı fark et, hayatına yeniden zaman ayır.', 130, 910);
+
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '500 19px Inter, sans-serif';
+      ctx.fillText('Ücretsiz & Anonim Farkındalık Aracı • Klinik tanı değildir.', 130, 950);
+
+      return canvas;
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function downloadResultCard() {
+      try {
+        const canvas = generateResultCanvas();
+        const link = document.createElement('a');
+        link.download = 'zamanini-geri-kazan-kartim.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Sonuç kartın PNG olarak indirildi!');
+      } catch (e) {
+        showToast('Kart oluşturulurken bir hata oluştu.');
+      }
+    }
+
+    async function shareResultCard() {
+      const goalLabel = state.selectedGoalMins === 60 ? '1 saat' : `${state.selectedGoalMins} dakika`;
+      const shareText = `Zamanını Geri Kazan! Önümüzdeki 7 gün boyunca günlük sosyal medya kullanımımı ${goalLabel} azaltmayı deneyeceğim. Sen de dijital alışkanlıklarını keşfet: ${window.location.href}`;
+
+      try {
+        const canvas = generateResultCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], 'zamanini-geri-kazan.png', { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: 'ZAMANINI GERİ KAZAN!',
+            text: shareText,
+            files: [file]
+          });
+          return;
+        }
+      } catch (e) {}
+
+      copyTextFallback(shareText);
+      showToast('Hedef mesajın ve site bağlantısı panoya kopyalandı!');
+    }
+
+    // Tekrar Teste Başla
+    function restartTest() {
+      state.currentStep = 0;
+      state.answers = {
+        hours: 3,
+        minutes: 30,
+        apps: [],
+        beforeSleep: null,
+        canControl: null,
+        procrastinate: null,
+        checkUrge: null,
+        preferredActivity: null
+      };
+      state.trackerDays = [false, false, false, false, false, false, false];
+      state.hasSubmittedConsent = false;
+      const cb = document.getElementById('consent-checkbox');
+      if (cb) cb.checked = false;
+      const btn = document.getElementById('btn-submit-anonymous');
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }
+      const msg = document.getElementById('consent-status-msg');
+      if (msg) msg.textContent = '';
+      navigateTo('landing');
+    }
+
+    // ==================== MODALLAR: ODAK MOLASI, QR, BİLGİ ====================
+    let breathInterval = null;
+    function openBreathingModal() {
+      const modal = document.getElementById('modal-breathing');
+      modal.classList.remove('hidden');
+      let sec = 30;
+      const timerEl = document.getElementById('breath-timer');
+      const instrEl = document.getElementById('breath-instruction');
+      timerEl.textContent = sec;
+      instrEl.textContent = '4 saniye boyunca burnundan derin nefes al...';
+
+      clearInterval(breathInterval);
+      breathInterval = setInterval(() => {
+        sec--;
+        timerEl.textContent = Math.max(0, sec);
+        if (sec === 22) instrEl.textContent = 'Nefesini tut ve omuzlarını gevşet...';
+        else if (sec === 15) instrEl.textContent = 'Yavaşça nefes ver; şu an gerçekten ekrana bakman gerekiyor mu?';
+        else if (sec === 7) instrEl.textContent = 'Harika! Kontrol sende. İstersen telefonu bırakıp suyunu içebilirsin.';
+        if (sec <= 0) {
+          clearInterval(breathInterval);
+          instrEl.textContent = '30 saniyelik odak molası tamamlandı!';
+        }
+      }, 1000);
+      refreshIcons();
+    }
+
+    function closeBreathingModal() {
+      clearInterval(breathInterval);
+      document.getElementById('modal-breathing').classList.add('hidden');
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('modal-qr');
+      modal.classList.remove('hidden');
+      const url = window.location.href;
+      document.getElementById('share-url-input').value = url;
+      document.getElementById('copy-feedback').textContent = '';
+
+      const qrContainer = document.getElementById('qrcode-container');
+      qrContainer.innerHTML = '';
+      try {
+        if (window.QRCode) {
+          new QRCode(qrContainer, {
+            text: url,
+            width: 180,
+            height: 180,
+            colorDark: '#7A0A1C',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      } catch (e) {
+        qrContainer.innerHTML = '<p class="text-xs text-zinc-500 p-4">QR kod oluşturulamadı.</p>';
+      }
+      refreshIcons();
+    }
+
+    function closeQrModal() {
+      document.getElementById('modal-qr').classList.add('hidden');
+    }
+
+    function copyTextFallback(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('share-url-input');
+      copyTextFallback(input.value);
+      document.getElementById('copy-feedback').textContent = 'Bağlantı panoya kopyalandı!';
+    }
+
+    function openInfoDrawer() {
+      document.getElementById('modal-info').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeInfoDrawer() {
+      document.getElementById('modal-info').classList.add('hidden');
+    }
+
+    // ==================== YÖNETİCİ PANELİ (ŞİFRE: hctp2941) ====================
+    function openAdminModal() {
+      document.getElementById('modal-admin').classList.remove('hidden');
+      document.getElementById('admin-login-error').textContent = '';
+      const badge = document.getElementById('db-connection-badge');
+      if (window.StorageService && window.StorageService.isCloudActive()) {
+        badge.textContent = '● Firebase Firestore Bulut Veritabanı Aktif (Yerel Depolama Kapalı)';
+        badge.className = 'text-[11px] text-emerald-400 font-semibold';
+      } else {
+        badge.textContent = '● Firebase Firestore Bağlantısı Kurulamadı';
+        badge.className = 'text-[11px] text-huRed font-semibold';
+      }
+      refreshIcons();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('modal-admin').classList.add('hidden');
+    }
+
+    async function verifyAdminPassword() {
+      const input = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-login-error');
+      if (input.value.trim() === 'hctp2941') {
+        err.textContent = '';
+        input.value = '';
+        document.getElementById('admin-login-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+        await loadAdminData();
+      } else {
+        err.textContent = 'Hatalı yönetici şifresi. Lütfen tekrar deneyin.';
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const chartsEl = document.getElementById('admin-tab-charts');
+      const partsEl = document.getElementById('admin-tab-participants');
+      const btnCharts = document.getElementById('tab-btn-charts');
+      const btnParts = document.getElementById('tab-btn-participants');
+
+      if (tab === 'charts') {
+        chartsEl.classList.remove('hidden');
+        partsEl.classList.add('hidden');
+        btnCharts.className = 'px-4 py-2 rounded-xl bg-huRed text-white font-bold text-xs transition-colors';
+        btnParts.className = 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 font-bold text-xs hover:bg-zinc-200 transition-colors';
+      } else {
+        chartsEl.classList.add('hidden');
+        partsEl.classList.remove('hidden');
+        btnParts.className = 'px-4 py-2 rounded-xl bg-huRed text-white font-bold text-xs transition-colors';
+        btnCharts.className = 'px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 font-bold text-xs hover:bg-zinc-200 transition-colors';
+      }
+    }
+
+    async function loadAdminData() {
+      let responses = [];
+      try {
+        if (window.StorageService) {
+          responses = await window.StorageService.fetchAll();
+        }
+      } catch (e) {
+        console.error("Firestore verileri çekilemedi:", e);
+        showToast("Firebase Firestore verileri okunurken hata oluştu.");
+      }
+
+      state.cachedAdminResponses = responses;
+      const count = responses.length;
+
+      document.getElementById('adm-total-count').textContent = count;
+      const avgDailyMins = count > 0
+        ? responses.reduce((sum, r) => sum + (r.dailyMinutes || 0), 0) / count
+        : 0;
+      const goalCount = responses.filter(r => r.goalMinutes && r.goalMinutes > 0).length;
+      const avgYearlyDays = ((avgDailyMins / 60) * 365) / 24;
+
+      document.getElementById('adm-avg-daily').textContent = count > 0 ? formatDuration(avgDailyMins) : '0 sa';
+      document.getElementById('adm-goal-count').textContent = goalCount;
+      document.getElementById('adm-avg-yearly-days').textContent = count > 0 ? `${avgYearlyDays.toFixed(1)} gün` : '0 gün';
+
+      const thresholdWarn = document.getElementById('admin-threshold-warning');
+      const chartsContainer = document.getElementById('admin-tab-charts');
+      const participantsContainer = document.getElementById('admin-tab-participants');
+
+      // En az 3 katılımcı eşiği koruması
+      if (count < 3) {
+        document.getElementById('threshold-current-count').textContent = count;
+        thresholdWarn.classList.remove('hidden');
+        chartsContainer.innerHTML = '';
+        participantsContainer.innerHTML = '';
+        refreshIcons();
+        return;
+      }
+
+      thresholdWarn.classList.add('hidden');
+      renderAdminCharts(responses, chartsContainer);
+      renderAdminParticipants(responses, participantsContainer);
+      refreshIcons();
+    }
+
+    function renderAdminCharts(responses, container) {
+      const total = responses.length;
+
+      function buildBarCard(title, countsMap) {
+        const entries = Object.entries(countsMap);
+        const barsHtml = entries.map(([label, val]) => {
+          const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-zinc-800">${label}</span>
+                <span class="text-zinc-500">${val} kişi (%${pct})</span>
+              </div>
+              <div class="w-full h-3 bg-zinc-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-huRed to-huDark rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-5 rounded-2xl border border-zinc-200 bg-white space-y-3">
+            <h4 class="font-bold text-sm text-zinc-900">${title}</h4>
+            <div class="space-y-2.5">${barsHtml}</div>
+          </div>
+        `;
+      }
+
+      const durationBuckets = { '0 - 2 saat': 0, '2 - 4 saat': 0, '4 - 6 saat': 0, '6+ saat': 0 };
+      responses.forEach(r => {
+        const h = (r.dailyMinutes || 0) / 60;
+        if (h < 2) durationBuckets['0 - 2 saat']++;
+        else if (h < 4) durationBuckets['2 - 4 saat']++;
+        else if (h < 6) durationBuckets['4 - 6 saat']++;
+        else durationBuckets['6+ saat']++;
+      });
+
+      const appCounts = { Instagram: 0, TikTok: 0, YouTube: 0, X: 0, Facebook: 0, Snapchat: 0, Diğer: 0 };
+      responses.forEach(r => {
+        (r.apps || []).forEach(a => {
+          if (appCounts[a] !== undefined) appCounts[a]++;
+        });
+      });
+
+      const sleepCounts = { 'Her gece': 0, 'Bazen': 0, 'Hayır': 0, 'Belirtilmedi': 0 };
+      responses.forEach(r => {
+        const k = sleepCounts[r.beforeSleep] !== undefined ? r.beforeSleep : 'Belirtilmedi';
+        sleepCounts[k]++;
+      });
+
+      const controlCounts = { 'Evet': 0, 'Bazen': 0, 'Hayır': 0, 'Belirtilmedi': 0 };
+      responses.forEach(r => {
+        const k = controlCounts[r.canControl] !== undefined ? r.canControl : 'Belirtilmedi';
+        controlCounts[k]++;
+      });
+
+      const procCounts = { 'Evet': 0, 'Bazen': 0, 'Hayır': 0, 'Belirtilmedi': 0 };
+      responses.forEach(r => {
+        const k = procCounts[r.procrastinate] !== undefined ? r.procrastinate : 'Belirtilmedi';
+        procCounts[k]++;
+      });
+
+      const urgeCounts = { 'Evet': 0, 'Bazen': 0, 'Hayır': 0, 'Belirtilmedi': 0 };
+      responses.forEach(r => {
+        const k = urgeCounts[r.checkUrge] !== undefined ? r.checkUrge : 'Belirtilmedi';
+        urgeCounts[k]++;
+      });
+
+      const prefCounts = {
+        'Yürüyüş ve egzersiz': 0,
+        'Ders ve kişisel gelişim': 0,
+        'Arkadaşlar ve sosyal yaşam': 0,
+        'Kitap ve hobiler': 0,
+        'Belirtilmedi': 0
+      };
+      responses.forEach(r => {
+        const k = prefCounts[r.preferredActivity] !== undefined ? r.preferredActivity : 'Belirtilmedi';
+        prefCounts[k]++;
+      });
+
+      container.innerHTML =
+        buildBarCard('1. Günlük Sosyal Medya Kullanım Süresi Dağılımı', durationBuckets) +
+        buildBarCard('2. En Çok Kullanılan Uygulamalar (Çoklu Seçim)', appCounts) +
+        buildBarCard('3. Yatmadan Önce Sosyal Medya Kullanımı', sleepCounts) +
+        buildBarCard('4. Geçirilen Zamanı Kontrol Edebilme Durumu', controlCounts) +
+        buildBarCard('5. Ders / Sorumluluk Erteleme Durumu', procCounts) +
+        buildBarCard('6. Kullanmadığında Telefonu Kontrol Etme İhtiyacı', urgeCounts) +
+        buildBarCard('7. Zaman Ayrılmak İstenen Alternatif Aktivite', prefCounts);
+    }
+
+    function renderAdminParticipants(responses, container) {
+      container.innerHTML = responses.map(r => `
+        <div class="p-4 sm:p-5 rounded-2xl border border-zinc-200 bg-zinc-50/70 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-huRed text-white font-extrabold text-xs">Katılımcı #${r.participantNumber}</span>
+            <span class="text-xs font-bold text-zinc-700">Günlük: ${formatDuration(r.dailyMinutes || 0)} • Hedef: ${r.goalMinutes || 0} dk/gün</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-zinc-600 pt-1">
+            <div><strong>Uygulamalar:</strong> ${(r.apps && r.apps.length) ? r.apps.join(', ') : 'Belirtilmedi'}</div>
+            <div><strong>Yatmadan Önce:</strong> ${r.beforeSleep || 'Belirtilmedi'}</div>
+            <div><strong>Zaman Kontrolü:</strong> ${r.canControl || 'Belirtilmedi'}</div>
+            <div><strong>Erteleme:</strong> ${r.procrastinate || 'Belirtilmedi'}</div>
+            <div><strong>Kontrol İhtiyacı:</strong> ${r.checkUrge || 'Belirtilmedi'}</div>
+            <div><strong>Alternatif Tercih:</strong> ${r.preferredActivity || 'Belirtilmedi'}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Yönetici Panelinden CSV Dışa Aktarma
+    function exportAdminCsv() {
+      const list = state.cachedAdminResponses;
+      if (!list || list.length < 3) {
+        showToast('Dışa aktarma için en az 3 katılımcı kaydı gereklidir.');
+        return;
+      }
+
+      const headers = [
+        'Katilimci',
+        'Gunluk_Dakika',
+        'Uygulamalar',
+        'Yatmadan_Once',
+        'Zaman_Kontrolu',
+        'Erteleme',
+        'Kontrol_Ihtiyaci',
+        'Alternatif_Aktivite',
+        'Hedef_Dakika'
+      ];
+
+      const rows = list.map(r => [
+        `Katilimci #${r.participantNumber}`,
+        r.dailyMinutes || 0,
+        `"${(r.apps || []).join('; ')}"`,
+        `"${r.beforeSleep || ''}"`,
+        `"${r.canControl || ''}"`,
+        `"${r.procrastinate || ''}"`,
+        `"${r.checkUrge || ''}"`,
+        `"${r.preferredActivity || ''}"`,
+        r.goalMinutes || 0
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'zamanini-geri-kazan-anonim-veriler.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('Anonim veriler CSV dosyası olarak indirildi.');
+    }
+
+    function requestClearAllData() {
+      document.getElementById('confirm-dialog').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById('confirm-dialog').classList.add('hidden');
+    }
+
+    async function executeClearAllData() {
+      closeConfirmDialog();
+      try {
+        if (window.StorageService) {
+          await window.StorageService.clearAll();
+        }
+        await loadAdminData();
+        showToast('Firebase Firestore üzerindeki tüm anonim katılımcı verileri temizlendi.');
+      } catch (e) {
+        console.error(e);
+        showToast('Veriler silinirken bir hata oluştu.');
+      }
+    }
+
+    // Sayfa Yüklendiğinde İkonları Başlat
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshIcons();
+      initLiteracyCards();
+    });
+
+    // ==================== 55 SOSYAL OKURYAZARLIK & DİJİTAL FARKINDALIK KARTI ====================
+    const LITERACY_CARDS = [
+      { cat: 'Algoritma Okuryazarlığı', title: 'Sonsuz Kaydırma (Infinite Scroll) Tasarımı', text: 'Sayfa sonu olmayan akış tasarımları, beynin doğal durma sinyali üretmesini geciktirir. Kendi zaman sınırını belirlemek kontrolü sana geri verir.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Yankı Odaları (Echo Chambers)', text: 'Algoritmalar genellikle seninle aynı fikirde olan içerikleri öne çıkarır. Farklı kaynakları takip etmek eleştirel düşünme becerini güçlendirir.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Değişken Ödül Mekanizması', text: 'Ekranı her yenilediğinde karşına ne çıkacağını bilmemek merak duygusunu tetikler. Bu mekanizmayı fark etmek otomatik kontrol refleksini azaltır.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Otomatik Oynatma (Autoplay) Etkisi', text: 'Bir videonun ardından diğerinin saniyeler içinde başlaması karar verme anını ortadan kaldırır. Otomatik oynatmayı kapatmak günlük ekran süreni ciddi oranda düşürür.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Öneri Sistemleri Nasıl Eğitilir?', text: 'Bir gönderinin üzerinde birkaç saniye fazla durman bile algoritmaya o konuyu sevdiğin sinyalini verir. Akışını bilinçli tercihlerle sen şekillendirebilirsin.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Öfke ve Kutuplaşma Etkileşimi', text: 'Sosyal medya algoritmaları güçlü duygular uyandıran içerikleri daha hızlı yayar. Tepki vermeden önce 10 saniye durup içeriğin amacını sorgulamak dijital olgunluktur.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Filtre Balonu Nedir?', text: 'Kişiselleştirilmiş arama ve akış sonuçları dünyayı tek bir pencereden görmene yol açabilir. Arada bir farklı uzmanlık alanlarından içerikler okumak ufkunu genişletir.' },
+      { cat: 'Algoritma Okuryazarlığı', title: 'Trend Listeleri Gerçeği Yansıtır mı?', text: 'Gündem başlıkları bazen bot hesaplar veya organize etiket kampanyalarıyla yapay olarak yükseltilebilir. Her trendi toplumun genel görüşü sanmamak gerekir.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Tık Tuzağı (Clickbait) Başlıklar', text: '"İnanamayacaksınız!" gibi abartılı başlıklar merak boşluğu yaratarak tıklama almayı hedefler. Haberin kaynağını ve içeriğin tamamını okumadan paylaşmamak önemlidir.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Görsel ve Video Bağlamı', text: 'Eski bir fotoğraf veya farklı bir ülkede çekilmiş video yeni bir olaymış gibi sunulabilir. Tersine görsel arama araçlarıyla içeriğin kaynağını saniyeler içinde doğrulayabilirsin.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Deepfake ve Yapay Zekâ İçerikleri', text: 'Yapay zekâ ile üretilen ses ve görüntüler gerçeğe çok yakın olabilir. Olağanüstü iddiaları mutlaka güvenilir haber ve bilim kaynaklarından teyit et.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Doğrulama Yanlılığı (Confirmation Bias)', text: 'İnsan zihni kendi inançlarını destekleyen bilgilere daha hızlı inanma eğilimindedir. Sosyal okuryazarlık, hoşumuza giden bilgiyi bile sorgulayabilmektir.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Tarih ve Kaynak Kontrolü', text: 'Yıllar önce yaşanmış bir olay sanki bugün olmuş gibi yeniden dolaşıma sokulabilir. Paylaşmadan önce içeriğin yayın tarihine mutlaka göz at.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Bilimsel Araştırma mı, Kişisel Yorum mu?', text: 'Sosyal medyada "bilim insanları kanıtladı" diye sunulan pek çok gönderi tekil görüşlere dayanır. Hakemli akademik kaynaklara atıf olup olmadığını kontrol et.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Ekran Görüntüsü Manipülasyonu', text: 'Sahte sosyal medya gönderisi veya mesaj ekran görüntüsü oluşturmak saniyeler sürer. Bir kişinin sözünü ekran görüntüsünden değil, doğrudan resmi hesabından doğrula.' },
+      { cat: 'Bilgi Doğrulama & Teyit', title: 'Panik ve Aciliyet Dili', text: '"Hemen paylaşın, silinmeden görün!" ifadeleri genellikle yanlış bilgi yayılımının en belirgin işaretidir. Aciliyet hissi oluşturulan içeriklerde iki kez düşün.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Dikkat En Değerli Sermayendir', text: 'Ücretsiz kullandığın platformlarda temel kaynak senin dikkatindir. Zamanını hangi içeriklere ayıracağını bilinçli seçmek kendi hayatına yatırım yapmaktır.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Kırmızı Bildirim Rozetlerinin Psikolojisi', text: 'Kırmızı renk insan beyninde aciliyet algısı oluşturur. Gereksiz uygulama bildirimlerini kapatmak gün içindeki bölünmeleri %40’a kadar azaltabilir.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Odaklanma Maliyeti (Attention Residue)', text: 'Ders çalışırken telefona sadece 30 saniye bakmak bile zihnin konuya tam odaklanmasını 10-15 dakika geciktirebilir. Çalışma bloklarında telefonu sessize al.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Kısa Video Formatları ve Sabır Eşiği', text: '15-30 saniyelik hızlı tüketilen videolar, uzun makaleleri okuma veya ders dinleme sabrını zorlayabilir. Günlük uzun okuma pratikleri odak kasını güçlendirir.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Çoklu Görev (Multitasking) Yanılgısı', text: 'Aynı anda hem video izleyip hem ders çalışmak verimi artırmaz; aksine öğrenme kalitesini düşürür. Tek bir işe odaklanmak sana daha fazla boş zaman kazandırır.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Gri Tonlama (Grayscale) Modu', text: 'Telefon ekranını siyah-beyaz moda almak, renkli ikonların çekiciliğini azaltarak ekran süreni doğal biçimde düşürmene yardımcı olur.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Ana Ekran Düzeni', text: 'En sık kullandığın sosyal medya uygulamalarını ana ekrandan kaldırıp bir klasör içine taşımak, refleksif dokunuşları fark etmeni sağlar.' },
+      { cat: 'Dikkat Ekonomisi', title: 'Bilinçli Giriş Kuralı', text: 'Bir uygulamayı açmadan önce kendine "Şu an buraya neden giriyorum?" diye sormak amaçsız gezinmeyi engelleyen en basit alışkanlıktır.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Dijital Ayak İzin Kalıcıdır', text: 'Beğendiğin, yorum yaptığın veya paylaştığın her içerik dijital kimliğinin bir parçası olur. Yıllar sonra da arkasında durabileceğin paylaşımlar yap.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Konum Paylaşımı Güvenliği', text: 'Bulunduğun mekânı gerçek zamanlı paylaşmak fiziksel güvenliğini etkileyebilir. Hikâye paylaşımlarını mekândan ayrıldıktan sonra yapmak daha güvenlidir.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Uygulama İzinlerini Gözden Geçir', text: 'Bir fotoğraf düzenleme uygulamasının rehberine veya konumuna erişmesine gerek yoktur. Telefon ayarlarından gereksiz izinleri düzenli olarak kapat.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Güçlü Parola ve İki Aşamalı Doğrulama', text: 'Her hesap için farklı parola kullanmak ve iki faktörlü doğrulamayı (2FA) açmak dijital hesaplarını ele geçirilmeye karşı korur.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Oltalama (Phishing) Bağlantıları', text: '"Hesabınız telif hakkı nedeniyle kapatılacak" veya "Ücretsiz hediye kazandınız" mesajlarındaki bağlantılara asla tıklama; resmi uygulama içinden kontrol et.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Çerez ve Veri Takibi', text: 'Ziyaret ettiğin web siteleri ve izlediğin videolar ilgi alanı profilini çıkarır. Tarayıcı gizlilik ayarlarını düzenlemek veri kontrolünü artırır.' },
+      { cat: 'Dijital Mahremiyet & Ayak İzi', title: 'Başkalarının Mahremiyetine Saygı', text: 'Arkadaşlarının fotoğraf veya videolarını paylaşmadan önce onlardan izin almak dijital etik ve karşılıklı güvenin temelidir.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'Vitrin Etkisi ve Gerçek Hayat', text: 'Sosyal medyada herkes genellikle hayatının en parlak anlarını paylaşır. Başkalarının vitriniyle kendi kamera arkanı kıyaslamak gerçekçi değildir.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'FOMO (Gelişmeleri Kaçırma Korkusu)', text: 'Her an çevrimiçi kalmaya çalışmak zihinsel yorgunluk yaratır. Çevrimdışı kalmak hiçbir şeyi kaçırmak değil, bulunduğun anı yaşamaktır.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'JOMO (Kaçırmanın Keyfi)', text: 'Sosyal medyadan uzaklaşıp gerçek bir sohbete, kitaba veya doğaya odaklanmanın verdiği huzuru keşfetmeye JOMO denir.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'Filtreler ve Beden Algısı', text: 'Güzellik filtreleri ve düzenlenmiş fotoğraflar gerçekçi olmayan standartlar oluşturabilir. Kendini dijital efektlerle değil, gerçek değerlerinle kabul et.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'Uyku ve Mavi Işık İlişkisi', text: 'Gece geç saatlerde ekrana bakmak melatonin hormonunu baskılayarak uyku kalitesini düşürür. Yatmadan 30 dakika önce ekransız bir rutin oluştur.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'Pasif Tüketim vs. Aktif Üretim', text: 'Saatlerce sadece başkalarının hayatını izlemek yerine; ilgi alanınla ilgili içerik üretmek, öğrenmek veya iletişim kurmak daha tatmin edicidir.' },
+      { cat: 'Sosyal Karşılaştırma & Esenlik', title: 'Takip Listeni Temizle', text: 'Sana kendini yetersiz, gergin veya mutsuz hissettiren hesapları takipten çıkmak dijital alanını sağlıklı tutmanın en doğal yoludur.' },
+      { cat: 'Dijital İletişim & Nezaket', title: 'Ekran Arkasında İnsan Var', text: 'Çevrimiçi yorum yazarken karşında gerçek bir insan olduğunu unutma. Yüz yüze söylemeyeceğin bir sözü dijital ortamda da yazmamak dijital nezakettir.' },
+      { cat: 'Dijital İletişim & Nezaket', title: 'Siber Zorbalığa Seyirci Kalma', text: 'Dijital ortamda hakaret veya zorbalıkla karşılaştığında destekleyici olmak ve platformun bildirim araçlarını kullanmak topluluk sağlığını korur.' },
+      { cat: 'Dijital İletişim & Nezaket', title: 'Yanlış Anlaşılma Payı', text: 'Yazılı mesajlarda ses tonu ve mimik olmadığı için ifadeler sert algılanabilir. Önemli konuları mesajlaşmak yerine yüz yüze veya sesli konuşmak daha sağlıklıdır.' },
+      { cat: 'Dijital İletişim & Nezaket', title: 'Phubbing (Telefonla İlgilenip Karşındakini İhmal Etme)', text: 'Arkadaşlarınla buluştuğunda telefonu masanın üzerinde ters çevirmek veya çantaya koymak, karşı tarafa değer verdiğini göstermenin en net yoludur.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Sabah İlk 30 Dakika Kuralı', text: 'Uyanır uyanmaz telefona bakmak günün kontrolünü başkalarının gündemine bırakmaktır. İlk 30 dakikayı kendine ve kahvaltına ayır.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Ekransız Yemek Saatleri', text: 'Yemek yerken video izlememek hem sindirimi destekler hem de gün içinde zihnine kısa bir dinlenme molası verir.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: '20-20-20 Göz Sağlığı Kuralı', text: 'Her 20 dakikada bir, 20 saniye boyunca en az 20 adım (6 metre) uzağa bakmak ekran kaynaklı göz yorgunluğunu önler.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Telefonu Yatak Odasının Dışında Şarj Et', text: 'Klasik bir çalar saat edinip telefonu odanın dışında şarj etmek, hem gece uykunu hem de sabah uyanma kaliteni iyileştirir.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Haftalık Ekran Süresi Özeti', text: 'Haftada bir kez telefonunun ekran süresi raporuna yargılamadan göz atmak, zamanının nereye gittiğini objektif görmeni sağlar.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Alternatif B Planı Hazırla', text: 'Canın sıkıldığında elin otomatik telefona gidiyorsa; yanında bir kitap, not defteri veya kulaklıkla dinleyebileceğin bir podcast bulundur.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Küçük Adımların Gücü', text: 'Sosyal medyayı bir anda tamamen bırakmaya çalışmak yerine günde 30 dakika azaltmak çok daha sürdürülebilir ve kalıcıdır.' },
+      { cat: 'Sağlıklı Dijital Alışkanlıklar', title: 'Dijital Minimalizm Yaklaşımı', text: 'Hayatına gerçekten değer katan 2-3 dijital platformu bilinçli kullanıp, sadece zaman tüketen uygulamaları azaltmak zihinsel ferahlık sağlar.' },
+      { cat: 'Üniversite & Akademik Denge', title: 'Pomodoro ve Ödül Dengesi', text: '45 dakikalık kesintisiz ders çalışmanın ardından 10 dakikalık bilinçli bir mola vermek, sosyal medyayı erteleme aracı olmaktan çıkarır.' },
+      { cat: 'Üniversite & Akademik Denge', title: 'Kampüs Hayatını Kaçırma', text: 'Üniversite yılları kulüpler, seminerler ve yüz yüze dostluklarla zenginleşir. Ekran sürenden kazandığın haftalık 5 saat bile yeni bir yetkinlik kazandırabilir.' },
+      { cat: 'Üniversite & Akademik Denge', title: 'Öğrenme Amaçlı Kullanım', text: 'Sosyal medyayı yalnızca tüketim için değil; alanındaki akademisyenleri, bilimsel gelişmeleri ve kariyer fırsatlarını takip etmek için de kullanabilirsin.' },
+      { cat: 'Üniversite & Akademik Denge', title: 'Sınav Dönemi Bildirim Detoksu', text: 'Vize ve final haftalarında sosyal medya uygulamalarını geçici olarak ana ekrandan kaldırmak ders çalışma süreni verimli kullanmanı sağlar.' },
+      { cat: 'Üniversite & Akademik Denge', title: 'Zamanının Sahibi Sensin', text: 'Teknoloji iyi bir yardımcıdır; ancak kontrol sende olduğu sürece. Bugün attığın küçük bir farkındalık adımı tüm yılını değiştirebilir.' }
+    ];
+
+    let literacyIndex = 0;
+    let literacyPaused = false;
+    let literacyProgress = 0;
+    let literacyTimer = null;
+    const LITERACY_DURATION_MS = 9000;
+    const LITERACY_TICK_MS = 100;
+
+    function initLiteracyCards() {
+      renderLiteracyCard();
+      startLiteracyTimer();
+    }
+
+    function renderLiteracyCard() {
+      const card = LITERACY_CARDS[literacyIndex];
+      const bodyEl = document.getElementById('literacy-card-body');
+      const catEl = document.getElementById('literacy-category-badge');
+      const countEl = document.getElementById('literacy-counter');
+      const titleEl = document.getElementById('literacy-card-title');
+      const textEl = document.getElementById('literacy-card-text');
+      const barEl = document.getElementById('literacy-progress-bar');
+
+      if (!card || !bodyEl) return;
+
+      bodyEl.style.opacity = '0.35';
+      setTimeout(() => {
+        catEl.textContent = card.cat;
+        countEl.textContent = `${literacyIndex + 1} / ${LITERACY_CARDS.length}`;
+        titleEl.textContent = card.title;
+        textEl.textContent = card.text;
+        bodyEl.style.opacity = '1';
+      }, 140);
+
+      literacyProgress = 0;
+      if (barEl) barEl.style.width = '0%';
+    }
+
+    function startLiteracyTimer() {
+      clearInterval(literacyTimer);
+      literacyTimer = setInterval(() => {
+        if (literacyPaused) return;
+        literacyProgress += (LITERACY_TICK_MS / LITERACY_DURATION_MS) * 100;
+        const barEl = document.getElementById('literacy-progress-bar');
+        if (barEl) barEl.style.width = `${Math.min(100, literacyProgress)}%`;
+
+        if (literacyProgress >= 100) {
+          literacyIndex = (literacyIndex + 1) % LITERACY_CARDS.length;
+          renderLiteracyCard();
+        }
+      }, LITERACY_TICK_MS);
+    }
+
+    function nextLiteracyCard() {
+      literacyIndex = (literacyIndex + 1) % LITERACY_CARDS.length;
+      renderLiteracyCard();
+    }
+
+    function prevLiteracyCard() {
+      literacyIndex = (literacyIndex - 1 + LITERACY_CARDS.length) % LITERACY_CARDS.length;
+      renderLiteracyCard();
+    }
+
+    function toggleLiteracyAutoplay() {
+      literacyPaused = !literacyPaused;
+      const btn = document.getElementById('btn-literacy-play');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${literacyPaused ? 'play' : 'pause'}" class="w-4 h-4"></i>`;
+        refreshIcons();
+      }
+    }
+  </script>
+</body>
+</html>
