@@ -778,17 +778,16 @@
 
     // Kendi Firebase Console bilgilerinizi buraya yapıştırabilirsiniz.
     // Anahtarlar girilmemiş olsa dahi uygulama otomatik yerel yedek (fallback) ile hatasız çalışır.
-    const firebaseConfig = { 
-  apiKey : "AIzaSyCiC-YHg-7V9ppB5G25Q9LoDtb8jsbUxfA" , 
-  authDomain : "bagim-9d8ee.firebaseapp.com" , 
-  Veritabanı URL'si : "https://bagim-9d8ee-default-rtdb.europe-west1.firebasedatabase.app" , 
-  projeId : "bagim-9d8ee" , 
-  depolama kovası : "bagim-9d8ee.firebasestorage.app" , 
-  messagingSenderId : "253108340779" , 
-  appId : "1:253108340779:web:d69462b88acb10725a826e" , 
-  ölçümId : "G-9K8T1TQL1L" 
+    const firebaseConfig = {
+  apiKey: "AIzaSyCiC-YHg-7V9ppB5G25Q9LoDtb8jsbUxfA",
+  authDomain: "bagim-9d8ee.firebaseapp.com",
+  databaseURL: "https://bagim-9d8ee-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "bagim-9d8ee",
+  storageBucket: "bagim-9d8ee.firebasestorage.app",
+  messagingSenderId: "253108340779",
+  appId: "1:253108340779:web:4064dcb08ad9891a5a826e",
+  measurementId: "G-58PLN9C045"
 };
-
     let db = null;
     let responsesCol = null;
     let isFirebaseReady = false;
