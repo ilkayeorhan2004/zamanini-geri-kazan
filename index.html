@@ -974,14 +974,14 @@
       <div id="ashParticlesLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
       <!-- Üst İğneleyici Etiket -->
-      <div class="relative z-10 mt-2">
+      <div id="finaleTopTag" class="relative z-10 mt-2">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-rose-500/20 text-rose-300 border border-rose-500/35">
           <span>💸</span> UNUTMA! KASA HER ZAMAN KAZANIR
         </span>
       </div>
 
       <!-- Orta İzmarit Sönüşü & Tütün Endüstrisi Mesajı -->
-      <div class="relative z-10 my-auto flex flex-col items-center max-w-[335px]">
+      <div id="finaleDefaultBody" class="relative z-10 my-auto flex flex-col items-center max-w-[335px]">
         <!-- Sönen İzmarit & Yükselen Son Duman SVG -->
         <div class="relative mb-2">
           <svg viewBox="0 0 220 105" class="w-48 h-auto overflow-visible">
@@ -1024,6 +1024,19 @@
             <span class="font-extrabold text-amber-300">+1 Abone Kazandı</span>
           </div>
         </div>
+      </div>
+
+      <!-- "Tamamla" Butonuna Basılınca Gösterilen "Bekliyoruz" Ekranı -->
+      <div id="finaleWaitingBody" class="hidden relative z-10 my-auto flex flex-col items-center max-w-[335px]">
+        <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-4xl mb-4 float-soft shadow-lg shadow-emerald-500/20">
+          💚
+        </div>
+        <h3 class="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tight">
+          Bekliyoruz...
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+          Mavi alandan özgürlüğüne atacağın ilk adımda her zaman yanındayız.
+        </p>
       </div>
 
       <!-- Alt Kapanış Butonları -->
@@ -1258,22 +1271,106 @@
       // Arka Plan MP3 Müziği Kontrolü (Kısık Ses: %18)
       const bgMusicAudio = document.getElementById('bgMusicAudio');
       const BG_MUSIC_VOLUME = 0.18;
+      let ambientLoopTimer = null;
+      let isAmbientRunning = false;
 
       if (bgMusicAudio) {
         bgMusicAudio.volume = BG_MUSIC_VOLUME;
       }
 
+      // Harici dosya olmadan çalışan, atmosfere uygun derin ambient synth arka plan müziği
+      function startSynthAmbientMusic() {
+        if (!isSoundEnabled || isAmbientRunning) return;
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        isAmbientRunning = true;
+        // D minör atmosferik akor dizisi (Dm9 -> Bbmaj7 -> Gm7 -> Am7)
+        const chords = [
+          [146.83, 220.00, 261.63, 329.63], // Dm9
+          [116.54, 174.61, 220.00, 293.66], // Bbmaj7
+          [98.00, 146.83, 174.61, 233.08],  // Gm7
+          [110.00, 164.81, 196.00, 261.63]  // Am7
+        ];
+        let step = 0;
+
+        function playAmbientBar() {
+          if (!isSoundEnabled || !isAmbientRunning || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const notes = chords[step % chords.length];
+          step++;
+
+          // Derin sıcak bas pad
+          const bassOsc = audioCtx.createOscillator();
+          const bassFilter = audioCtx.createBiquadFilter();
+          const bassGain = audioCtx.createGain();
+          bassOsc.type = 'sine';
+          bassOsc.frequency.setValueAtTime(notes[0] / 2, now);
+          bassFilter.type = 'lowpass';
+          bassFilter.frequency.setValueAtTime(180, now);
+
+          bassGain.gain.setValueAtTime(0.0001, now);
+          bassGain.gain.linearRampToValueAtTime(0.042, now + 1.2);
+          bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 4.3);
+
+          bassOsc.connect(bassFilter);
+          bassFilter.connect(bassGain);
+          bassGain.connect(audioCtx.destination);
+          bassOsc.start(now);
+          bassOsc.stop(now + 4.4);
+
+          // Yumuşak ambient synth akor katmanları
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            // Hafif detune ile sinematik genişlik
+            osc.detune.setValueAtTime((idx - 1.5) * 6, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(520, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.015, now + 1.4);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + 4.35);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 4.4);
+          });
+        }
+
+        playAmbientBar();
+        ambientLoopTimer = setInterval(playAmbientBar, 4000);
+      }
+
+      function stopSynthAmbientMusic() {
+        isAmbientRunning = false;
+        if (ambientLoopTimer) {
+          clearInterval(ambientLoopTimer);
+          ambientLoopTimer = null;
+        }
+      }
+
       function tryStartBgMusic() {
-        if (!bgMusicAudio || !isSoundEnabled) return;
+        if (!isSoundEnabled) return;
+        startSynthAmbientMusic();
+        if (!bgMusicAudio) return;
         bgMusicAudio.volume = BG_MUSIC_VOLUME;
         if (bgMusicAudio.paused) {
           bgMusicAudio.play().catch(() => {
-            // Tarayıcı ilk dokunuşu bekliyorsa sessizce geç
+            // MP3 dosyası yoksa synth ambient müzik arka planda çalmaya devam eder
           });
         }
       }
 
-      // Kullanıcının ekrandaki ilk dokunuşunda arka plan MP3'ünü otomatik başlat
+      // Kullanıcının ekrandaki ilk dokunuşunda arka plan müziğini otomatik başlat
       ['click', 'touchstart'].forEach((evt) => {
         document.addEventListener(evt, () => {
           if (isSoundEnabled) {
@@ -1312,6 +1409,7 @@
             playUiTap(680);
             if (currentSlide === 2) startHeartbeatAndEkgLoop();
           } else {
+            stopSynthAmbientMusic();
             if (bgMusicAudio && !bgMusicAudio.paused) {
               bgMusicAudio.pause();
             }
@@ -1618,7 +1716,7 @@
         prevBtn.disabled = currentSlide === 0;
 
         if (currentSlide === totalSlides - 1) {
-          nextBtn.textContent = 'Final 🚬';
+          nextBtn.textContent = 'Tamamla';
           nextBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-rose-600 to-[#ff5722] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer';
           navHint.textContent = 'Karar senin...';
         } else {
@@ -1634,7 +1732,7 @@
         if (currentSlide < totalSlides - 1) {
           goToSlide(currentSlide + 1);
         } else {
-          triggerAshFinale();
+          triggerAshFinale('waiting');
         }
       }
 
@@ -1791,7 +1889,7 @@
       if (sarcasticFinaleBtn) {
         sarcasticFinaleBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          triggerAshFinale();
+          triggerAshFinale('default');
         });
       }
 
@@ -1864,31 +1962,49 @@
       // =========================================================
       // 6. İĞNELEYİCİ KAPANIŞ OVERLAYİ ("BİR DAL DAHA YAK")
       // =========================================================
-      function triggerAshFinale() {
+      function triggerAshFinale(mode = 'default') {
         stopHeartbeatAndEkgLoop();
-        playExtinguishAndRegister();
         const overlay = document.getElementById('ashFinaleOverlay');
         const particlesLayer = document.getElementById('ashParticlesLayer');
         const emberCore = document.getElementById('finalEmberCore');
+        const topTag = document.getElementById('finaleTopTag');
+        const defaultBody = document.getElementById('finaleDefaultBody');
+        const waitingBody = document.getElementById('finaleWaitingBody');
+        const backToSupportBtnEl = document.getElementById('backToSupportBtn');
 
         particlesLayer.innerHTML = '';
-        for (let i = 0; i < 26; i++) {
-          const flake = document.createElement('span');
-          const size = Math.random() * 5 + 3;
-          flake.style.position = 'absolute';
-          flake.style.left = `${Math.random() * 100}%`;
-          flake.style.top = `${Math.random() * 20 - 10}%`;
-          flake.style.width = `${size}px`;
-          flake.style.height = `${size * 0.7}px`;
-          flake.style.borderRadius = '2px';
-          flake.style.background = Math.random() > 0.3 ? 'rgba(148, 163, 184, 0.55)' : 'rgba(255, 87, 34, 0.75)';
-          flake.style.animation = `ashParticleDrop ${2.3 + Math.random() * 2.1}s linear ${Math.random() * 1.1}s infinite`;
-          particlesLayer.appendChild(flake);
-        }
 
-        emberCore.classList.remove('ember-dying');
-        void emberCore.offsetWidth;
-        emberCore.classList.add('ember-dying');
+        if (mode === 'waiting') {
+          playUiTap(640);
+          if (topTag) topTag.classList.add('hidden');
+          if (defaultBody) defaultBody.classList.add('hidden');
+          if (waitingBody) waitingBody.classList.remove('hidden');
+          if (backToSupportBtnEl) backToSupportBtnEl.classList.add('hidden');
+        } else {
+          playExtinguishAndRegister();
+          if (topTag) topTag.classList.remove('hidden');
+          if (defaultBody) defaultBody.classList.remove('hidden');
+          if (waitingBody) waitingBody.classList.add('hidden');
+          if (backToSupportBtnEl) backToSupportBtnEl.classList.remove('hidden');
+
+          for (let i = 0; i < 26; i++) {
+            const flake = document.createElement('span');
+            const size = Math.random() * 5 + 3;
+            flake.style.position = 'absolute';
+            flake.style.left = `${Math.random() * 100}%`;
+            flake.style.top = `${Math.random() * 20 - 10}%`;
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size * 0.7}px`;
+            flake.style.borderRadius = '2px';
+            flake.style.background = Math.random() > 0.3 ? 'rgba(148, 163, 184, 0.55)' : 'rgba(255, 87, 34, 0.75)';
+            flake.style.animation = `ashParticleDrop ${2.3 + Math.random() * 2.1}s linear ${Math.random() * 1.1}s infinite`;
+            particlesLayer.appendChild(flake);
+          }
+
+          emberCore.classList.remove('ember-dying');
+          void emberCore.offsetWidth;
+          emberCore.classList.add('ember-dying');
+        }
 
         overlay.classList.remove('hidden');
         overlay.classList.add('ash-overlay-active');
