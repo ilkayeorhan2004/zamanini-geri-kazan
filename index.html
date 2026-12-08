@@ -1027,16 +1027,90 @@
       </div>
 
       <!-- "Tamamla" Butonuna Basılınca Gösterilen "Bekliyoruz" Ekranı -->
-      <div id="finaleWaitingBody" class="hidden relative z-10 my-auto flex flex-col items-center max-w-[335px]">
-        <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-4xl mb-4 float-soft shadow-lg shadow-emerald-500/20">
+      <div id="finaleWaitingBody" class="hidden relative z-10 my-auto flex flex-col items-center w-full max-w-[340px]">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-3xl mb-3 float-soft shadow-lg shadow-emerald-500/20">
           💚
         </div>
-        <h3 class="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tight">
+        <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight">
           Bekliyoruz...
         </h3>
-        <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+        <p class="text-xs text-slate-300 mt-1.5 mb-3.5 leading-relaxed">
           Mavi alandan özgürlüğüne atacağın ilk adımda her zaman yanındayız.
         </p>
+
+        <!-- Bekliyoruz Ekranı Destek Hatları (ALO 171, ALO 115 YEDAM, Mediko) -->
+        <div class="w-full space-y-2 text-left">
+          <!-- 1. ALO 171 -->
+          <div class="glass-panel rounded-2xl p-2.5 border border-emerald-400/30 bg-gradient-to-r from-emerald-950/50 to-slate-900/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-sm shrink-0">
+                📞
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-black text-white">ALO 171</span>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">7/24</span>
+                </div>
+                <p class="text-[10px] text-slate-300 truncate">Sigara Bırakma Danışma Hattı</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-copy="171" data-label="ALO 171" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+                📋
+              </button>
+              <a href="tel:171" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md shadow-emerald-500/25 active:scale-95 transition-all">
+                Ara
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. ALO 115 (YEDAM) -->
+          <div class="glass-panel rounded-2xl p-2.5 border border-[#38bdf8]/30 bg-gradient-to-r from-sky-950/50 to-slate-900/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-[#38bdf8]/20 border border-[#38bdf8]/30 flex items-center justify-center text-sm shrink-0">
+                💚
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-black text-white">ALO 115 YEDAM</span>
+                </div>
+                <p class="text-[10px] text-slate-300 truncate">Yeşilay Danışmanlık Merkezi</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-copy="115" data-label="ALO 115 YEDAM" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+                📋
+              </button>
+              <a href="tel:115" class="px-2.5 py-1.5 rounded-xl bg-[#38bdf8] hover:brightness-110 text-slate-950 font-extrabold text-xs shadow-md shadow-[#38bdf8]/25 active:scale-95 transition-all">
+                Ara
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. Mediko (0312 305 15 27) -->
+          <div class="glass-panel rounded-2xl p-2.5 border border-amber-400/30 bg-gradient-to-r from-amber-950/45 to-slate-900/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-sm shrink-0">
+                🏥
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-black text-white">Mediko</span>
+                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">0312 305 15 27</span>
+                </div>
+                <p class="text-[10px] text-slate-300 truncate">Üniversite Sağlık ve Psikolojik Danışma</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-copy="03123051527" data-label="Mediko (0312 305 15 27)" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+                📋
+              </button>
+              <a href="tel:03123051527" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md shadow-amber-500/25 active:scale-95 transition-all">
+                Ara
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Alt Kapanış Butonları -->
@@ -1268,9 +1342,9 @@
       let isSoundEnabled = true;
       let lastSliderTickTime = 0;
 
-      // Arka Plan MP3 Müziği Kontrolü (Kısık Ses: %18)
+      // Arka Plan MP3 Müziği Kontrolü (Ses Seviyesi: %50)
       const bgMusicAudio = document.getElementById('bgMusicAudio');
-      const BG_MUSIC_VOLUME = 0.18;
+      const BG_MUSIC_VOLUME = 0.50;
       let ambientLoopTimer = null;
       let isAmbientRunning = false;
 
@@ -1300,7 +1374,7 @@
           const notes = chords[step % chords.length];
           step++;
 
-          // Derin sıcak bas pad
+          // Derin sıcak bas pad (%50 ses düzeyine uygun güçlendirilmiş kazanç)
           const bassOsc = audioCtx.createOscillator();
           const bassFilter = audioCtx.createBiquadFilter();
           const bassGain = audioCtx.createGain();
@@ -1310,7 +1384,7 @@
           bassFilter.frequency.setValueAtTime(180, now);
 
           bassGain.gain.setValueAtTime(0.0001, now);
-          bassGain.gain.linearRampToValueAtTime(0.042, now + 1.2);
+          bassGain.gain.linearRampToValueAtTime(0.115, now + 1.2);
           bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 4.3);
 
           bassOsc.connect(bassFilter);
@@ -1319,7 +1393,7 @@
           bassOsc.start(now);
           bassOsc.stop(now + 4.4);
 
-          // Yumuşak ambient synth akor katmanları
+          // Yumuşak ambient synth akor katmanları (%50 ses düzeyine uygun kazanç)
           notes.forEach((freq, idx) => {
             const osc = audioCtx.createOscillator();
             const filter = audioCtx.createBiquadFilter();
@@ -1334,7 +1408,7 @@
             filter.frequency.setValueAtTime(520, now);
 
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.015, now + 1.4);
+            gain.gain.linearRampToValueAtTime(0.042, now + 1.4);
             gain.gain.exponentialRampToValueAtTime(0.0005, now + 4.35);
 
             osc.connect(filter);
