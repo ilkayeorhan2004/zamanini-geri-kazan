@@ -74,7 +74,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.65;
+      opacity: 0.82;
     }
 
     /* Slayt Görünürlük & Tıklama İzolasyonu */
@@ -116,24 +116,105 @@
       }
     }
 
-    /* SVG & Sahne Animasyonları */
+    /* Gerçekçi Kor, Kül ve Kıvrılarak Yükselen Duman Animasyonları */
     @keyframes emberPulse {
-      0%, 100% { filter: drop-shadow(0 0 8px #ff5722) drop-shadow(0 0 18px #ef4444); opacity: 0.92; }
-      50% { filter: drop-shadow(0 0 18px #ff7043) drop-shadow(0 0 34px #dc2626); opacity: 1; }
+      0%, 100% {
+        filter: drop-shadow(0 0 6px #ff5722) drop-shadow(0 0 14px rgba(239, 68, 68, 0.85));
+        opacity: 0.88;
+      }
+      50% {
+        filter: drop-shadow(0 0 14px #fb923c) drop-shadow(0 0 28px #ef4444) drop-shadow(0 0 40px rgba(251, 146, 60, 0.55));
+        opacity: 1;
+      }
     }
 
-    @keyframes smokeRise {
-      0% { transform: translateY(0) scale(0.85); opacity: 0; }
-      30% { opacity: 0.6; }
-      100% { transform: translateY(-95px) scale(1.65) translateX(14px); opacity: 0; }
+    @keyframes realisticSmokeCurl1 {
+      0% {
+        transform: translate(0px, 4px) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.72;
+      }
+      55% {
+        transform: translate(10px, -48px) scale(1.25) rotate(7deg);
+        opacity: 0.45;
+      }
+      100% {
+        transform: translate(-8px, -112px) scale(1.85) rotate(-9deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes realisticSmokeCurl2 {
+      0% {
+        transform: translate(0px, 2px) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      22% {
+        opacity: 0.6;
+      }
+      60% {
+        transform: translate(-12px, -55px) scale(1.35) rotate(-8deg);
+        opacity: 0.36;
+      }
+      100% {
+        transform: translate(16px, -124px) scale(2.05) rotate(11deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes realisticSmokePlume {
+      0% {
+        transform: translate(0px, 0px) scale(0.7);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.42;
+      }
+      100% {
+        transform: translate(6px, -108px) scale(2.2);
+        opacity: 0;
+      }
     }
 
     @keyframes heartBeatFast {
-      0%, 100% { transform: scale(1); }
-      15% { transform: scale(1.18); }
-      30% { transform: scale(0.98); }
-      45% { transform: scale(1.14); }
-      65% { transform: scale(1); }
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 6px 14px rgba(225, 29, 72, 0.35)); }
+      14% { transform: scale(1.13); filter: drop-shadow(0 10px 24px rgba(244, 63, 94, 0.75)); }
+      28% { transform: scale(0.98); filter: drop-shadow(0 5px 12px rgba(225, 29, 72, 0.3)); }
+      42% { transform: scale(1.10); filter: drop-shadow(0 8px 20px rgba(244, 63, 94, 0.65)); }
+      68% { transform: scale(1); filter: drop-shadow(0 6px 14px rgba(225, 29, 72, 0.35)); }
+    }
+
+    @keyframes coronaryPulse {
+      0%, 100% { opacity: 0.45; stroke-width: 1.4; }
+      18%, 42% { opacity: 1; stroke-width: 2.2; }
+    }
+
+    @keyframes ekgScroll {
+      0% { stroke-dashoffset: 600; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes monitorSweep {
+      0% { left: -12%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { left: 105%; opacity: 0; }
+    }
+
+    .coronary-vein {
+      animation: coronaryPulse 0.62s infinite ease-in-out;
+    }
+
+    .ekg-sweep-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14%;
+      background: linear-gradient(90deg, transparent 0%, rgba(244, 63, 94, 0.28) 75%, rgba(251, 113, 133, 0.85) 100%);
+      pointer-events: none;
+      animation: monitorSweep 2.1s linear infinite;
     }
 
     @keyframes ekgScroll {
@@ -152,18 +233,161 @@
       50% { transform: scale(1.35); opacity: 1; }
     }
 
+    @keyframes brainPulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.97); }
+      50% { opacity: 0.9; transform: scale(1.03); }
+    }
+
+    @keyframes impulsePacket {
+      0% { stroke-dashoffset: 180; opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .brain-core-aura {
+      transform-origin: center;
+      animation: brainPulseGlow 2.2s ease-in-out infinite;
+    }
+
+    .neural-impulse {
+      stroke-dasharray: 24 156;
+      animation: impulsePacket 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-5px); }
     }
 
-    .ember-glow {
-      animation: emberPulse 1.6s infinite ease-in-out;
+    /* 3D X-Ray Sigara & Tarama Çizgileri Animasyonları (Slayt 4) */
+    @keyframes cig3dFloat {
+      0%, 100% { transform: rotateX(12deg) rotateY(-10deg) rotateZ(-22deg) translateY(0px); }
+      50% { transform: rotateX(18deg) rotateY(8deg) rotateZ(-19deg) translateY(-6px); }
     }
 
-    .smoke-wisp-1 { animation: smokeRise 3.2s infinite ease-out; }
-    .smoke-wisp-2 { animation: smokeRise 3.9s infinite ease-out 1.1s; }
-    .smoke-wisp-3 { animation: smokeRise 3.5s infinite ease-out 2.1s; }
+    @keyframes xrayBeamScan {
+      0%, 100% { transform: translate(-50%, -44px) scaleX(0.92); opacity: 0.45; }
+      50% { transform: translate(-50%, 44px) scaleX(1.06); opacity: 0.95; }
+    }
+
+    @keyframes xrayClickSweepVertical {
+      0% { top: 6%; opacity: 0; transform: scaleX(0.85); }
+      18% { opacity: 1; transform: scaleX(1.02); }
+      82% { opacity: 1; transform: scaleX(1.02); }
+      100% { top: 92%; opacity: 0; transform: scaleX(0.85); }
+    }
+
+    @keyframes xrayBodySweepHorizontal {
+      0% { left: -35%; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { left: 115%; opacity: 0; }
+    }
+
+    @keyframes xrayLineDraw {
+      from { stroke-dashoffset: 160; opacity: 0; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @keyframes xrayTagPop {
+      from { opacity: 0; transform: scale(0.82) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .xray-stage-3d {
+      perspective: 900px;
+    }
+
+    .cig-3d-object {
+      transform-style: preserve-3d;
+      animation: cig3dFloat 4.8s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+    }
+
+    .cig-3d-object.pulse-hit {
+      animation: none;
+      transform: rotateX(6deg) rotateY(0deg) rotateZ(-20deg) scale(1.07);
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85));
+    }
+
+    .xray-scanner-beam {
+      animation: xrayBeamScan 2.8s ease-in-out infinite;
+    }
+
+    .xray-active-sweep {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 6%;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.24) 50%, rgba(125, 211, 252, 0.95) 52%, rgba(56, 189, 248, 0) 100%);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 25;
+    }
+
+    .xray-active-sweep.scanning {
+      animation: xrayClickSweepVertical 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cig-internal-scanner {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -35%;
+      width: 34%;
+      background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.95) 50%, transparent 100%);
+      box-shadow: 0 0 16px #38bdf8;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cig-internal-scanner.scanning {
+      animation: xrayBodySweepHorizontal 0.56s ease-in-out forwards;
+    }
+
+    .xray-callout-line {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      opacity: 0;
+    }
+
+    .xray-callout-line.revealed {
+      animation: xrayLineDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .xray-callout-tag {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .xray-callout-tag.revealed {
+      pointer-events: auto;
+      animation: xrayTagPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s forwards;
+    }
+
+    .ember-glow {
+      animation: emberPulse 1.7s infinite ease-in-out;
+    }
+
+    .smoke-wisp-1 {
+      transform-origin: 258px 102px;
+      animation: realisticSmokeCurl1 3.6s infinite ease-out;
+    }
+    .smoke-wisp-2 {
+      transform-origin: 264px 104px;
+      animation: realisticSmokeCurl2 4.3s infinite ease-out 1.15s;
+    }
+    .smoke-wisp-3 {
+      transform-origin: 260px 100px;
+      animation: realisticSmokePlume 4.0s infinite ease-out 2.1s;
+    }
+    .smoke-wisp-4 {
+      transform-origin: 266px 105px;
+      animation: realisticSmokeCurl1 4.8s infinite ease-out 0.6s;
+    }
 
     .heart-fast {
       transform-origin: center;
@@ -329,58 +553,149 @@
         </p>
       </div>
 
-      <!-- İnteraktif Sigara Sahnesi -->
+      <!-- Gerçekçi İnteraktif Sigara & Katmanlı Duman Sahnesi -->
       <div class="relative flex flex-col items-center justify-center my-1.5 py-4 px-3 rounded-3xl glass-panel border-[#38bdf8]/25">
         <div id="cigaretteTouchZone" role="button" tabindex="0" aria-label="Sigara görseline dokun" class="w-full flex flex-col items-center cursor-pointer group">
-          <svg viewBox="0 0 320 175" class="w-full max-w-[285px] h-auto overflow-visible">
+          <svg viewBox="0 0 320 185" class="w-full max-w-[295px] h-auto overflow-visible">
             <defs>
-              <linearGradient id="filterGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#d97706"/>
-                <stop offset="100%" stop-color="#f59e0b"/>
+              <!-- 3D Silindirik Mantar Filtre Gradyanı -->
+              <linearGradient id="realisticFilterCyl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b45309"/>
+                <stop offset="22%" stop-color="#f59e0b"/>
+                <stop offset="42%" stop-color="#fbbf24"/>
+                <stop offset="75%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#78350f"/>
               </linearGradient>
-              <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#e2e8f0"/>
-                <stop offset="85%" stop-color="#cbd5e1"/>
-                <stop offset="100%" stop-color="#475569"/>
+
+              <!-- Mantar Benek Dokusu -->
+              <pattern id="corkDots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.8" fill="#78350f" opacity="0.45"/>
+                <circle cx="6" cy="5" r="0.7" fill="#fef3c7" opacity="0.35"/>
+                <circle cx="3" cy="7" r="0.6" fill="#92400e" opacity="0.4"/>
+              </pattern>
+
+              <!-- 3D Silindirik Sigara Kağıdı Gövdesi -->
+              <linearGradient id="realisticPaperCyl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1"/>
+                <stop offset="24%" stop-color="#ffffff"/>
+                <stop offset="48%" stop-color="#f8fafc"/>
+                <stop offset="82%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#64748b"/>
               </linearGradient>
-              <radialGradient id="emberCore" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#ff5722"/>
-                <stop offset="100%" stop-color="#dc2626"/>
+
+              <!-- Kağıt Yanma Kenarı Kararması -->
+              <linearGradient id="paperCharEdge" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(15,23,42,0)"/>
+                <stop offset="65%" stop-color="rgba(68,64,60,0.55)"/>
+                <stop offset="100%" stop-color="#1c1917"/>
+              </linearGradient>
+
+              <!-- Gerçekçi Çatlak Kül Dokusu -->
+              <linearGradient id="realisticAshGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b"/>
+                <stop offset="30%" stop-color="#cbd5e1"/>
+                <stop offset="65%" stop-color="#475569"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+
+              <!-- İçten Parlayan Gerçekçi Kor Ateşi -->
+              <radialGradient id="realisticEmberCore" cx="35%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="28%" stop-color="#fb923c"/>
+                <stop offset="62%" stop-color="#ea580c"/>
+                <stop offset="88%" stop-color="#991b1b"/>
+                <stop offset="100%" stop-color="#292524"/>
               </radialGradient>
+
+              <!-- Yumuşak Organik Duman Bulanıklığı -->
+              <filter id="smokeBlurSoft" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.2"/>
+              </filter>
+              <filter id="smokeBlurWide" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6.5"/>
+              </filter>
+              <filter id="softGroundShadow" x="-20%" y="-40%" width="140%" height="180%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+              </filter>
             </defs>
 
-            <!-- Yükselen Duman Dalgaları -->
-            <g id="smokeGroup" class="transition-opacity duration-500 opacity-55">
-              <path class="smoke-wisp-1" d="M258,98 C252,75 274,62 264,38 C255,18 275,5 268,-15" fill="none" stroke="rgba(203,213,225,0.5)" stroke-width="5" stroke-linecap="round"/>
-              <path class="smoke-wisp-2" d="M265,100 C276,78 250,60 266,34 C278,14 256,0 264,-20" fill="none" stroke="rgba(148,163,184,0.4)" stroke-width="4" stroke-linecap="round"/>
-              <path class="smoke-wisp-3" d="M261,96 C248,80 272,56 258,30" fill="none" stroke="rgba(226,232,240,0.32)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Mavi Alan Zemin Parıltısı & Sigara Alt Gölgesi -->
+            <ellipse cx="160" cy="148" rx="118" ry="11" fill="rgba(56,189,248,0.14)"/>
+            <ellipse cx="152" cy="140" rx="108" ry="5.5" fill="rgba(2, 6, 23, 0.78)" filter="url(#softGroundShadow)"/>
+
+            <!-- Gerçekçi Çok Katmanlı Kıvrılan Duman Dalgaları -->
+            <g id="smokeGroup" class="transition-opacity duration-500 opacity-75">
+              <!-- Geniş Dağılan Yumuşak Duman Bulutu -->
+              <path class="smoke-wisp-3" filter="url(#smokeBlurWide)"
+                    d="M258,104 C245,84 275,64 256,36 C240,12 276,-8 258,-34"
+                    fill="none" stroke="rgba(226, 232, 240, 0.35)" stroke-width="16" stroke-linecap="round"/>
+
+              <!-- Ana İpeksi Duman Şeridi 1 -->
+              <path class="smoke-wisp-1" filter="url(#smokeBlurSoft)"
+                    d="M259,104 C252,86 272,72 260,50 C248,30 274,14 261,-10 C252,-26 268,-40 262,-54"
+                    fill="none" stroke="rgba(241, 245, 249, 0.62)" stroke-width="6.5" stroke-linecap="round"/>
+
+              <!-- İnce Kıvrılan Yan Duman İpliği 2 -->
+              <path class="smoke-wisp-2" filter="url(#smokeBlurSoft)"
+                    d="M264,106 C276,88 250,68 266,44 C279,24 252,4 268,-22 C276,-36 260,-50 266,-62"
+                    fill="none" stroke="rgba(203, 213, 225, 0.48)" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- Keskin Çekirdek Duman İzi 4 -->
+              <path class="smoke-wisp-4" filter="url(#smokeBlurSoft)"
+                    d="M261,105 C269,92 255,78 263,62 C270,46 256,32 264,16"
+                    fill="none" stroke="rgba(255, 255, 255, 0.55)" stroke-width="2.5" stroke-linecap="round"/>
             </g>
 
-            <!-- Mavi Alan Zemin Parıltısı -->
-            <ellipse cx="160" cy="138" rx="115" ry="10" fill="rgba(56,189,248,0.16)"/>
+            <!-- Gerçekçi 3D Silindirik Sigara Gövdesi -->
+            <g transform="translate(32, 106)">
+              <!-- 1. Filtre Gövdesi + Mantar Dokusu + Altın Halka -->
+              <rect x="0" y="0" width="66" height="23" rx="4" fill="url(#realisticFilterCyl)"/>
+              <rect x="0" y="0" width="66" height="23" rx="4" fill="url(#corkDots)"/>
+              <!-- Filtre İnce Çizgi & Metalik Altın/Kahve Şerit -->
+              <rect x="61" y="0" width="3.5" height="23" fill="#92400e"/>
+              <rect x="64.5" y="0" width="1.8" height="23" fill="#fbbf24" opacity="0.85"/>
 
-            <!-- Sigara Gövdesi -->
-            <g transform="translate(35, 102)">
-              <!-- Filtre -->
-              <rect x="0" y="0" width="64" height="22" rx="4" fill="url(#filterGrad)"/>
-              <line x1="64" y1="0" x2="64" y2="22" stroke="#b45309" stroke-width="2"/>
-              <!-- Kağıt Gövde -->
-              <rect x="64" y="0" width="160" height="22" fill="url(#paperGrad)"/>
-              <line x1="95" y1="0" x2="95" y2="22" stroke="#94a3b8" stroke-width="0.6" opacity="0.5"/>
-              <line x1="125" y1="0" x2="125" y2="22" stroke="#94a3b8" stroke-width="0.6" opacity="0.5"/>
-              <line x1="155" y1="0" x2="155" y2="22" stroke="#94a3b8" stroke-width="0.6" opacity="0.5"/>
-              <line x1="185" y1="0" x2="185" y2="22" stroke="#94a3b8" stroke-width="0.6" opacity="0.5"/>
-              <!-- Kül & Kor Uç -->
-              <path id="ashTip" d="M224,0 L236,2 L238,11 L234,20 L224,22 Z" fill="#334155"/>
-              <path id="emberTip" d="M224,1 L233,4 L235,11 L232,18 L224,21 Z" fill="url(#emberCore)" class="ember-glow transition-all duration-300"/>
+              <!-- 2. Gerçekçi Silindirik Kağıt Gövde -->
+              <rect x="66.3" y="0" width="144" height="23" fill="url(#realisticPaperCyl)"/>
+              <!-- Kağıt Üzerindeki İnce Üretim Halkaları -->
+              <g stroke="#94a3b8" stroke-width="0.55" opacity="0.45">
+                <line x1="84" y1="0.5" x2="84" y2="22.5"/>
+                <line x1="102" y1="0.5" x2="102" y2="22.5"/>
+                <line x1="120" y1="0.5" x2="120" y2="22.5"/>
+                <line x1="138" y1="0.5" x2="138" y2="22.5"/>
+                <line x1="156" y1="0.5" x2="156" y2="22.5"/>
+                <line x1="174" y1="0.5" x2="174" y2="22.5"/>
+                <line x1="192" y1="0.5" x2="192" y2="22.5"/>
+              </g>
+              <!-- Üst Silindir Işık Yansıması -->
+              <rect x="67" y="2.5" width="141" height="3.2" rx="1.5" fill="#ffffff" opacity="0.72"/>
+
+              <!-- 3. Yanma Sınırı Kömürleşmiş Kağıt Halkası -->
+              <path d="M203,0 L211,0.5 L212,6 L210.5,12 L212,17.5 L210.5,22.5 L203,23 Z" fill="url(#paperCharEdge)"/>
+
+              <!-- 4. Kor Ateş Tabakası (Kağıt ile Kül Arasında Parlayan Damarlar) -->
+              <path id="emberTip"
+                    d="M210,0.8 L220,1.6 L222,6.5 L219.5,11.5 L222.5,16.5 L219.5,21.5 L210,22.2 L211.5,16 L209.5,11.5 L211.5,6 Z"
+                    fill="url(#realisticEmberCore)"
+                    class="ember-glow transition-transform duration-300"/>
+
+              <!-- 5. Gerçekçi Pütürlü ve Çatlak Kül Ucu -->
+              <g id="ashTip">
+                <path d="M219,1.8 L233,3.2 L236,7.5 L234.5,12 L236.5,16.5 L232.5,20.8 L219,21.4 L221.5,16.5 L219,11.5 L221.5,6.5 Z"
+                      fill="url(#realisticAshGrad)"/>
+                <!-- Kül Üzerindeki Koyu Çatlak & Tütün Lifleri -->
+                <path d="M222,5.5 L231,6.2 M221,11.5 L234,11.8 M222,17 L231,16.5"
+                      stroke="#1e293b" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+                <path d="M224,8.5 L233,8.8 M223,14.5 L232,14.2"
+                      stroke="#f8fafc" stroke-width="0.7" stroke-linecap="round" opacity="0.5"/>
+              </g>
             </g>
 
             <!-- Mavi Alan Çerçeve Çizgisi -->
-            <rect x="14" y="10" width="292" height="152" rx="20" fill="none" stroke="rgba(56, 189, 248, 0.28)" stroke-dasharray="6 6"/>
+            <rect x="12" y="10" width="296" height="162" rx="20" fill="none" stroke="rgba(56, 189, 248, 0.28)" stroke-dasharray="6 6"/>
           </svg>
           <span id="emberStatusText" class="text-[11px] text-orange-300/90 font-medium -mt-1 mb-2">
-            🔥 Uçtaki kor 850°C’de yanıyor, dokun.
+            🔥 Uçtaki kor 850°C’de yanıyor, nefes çekmek için dokun.
           </span>
         </div>
 
@@ -418,46 +733,144 @@
         </p>
       </div>
 
-      <!-- Sinaptik Ağ & Beyin SVG Animasyonu -->
-      <div class="relative glass-panel rounded-3xl p-4 my-1.5 flex flex-col items-center">
-        <svg viewBox="0 0 300 175" class="w-full max-w-[265px] h-auto">
-          <defs>
-            <radialGradient id="brainGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="rgba(255,87,34,0.35)"/>
-              <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
-            </radialGradient>
-          </defs>
-          <circle cx="150" cy="88" r="82" fill="url(#brainGlow)"/>
+      <!-- Gerçekçi Anatomik Beyin, Korteks Kıvrımları & Sinaptik Ödül Yolu Sahnesi -->
+      <div class="relative glass-panel rounded-3xl p-3.5 my-1.5 flex flex-col items-center border border-[#38bdf8]/25 shadow-[0_12px_32px_rgba(255,87,34,0.12)] overflow-hidden">
+        <div class="relative w-full flex items-center justify-center">
+          <svg viewBox="0 0 320 185" class="w-full max-w-[295px] h-auto overflow-visible">
+            <defs>
+              <!-- Korteks 3D Hacim Gradyanı -->
+              <radialGradient id="realisticCortexGrad" cx="42%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+                <stop offset="48%" stop-color="#1e293b" stop-opacity="0.92"/>
+                <stop offset="85%" stop-color="#0f172a" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+              </radialGradient>
 
-          <!-- Stilize Beyin Silüeti -->
-          <path d="M95,120 C70,120 58,100 64,79 C60,59 78,39 102,39 C112,23 138,19 156,29 C178,19 206,25 214,45 C236,51 244,77 232,97 C236,117 216,131 194,127 L162,127 L156,149 L138,149 L142,127 Z"
-                fill="rgba(6, 13, 24, 0.88)" stroke="#38bdf8" stroke-width="2.2"/>
+              <!-- Ödül Merkezi (Nucleus Accumbens / VTA) Sıcak Ateş Parıltısı -->
+              <radialGradient id="rewardCoreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                <stop offset="28%" stop-color="#ff5722" stop-opacity="0.72"/>
+                <stop offset="65%" stop-color="#e11d48" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#ff5722" stop-opacity="0"/>
+              </radialGradient>
 
-          <!-- Sinaptik Bağlantı Yolları -->
-          <path class="synapse-path" d="M148,143 L148,103 L112,79 L88,63" fill="none" stroke="#ff5722" stroke-width="2.5" stroke-linecap="round"/>
-          <path class="synapse-path" d="M148,103 L184,77 L212,63" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" style="animation-delay: 0.3s"/>
-          <path class="synapse-path" d="M148,103 L148,57 L132,37" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" style="animation-delay: 0.6s"/>
-          <path class="synapse-path" d="M112,79 L126,107 L94,109" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" style="animation-delay: 0.4s"/>
-          <path class="synapse-path" d="M184,77 L176,109 L208,107" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" style="animation-delay: 0.8s"/>
+              <!-- Beyincik (Cerebellum) Gradyanı -->
+              <linearGradient id="cerebellumGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e3a5f"/>
+                <stop offset="100%" stop-color="#090f1d"/>
+              </linearGradient>
 
-          <!-- Dopamin Patlama Düğümleri -->
-          <circle class="dopamine-node" cx="148" cy="103" r="8" fill="#ff5722"/>
-          <circle class="dopamine-node" cx="112" cy="79" r="6" fill="#facc15" style="animation-delay: 0.25s"/>
-          <circle class="dopamine-node" cx="184" cy="77" r="6" fill="#fb923c" style="animation-delay: 0.5s"/>
-          <circle class="dopamine-node" cx="148" cy="57" r="5.5" fill="#38bdf8" style="animation-delay: 0.75s"/>
-          <circle class="dopamine-node" cx="88" cy="63" r="4.5" fill="#ff5722" style="animation-delay: 0.9s"/>
-          <circle class="dopamine-node" cx="212" cy="63" r="4.5" fill="#facc15" style="animation-delay: 1.1s"/>
-        </svg>
+              <!-- Nöron Parlama Filtresi -->
+              <filter id="neuralGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Arka Plan Tarama Halkaları -->
+            <circle cx="160" cy="92" r="78" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="160" cy="92" r="56" fill="none" stroke="rgba(255,87,34,0.14)" stroke-width="1"/>
+
+            <!-- Beyin Sapı (Brainstem / Pons & Medulla) -->
+            <path d="M148,128 C147,144 143,160 139,174 L158,176 C161,161 164,146 167,130 Z"
+                  fill="url(#cerebellumGrad)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.6"/>
+            <!-- Beyin Sapı Sinir Lifleri -->
+            <path d="M153,134 L148,171 M159,134 L154,172" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="2 3"/>
+
+            <!-- Beyincik (Cerebellum - Arka Alt Lob) -->
+            <path d="M167,124 C184,126 208,128 218,142 C224,152 214,164 196,164 C179,164 166,154 163,140 Z"
+                  fill="url(#cerebellumGrad)" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.65"/>
+            <!-- Beyincik Yaprak Kıvrımları (Folia) -->
+            <g stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35" fill="none">
+              <path d="M172,135 Q194,134 212,141"/>
+              <path d="M170,143 Q193,143 214,149"/>
+              <path d="M171,151 Q192,152 208,156"/>
+            </g>
+
+            <!-- Ana Serebral Korteks (Sol Yan Profil Anatomik Silüet) -->
+            <path d="M145,128
+                     C126,129 102,126 84,114
+                     C66,102 60,82 66,62
+                     C72,41 92,26 118,20
+                     C144,14 176,15 202,25
+                     C226,34 244,52 248,74
+                     C252,95 241,116 221,125
+                     C204,132 184,128 167,124 Z"
+                  fill="url(#realisticCortexGrad)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- İç Korteks Kıvrımları (Gyrus ve Sulcus Anatomik Katmanları) -->
+            <g fill="none" stroke="#38bdf8" stroke-linecap="round" opacity="0.34">
+              <!-- Frontal Lob Kıvrımları -->
+              <path d="M76,74 C90,68 104,74 114,66 C122,59 116,46 126,38" stroke-width="1.4"/>
+              <path d="M84,96 C98,92 108,98 122,92" stroke-width="1.3"/>
+              <path d="M96,46 C106,52 104,62 94,66" stroke-width="1.2"/>
+              <!-- Parietal & Oksipital Lob Kıvrımları -->
+              <path d="M144,24 C148,38 140,48 152,56 C164,64 176,52 186,42" stroke-width="1.4"/>
+              <path d="M178,26 C182,38 196,42 204,54 C212,66 198,78 212,86" stroke-width="1.3"/>
+              <path d="M214,48 C226,56 232,70 226,84 C220,96 232,104 238,96" stroke-width="1.2"/>
+              <!-- Temporal Lob (Sylvian Yarığı) -->
+              <path d="M116,108 C134,100 156,96 184,102 C198,105 212,112 224,108" stroke-width="1.6" opacity="0.5"/>
+              <path d="M132,118 C150,113 170,114 192,118" stroke-width="1.2"/>
+            </g>
+
+            <!-- Mezolimbik Ödül Merkezi Işık Halesi (VTA -> Nucleus Accumbens -> Prefrontal) -->
+            <circle cx="152" cy="92" r="46" fill="url(#rewardCoreGlow)" class="brain-core-aura"/>
+
+            <!-- Anatomik Nöron İletim Yolları (Arka Plan İzleri) -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+              <!-- Beyin Sapından Ödül Merkezine (VTA) -->
+              <path d="M149,170 C151,148 153,124 152,96" stroke="#ff5722" stroke-width="2.6"/>
+              <!-- VTA -> Nucleus Accumbens -> Prefrontal Korteks -->
+              <path d="M152,96 C136,84 114,76 84,74" stroke="#facc15" stroke-width="2.4"/>
+              <!-- VTA -> Amigdala & Hipokampus (Bağımlılık Hafızası) -->
+              <path d="M152,96 C168,104 186,106 206,100" stroke="#fb7185" stroke-width="2.2"/>
+              <!-- VTA -> Üst Motor/Duyusal Korteks -->
+              <path d="M152,96 C158,72 168,50 184,34" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M152,96 C140,68 134,46 128,28" stroke="#fb923c" stroke-width="2"/>
+            </g>
+
+            <!-- Yüksek Hızlı Ateşlenen Nikotin & Dopamin İmpuls Paketleri -->
+            <g fill="none" stroke-linecap="round" filter="url(#neuralGlowFilter)">
+              <path class="neural-impulse" d="M149,170 C151,148 153,124 152,96" stroke="#ff5722" stroke-width="3.2"/>
+              <path class="neural-impulse" d="M152,96 C136,84 114,76 84,74" stroke="#fef08a" stroke-width="3" style="animation-delay: 0.22s"/>
+              <path class="neural-impulse" d="M152,96 C168,104 186,106 206,100" stroke="#fb7185" stroke-width="2.6" style="animation-delay: 0.42s"/>
+              <path class="neural-impulse" d="M152,96 C158,72 168,50 184,34" stroke="#38bdf8" stroke-width="2.5" style="animation-delay: 0.58s"/>
+              <path class="neural-impulse" d="M152,96 C140,68 134,46 128,28" stroke="#fb923c" stroke-width="2.5" style="animation-delay: 0.74s"/>
+            </g>
+
+            <!-- Sinaptik Reseptör Düğümleri ve Halka Vurguları -->
+            <g filter="url(#neuralGlowFilter)">
+              <!-- Ana Ödül Merkezi (Nucleus Accumbens) -->
+              <circle cx="152" cy="96" r="11" fill="none" stroke="#ff5722" stroke-width="1.2" opacity="0.75"/>
+              <circle class="dopamine-node" cx="152" cy="96" r="6.5" fill="#fef08a" stroke="#ff5722" stroke-width="2"/>
+
+              <!-- Prefrontal Korteks (Karar Mekanizması) -->
+              <circle class="dopamine-node" cx="84" cy="74" r="5" fill="#facc15" style="animation-delay: 0.25s"/>
+              <!-- Amigdala (Duygusal Tetikleyici) -->
+              <circle class="dopamine-node" cx="206" cy="100" r="4.8" fill="#fb7185" style="animation-delay: 0.45s"/>
+              <!-- Üst Korteks Bağlantıları -->
+              <circle class="dopamine-node" cx="184" cy="34" r="4.5" fill="#38bdf8" style="animation-delay: 0.65s"/>
+              <circle class="dopamine-node" cx="128" cy="28" r="4.5" fill="#fb923c" style="animation-delay: 0.85s"/>
+            </g>
+          </svg>
+        </div>
 
         <!-- Bilgi Kartları -->
-        <div class="grid grid-cols-2 gap-2.5 w-full mt-2">
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <div class="text-[11px] text-slate-400">Sahte Ödül</div>
+        <div class="grid grid-cols-2 gap-2.5 w-full mt-1.5">
+          <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Sahte Ödül</span>
+            </div>
             <div class="text-sm font-extrabold text-amber-400 mt-0.5">+%200 Dopamin</div>
             <div class="text-[11px] text-slate-300 mt-1 leading-snug">Anlık rahatlama hissi aslında yoksunluğun geçici susmasıdır.</div>
           </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <div class="text-[11px] text-slate-400">20 Dakika Sonra</div>
+          <div class="bg-slate-950/75 border border-rose-500/25 rounded-2xl p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">20 Dakika Sonra</span>
+            </div>
             <div class="text-sm font-extrabold text-rose-400 mt-0.5">Reseptör Açlığı</div>
             <div class="text-[11px] text-slate-300 mt-1 leading-snug">Seviye hızla düşer ve beyin bir sonrakini istemeye başlar.</div>
           </div>
@@ -486,166 +899,300 @@
         </p>
       </div>
 
-      <!-- Kalp & EKG Animasyonu -->
-      <div class="glass-panel rounded-3xl p-4 my-1.5 flex flex-col items-center">
-        <div class="flex items-center justify-around w-full mb-2">
-          <!-- Atan Kalp SVG -->
-          <div class="relative flex items-center justify-center w-26 h-26">
-            <div class="absolute inset-0 rounded-full bg-rose-500/20 animate-ping"></div>
-            <svg viewBox="0 0 100 100" class="w-24 h-24 heart-fast">
+      <!-- Gerçekçi Anatomik Kalp & Tıbbi Monitör EKG Sahnesi -->
+      <div class="glass-panel rounded-3xl p-4 my-1.5 flex flex-col items-center border border-rose-500/25 shadow-[0_12px_32px_rgba(225,29,72,0.12)]">
+        <div class="flex items-center justify-between w-full gap-3 mb-2.5">
+          <!-- Gerçekçi Anatomik Kalp & Damar SVG -->
+          <div class="relative flex items-center justify-center w-32 h-32 shrink-0">
+            <!-- İçten Yayılan Nabız Dalgaları -->
+            <div class="absolute inset-2 rounded-full bg-rose-600/20 blur-md animate-ping"></div>
+            <div class="absolute inset-0 rounded-full border border-rose-500/25"></div>
+
+            <svg viewBox="0 0 140 140" class="w-32 h-32 heart-fast overflow-visible">
               <defs>
-                <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fb7185"/>
-                  <stop offset="100%" stop-color="#e11d48"/>
+                <!-- 3D Kas Dokusu Gradyanı -->
+                <radialGradient id="anatomicalMuscle" cx="38%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fda4af"/>
+                  <stop offset="22%" stop-color="#e11d48"/>
+                  <stop offset="65%" stop-color="#9f1239"/>
+                  <stop offset="100%" stop-color="#4c0519"/>
+                </radialGradient>
+
+                <!-- Sağ Kulakçık / Gölge Katmanı -->
+                <linearGradient id="atriumGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#be123c"/>
+                  <stop offset="100%" stop-color="#4c0519"/>
                 </linearGradient>
+
+                <!-- Aort & Ana Arter Gradyanı -->
+                <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fb7185"/>
+                  <stop offset="45%" stop-color="#e11d48"/>
+                  <stop offset="100%" stop-color="#881337"/>
+                </linearGradient>
+
+                <!-- Vena Cava (Toplardamar) Gradyanı -->
+                <linearGradient id="venaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="55%" stop-color="#1d4ed8"/>
+                  <stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+
+                <!-- Islak Organik Yüzey Parıltısı -->
+                <filter id="organGloss" x="-15%" y="-15%" width="130%" height="130%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="1.4"/>
+                </filter>
               </defs>
-              <path d="M50 86 C50 86 14 62 14 35 C14 21 25 12 37 12 C44 12 48 16 50 21 C52 16 56 12 63 12 C75 12 86 21 86 35 C86 62 50 86 50 86 Z"
-                    fill="url(#heartGrad)"/>
+
+              <!-- Üst Ana Toplardamar (Superior Vena Cava) -->
+              <path d="M44,44 L44,20 C44,16 53,16 53,20 L53,46 Z" fill="url(#venaGrad)" stroke="#0f172a" stroke-width="0.8"/>
+              <ellipse cx="48.5" cy="19.5" rx="4.5" ry="1.8" fill="#0284c7"/>
+
+              <!-- Aort Kemeri ve 3 Üst Dalı -->
+              <path d="M57,48 C55,24 84,18 92,36 C96,45 92,54 86,58 L75,54 C79,48 79,36 70,35 C64,35 64,45 65,50 Z"
+                    fill="url(#aortaGrad)" stroke="#4c0519" stroke-width="0.9"/>
+              <!-- Aort Üst Dalları -->
+              <path d="M64,26 L62,13 C62,11 66,11 66,13 L68,25 Z" fill="url(#aortaGrad)"/>
+              <path d="M72,24 L72,11 C72,9 76,9 76,11 L76,24 Z" fill="url(#aortaGrad)"/>
+              <path d="M80,26 L83,14 C84,12 87,13 87,15 L84,28 Z" fill="url(#aortaGrad)"/>
+
+              <!-- Akciğer Atardamarı (Pulmonary Trunk) -->
+              <path d="M66,54 C68,40 86,36 102,41 C105,42 104,48 100,48 C88,46 77,48 75,58 Z"
+                    fill="url(#venaGrad)" opacity="0.92" stroke="#1e1b4b" stroke-width="0.8"/>
+
+              <!-- Sağ Kulakçık (Right Atrium) Hacmi -->
+              <path d="M46,45 C32,48 26,64 32,78 C36,87 46,90 52,85 Z"
+                    fill="url(#atriumGrad)" stroke="#4c0519" stroke-width="0.9"/>
+
+              <!-- Ana Kalp Kas Gövdesi (Sol ve Sağ Karıncıklar) -->
+              <path d="M48,46 C62,42 86,44 98,58 C110,72 106,96 88,112 C76,122 65,126 58,124 C46,120 34,98 34,76 C34,60 39,49 48,46 Z"
+                    fill="url(#anatomicalMuscle)" stroke="#4c0519" stroke-width="1.1"/>
+
+              <!-- Alt Ana Toplardamar Ucu (Inferior Vena Cava) -->
+              <path d="M43,92 L41,105 C41,108 48,109 49,106 L51,95 Z" fill="url(#venaGrad)" opacity="0.88"/>
+
+              <!-- Koroner Damar Ağı (Kasılma ile Parlayan Atardamarlar) -->
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Ana Ön İnen Koroner Arter (LAD) -->
+                <path class="coronary-vein" d="M66,52 C68,66 64,84 61,116" stroke="#fecdd3" stroke-width="1.9"/>
+                <path class="coronary-vein" d="M66,68 C76,74 84,82 91,92" stroke="#fda4af" stroke-width="1.4"/>
+                <path class="coronary-vein" d="M65,84 C73,90 80,98 84,106" stroke="#fda4af" stroke-width="1.2"/>
+                <path class="coronary-vein" d="M64,74 C55,80 48,88 44,96" stroke="#93c5fd" stroke-width="1.3"/>
+                <path class="coronary-vein" d="M78,56 C86,62 94,70 98,80" stroke="#fda4af" stroke-width="1.2"/>
+              </g>
+
+              <!-- Islak Kas Dokusu Işık Yansımaları -->
+              <path d="M74,56 C84,58 93,66 95,78" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.34" filter="url(#organGloss)"/>
+              <ellipse cx="42" cy="62" rx="4" ry="8" transform="rotate(-15 42 62)" fill="#ffffff" opacity="0.22" filter="url(#organGloss)"/>
             </svg>
           </div>
 
-          <!-- Canlı BPM Göstergesi -->
-          <div class="text-left">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Anlık Nabız</div>
-            <div class="flex items-baseline gap-1.5">
-              <span id="bpmCounter" class="text-4xl font-black text-rose-400 font-mono">72</span>
+          <!-- Canlı Telemetri & BPM Monitör Kartı -->
+          <div class="flex-1 bg-slate-950/80 border border-rose-500/25 rounded-2xl p-3 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Kardiyak Hız</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> TAŞİKARDİ
+              </span>
+            </div>
+            <div class="flex items-baseline gap-1.5 my-0.5">
+              <span id="bpmCounter" class="text-4xl font-black text-rose-400 font-mono tracking-tight">72</span>
               <span class="text-xs font-bold text-slate-400">BPM</span>
             </div>
-            <div class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-lg">
-              <span>🩸</span> Tansiyon yükseldi
+            <div class="grid grid-cols-2 gap-1.5 mt-1.5 pt-1.5 border-t border-white/10 text-[10px]">
+              <div>
+                <span class="text-slate-400 block">Tansiyon</span>
+                <span class="font-bold text-amber-300">138 / 92 mmHg</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Adrenalin</span>
+                <span class="font-bold text-rose-300">↑ Pik Seviye</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Canlı EKG Çizgisi -->
-        <div class="w-full bg-black/45 rounded-2xl p-2.5 border border-rose-500/25 overflow-hidden">
-          <svg viewBox="0 0 300 54" class="w-full h-12">
-            <path d="M0,28 L45,28 L55,20 L65,28 L75,28 L82,6 L90,50 L98,14 L106,28 L155,28 L165,20 L175,28 L185,28 L192,6 L200,50 L208,14 L216,28 L300,28"
-                  fill="none" stroke="rgba(244,63,94,0.2)" stroke-width="2"/>
-            <path class="ekg-line" d="M0,28 L45,28 L55,20 L65,28 L75,28 L82,6 L90,50 L98,14 L106,28 L155,28 L165,20 L175,28 L185,28 L192,6 L200,50 L208,14 L216,28 L300,28"
-                  fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Gerçekçi Medikal Monitör EKG Ekranı -->
+        <div class="relative w-full bg-[#040911] rounded-2xl p-2.5 border border-rose-500/30 overflow-hidden shadow-inner">
+          <!-- Tıbbi EKG Milimetrik Izgara -->
+          <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, rgba(244,63,94,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,63,94,0.35) 1px, transparent 1px); background-size: 14px 14px;"></div>
+          <!-- Tarayıcı Monitör Işığı -->
+          <div class="ekg-sweep-bar"></div>
+
+          <div class="relative z-10 flex items-center justify-between text-[9px] font-mono text-rose-300/80 mb-0.5 px-1">
+            <span>LEAD II • 25mm/s</span>
+            <span class="text-emerald-400">SpO₂: %94 ↓</span>
+          </div>
+
+          <svg viewBox="0 0 300 54" class="relative z-10 w-full h-12">
+            <path d="M0,28 L35,28 L42,22 L49,28 L56,28 L61,5 L67,50 L73,13 L79,28 L115,28 L122,22 L129,28 L136,28 L141,5 L147,50 L153,13 L159,28 L195,28 L202,22 L209,28 L216,28 L221,5 L227,50 L233,13 L239,28 L300,28"
+                  fill="none" stroke="rgba(244,63,94,0.18)" stroke-width="2"/>
+            <path class="ekg-line" d="M0,28 L35,28 L42,22 L49,28 L56,28 L61,5 L67,50 L73,13 L79,28 L115,28 L122,22 L129,28 L136,28 L141,5 L147,50 L153,13 L159,28 L195,28 L202,22 L209,28 L216,28 L221,5 L227,50 L233,13 L239,28 L300,28"
+                  fill="none" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 5px rgba(244,63,94,0.85));"/>
           </svg>
         </div>
 
-        <!-- Damar Daralması Kıyaslama Çubuğu -->
-        <div class="w-full mt-3">
-          <div class="flex justify-between text-[11px] mb-1">
-            <span class="text-slate-300 font-medium">Parmak Ucu Kan Akışı</span>
-            <span class="text-rose-400 font-bold">-%30 Azaldı</span>
+        <!-- Damar Daralması (Vazokonstriksiyon) Kıyaslama Çubuğu -->
+        <div class="w-full mt-3 bg-white/5 rounded-2xl p-2.5 border border-white/10">
+          <div class="flex justify-between text-[11px] mb-1.5">
+            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> Periferik Damar Genişliği
+            </span>
+            <span class="text-rose-400 font-extrabold font-mono">-%30 Daraldı</span>
           </div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-rose-500 to-[#ff5722] w-[70%] rounded-full"></div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/10">
+            <div class="h-full bg-gradient-to-r from-rose-600 via-rose-500 to-[#ff5722] w-[70%] rounded-full shadow-[0_0_10px_rgba(244,63,94,0.65)]"></div>
           </div>
         </div>
       </div>
 
       <div class="text-center text-xs text-slate-300 bg-white/5 border border-white/10 rounded-2xl py-2.5 px-3">
-        💨 Karbonmonoksit kandaki oksijenin yerini almaya başladı bile artık satürasyonun düşüyor!
+        💨 Karbonmonoksit kandaki oksijenin yerini almaya başladı bile; artık satürasyonun düşüyor!
       </div>
     </section>
 
     <!-- =========================================================
-         SLAYT 4: DUMANIN İÇİNDEKİLER — X-RAY DOKUNMATİK KARTLAR
+         SLAYT 4: DUMANIN İÇİNDEKİLER — GERÇEKÇİ 3D SİGARA X-RAY TARAMA SAHNESİ
          ========================================================= -->
     <section class="slide" data-slide="3">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1.5">
-          7.000+ KİMYASAL • X-RAY TARAMA
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">
+          7.000+ KİMYASAL • 3D X-RAY TARAMA
         </span>
-        <h2 class="text-2xl sm:text-[28px] font-black leading-tight text-white">
+        <h2 class="text-2xl sm:text-[26px] font-black leading-tight text-white">
           İçine çektiğin<br>
           <span class="text-amber-400">sadece duman değil.</span>
         </h2>
         <p class="text-slate-300 text-xs mt-1">
-          Gizli toksik maddeleri açığa çıkarmak için <strong class="text-white">kartlara dokun!</strong>
+          Ortadaki 3D sigaraya <strong class="text-white">dokun</strong>; tarama çizgileri içindeki zehirleri açığa çıkarsın!
         </p>
       </div>
 
-      <!-- İnteraktif X-Ray Kimyasal Kartları (6 Madde) -->
-      <div class="grid grid-cols-2 gap-2 my-1" id="chemicalGrid">
-        <!-- Kart 1 -->
-        <button type="button" class="chem-card text-left glass-panel rounded-2xl p-2.5 border border-white/10 hover:border-amber-400/50 transition-all active:scale-95 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🚗</span>
-            <span class="chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8]">DOKUN</span>
-          </div>
-          <div class="font-extrabold text-xs text-white">Karbonmonoksit</div>
-          <div class="chem-secret hidden mt-1 text-[10px] text-amber-300 leading-tight">
-            Egzoz gazı zehri; beyne ve kaslara giden oksijeni bloke eder.
-          </div>
-          <div class="chem-hint mt-1 text-[10px] text-slate-400">Gizli etkiyi gör →</div>
-        </button>
+      <!-- 3D Etkileşimli X-Ray Sigara Sahnesi -->
+      <div id="xray3dStage" role="button" tabindex="0" aria-label="3D X-Ray Sigaraya Dokun" class="relative w-full h-[335px] sm:h-[360px] glass-panel rounded-3xl border border-[#38bdf8]/30 my-1 overflow-hidden cursor-pointer xray-stage-3d flex items-center justify-center">
+        <!-- Arka Plan Radar / X-Ray Izgara -->
+        <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(rgba(56,189,248,0.45) 1px, transparent 1px); background-size: 18px 18px;"></div>
+        <div class="absolute w-44 h-44 rounded-full bg-[#38bdf8]/15 blur-2xl pointer-events-none"></div>
 
-        <!-- Kart 2 -->
-        <button type="button" class="chem-card text-left glass-panel rounded-2xl p-2.5 border border-white/10 hover:border-amber-400/50 transition-all active:scale-95 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🛣️</span>
-            <span class="chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8]">DOKUN</span>
-          </div>
-          <div class="font-extrabold text-xs text-white">Katran</div>
-          <div class="chem-secret hidden mt-1 text-[10px] text-amber-300 leading-tight">
-            Asfalt maddesi; akciğer keseciklerini yapışkan tabakayla kaplar.
-          </div>
-          <div class="chem-hint mt-1 text-[10px] text-slate-400">Gizli etkiyi gör →</div>
-        </button>
+        <!-- Sürekli Hafif Bekleme Tarayıcısı -->
+        <div class="xray-scanner-beam absolute left-1/2 top-1/2 w-[82%] h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent shadow-[0_0_16px_#38bdf8] pointer-events-none z-20"></div>
 
-        <!-- Kart 3 -->
-        <button type="button" class="chem-card text-left glass-panel rounded-2xl p-2.5 border border-white/10 hover:border-amber-400/50 transition-all active:scale-95 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">☠️</span>
-            <span class="chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8]">DOKUN</span>
-          </div>
-          <div class="font-extrabold text-xs text-white">Arsenik</div>
-          <div class="chem-secret hidden mt-1 text-[10px] text-rose-300 leading-tight">
-            Fare zehrinde kullanılan ağır metal; hücre DNA'sına zarar verir.
-          </div>
-          <div class="chem-hint mt-1 text-[10px] text-slate-400">Gizli etkiyi gör →</div>
-        </button>
+        <!-- Her Tıklamada Yukarıdan Aşağıya Geçen Aktif X-Ray Tarama Dalgası -->
+        <div id="xrayClickSweep" class="xray-active-sweep"></div>
 
-        <!-- Kart 4 -->
-        <button type="button" class="chem-card text-left glass-panel rounded-2xl p-2.5 border border-white/10 hover:border-amber-400/50 transition-all active:scale-95 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🧬</span>
-            <span class="chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8]">DOKUN</span>
-          </div>
-          <div class="font-extrabold text-xs text-white">Formaldehit</div>
-          <div class="chem-secret hidden mt-1 text-[10px] text-orange-300 leading-tight">
-            Kadavra koruma sıvısı; solunum yollarında geri dönüşsüz tahribat yaratır.
-          </div>
-          <div class="chem-hint mt-1 text-[10px] text-slate-400">Gizli etkiyi gör →</div>
-        </button>
+        <!-- SVG Bağlantı Çizgileri ve Düğüm Noktaları (300x340 koordinat sistemi) -->
+        <svg viewBox="0 0 300 340" class="absolute inset-0 w-full h-full pointer-events-none z-20">
+          <!-- 1. Karbonmonoksit (Sol Üst) -->
+          <polyline id="xrayLine-0" class="xray-callout-line" points="124,148 92,82 68,82" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-0" cx="124" cy="148" r="3.5" fill="#38bdf8" opacity="0"/>
 
-        <!-- Kart 5 -->
-        <button type="button" class="chem-card text-left glass-panel rounded-2xl p-2.5 border border-white/10 hover:border-amber-400/50 transition-all active:scale-95 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">💅</span>
-            <span class="chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8]">DOKUN</span>
-          </div>
-          <div class="font-extrabold text-xs text-white">Aseton</div>
-          <div class="chem-secret hidden mt-1 text-[10px] text-amber-300 leading-tight">
-            Endüstriyel boya çözücü; sinir sistemini ve akciğer dokusunu yıpratır.
-          </div>
-          <div class="chem-hint mt-1 text-[10px] text-slate-400">Gizli etkiyi gör →</div>
-        </button>
+          <!-- 2. Katran (Sağ Üst) -->
+          <polyline id="xrayLine-1" class="xray-callout-line" points="168,132 204,76 232,76" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-1" cx="168" cy="132" r="3.5" fill="#fbbf24" opacity="0"/>
 
-        <!-- Kart 6 -->
-        <button type="button" class="chem-card text-left glass-panel rounded-2xl p-2.5 border border-white/10 hover:border-amber-400/50 transition-all active:scale-95 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🔋</span>
-            <span class="chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8]">DOKUN</span>
+          <!-- 3. Arsenik (Sol Orta) -->
+          <polyline id="xrayLine-2" class="xray-callout-line" points="112,172 78,172 58,172" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-2" cx="112" cy="172" r="3.5" fill="#fb7185" opacity="0"/>
+
+          <!-- 4. Formaldehit (Sağ Orta) -->
+          <polyline id="xrayLine-3" class="xray-callout-line" points="186,166 218,166 242,166" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-3" cx="186" cy="166" r="3.5" fill="#fb923c" opacity="0"/>
+
+          <!-- 5. Aseton (Sol Alt) -->
+          <polyline id="xrayLine-4" class="xray-callout-line" points="104,196 84,262 66,262" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-4" cx="104" cy="196" r="3.5" fill="#38bdf8" opacity="0"/>
+
+          <!-- 6. Kadmiyum (Sağ Alt) -->
+          <polyline id="xrayLine-5" class="xray-callout-line" points="154,186 198,262 232,262" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-5" cx="154" cy="186" r="3.5" fill="#f43f5e" opacity="0"/>
+        </svg>
+
+        <!-- Ortadaki Gerçekçi 3D X-Ray Silindirik Sigara Objesi -->
+        <div id="cig3dModel" class="cig-3d-object relative z-10 w-[224px] h-[35px] flex items-center select-none drop-shadow-[0_14px_18px_rgba(0,0,0,0.85)]">
+          <!-- 3D Mantar Filtre Bölümü -->
+          <div class="w-[54px] h-full rounded-l-lg relative overflow-hidden border border-amber-300/60 shadow-[inset_0_6px_8px_rgba(255,255,255,0.42),inset_0_-7px_11px_rgba(120,53,15,0.9)]" style="background: linear-gradient(180deg, #b45309 0%, #fbbf24 28%, #d97706 72%, #78350f 100%);">
+            <div class="absolute inset-0 opacity-45" style="background-image: radial-gradient(#78350f 1px, transparent 1px), radial-gradient(#fef3c7 0.8px, transparent 0.8px); background-size: 6px 6px; background-position: 0 0, 3px 3px;"></div>
+            <!-- Filtre Altın Halka Ayracı -->
+            <div class="absolute right-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-amber-700 via-yellow-300 to-amber-900"></div>
           </div>
-          <div class="font-extrabold text-xs text-white">Kadmiyum</div>
-          <div class="chem-secret hidden mt-1 text-[10px] text-rose-300 leading-tight">
-            Akü ve pillerde bulunan toksik metal; böbrek ve akciğerlerde birikir.
+
+          <!-- Yarı Saydam X-Ray Gövde (İçindeki Kıyılmış Tütün Lifleri ve Toksik Damarlar Görünür) -->
+          <div class="w-[140px] h-full relative overflow-hidden border-y border-[#38bdf8]/75 shadow-[0_0_26px_rgba(56,189,248,0.38),inset_0_6px_10px_rgba(255,255,255,0.28),inset_0_-7px_12px_rgba(2,132,199,0.65)]" style="background: linear-gradient(180deg, rgba(186,230,253,0.42) 0%, rgba(15,23,42,0.88) 50%, rgba(56,189,248,0.35) 100%);">
+            <!-- İç X-Ray Kıyılmış Tütün & Toksik Reçine Lifleri -->
+            <div class="absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[18px] rounded-full opacity-95" style="background: repeating-linear-gradient(115deg, rgba(217,119,6,0.75) 0px, rgba(120,53,15,0.85) 4px, rgba(244,63,94,0.8) 8px, rgba(56,189,248,0.7) 13px);"></div>
+            <!-- X-Ray İskelet & Kağıt Halka Çizgileri -->
+            <div class="absolute inset-0 flex justify-around opacity-45">
+              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
+              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
+              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
+              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
+              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
+            </div>
+            <!-- Üst Silindirik Cam Parlaması -->
+            <div class="absolute inset-x-1 top-[3px] h-[3px] rounded-full bg-white/45"></div>
+            <!-- Tıklama Anında Sigara Boyunca Kayan İç Lazer Işını -->
+            <div id="cigBodyScanBeam" class="cig-internal-scanner"></div>
           </div>
-          <div class="chem-hint mt-1 text-[10px] text-slate-400">Gizli etkiyi gör →</div>
-        </button>
+
+          <!-- 3D Yanan Kor & Pütürlü Kül Uç -->
+          <div class="w-[14px] h-full relative ember-glow border-l border-stone-900" style="background: radial-gradient(circle at 40% 50%, #fef9c3 0%, #fb923c 40%, #ea580c 72%, #7f1d1d 100%);"></div>
+          <div class="w-[16px] h-[94%] rounded-r-md relative border-l border-stone-800 shadow-[inset_0_3px_4px_rgba(255,255,255,0.3),inset_0_-4px_6px_rgba(15,23,42,0.9)]" style="background: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 35%, #475569 75%, #1e293b 100%);">
+            <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(#0f172a 1px, transparent 1px); background-size: 4px 4px;"></div>
+          </div>
+        </div>
+
+        <!-- 6 Adet Çizgi Ucu Madde Etiketi -->
+        <!-- 1. Karbonmonoksit -->
+        <div id="xrayTag-0" class="xray-callout-tag absolute top-3 left-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-[#38bdf8]/60 rounded-xl px-2 py-1.5 shadow-lg">
+          <div class="text-[10px] font-black text-[#38bdf8] leading-tight">🚗 Karbonmonoksit</div>
+          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Egzoz zehri; oksijeni keser.</div>
+        </div>
+
+        <!-- 2. Katran -->
+        <div id="xrayTag-1" class="xray-callout-tag absolute top-3 right-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-amber-400/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
+          <div class="text-[10px] font-black text-amber-300 leading-tight">🛣️ Katran</div>
+          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Asfalt zifti; akciğeri kaplar.</div>
+        </div>
+
+        <!-- 3. Arsenik -->
+        <div id="xrayTag-2" class="xray-callout-tag absolute top-1/2 -translate-y-1/2 left-2 z-30 max-w-[114px] bg-slate-950/90 border border-rose-400/60 rounded-xl px-2 py-1.5 shadow-lg">
+          <div class="text-[10px] font-black text-rose-400 leading-tight">☠️ Arsenik</div>
+          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Fare zehri ağır metali.</div>
+        </div>
+
+        <!-- 4. Formaldehit -->
+        <div id="xrayTag-3" class="xray-callout-tag absolute top-1/2 -translate-y-1/2 right-2 z-30 max-w-[114px] bg-slate-950/90 border border-orange-400/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
+          <div class="text-[10px] font-black text-orange-300 leading-tight">🧬 Formaldehit</div>
+          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Kadavra koruma sıvısı.</div>
+        </div>
+
+        <!-- 5. Aseton -->
+        <div id="xrayTag-4" class="xray-callout-tag absolute bottom-8 left-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-[#38bdf8]/60 rounded-xl px-2 py-1.5 shadow-lg">
+          <div class="text-[10px] font-black text-[#38bdf8] leading-tight">💅 Aseton</div>
+          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Endüstriyel boya çözücü.</div>
+        </div>
+
+        <!-- 6. Kadmiyum -->
+        <div id="xrayTag-5" class="xray-callout-tag absolute bottom-8 right-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-rose-500/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
+          <div class="text-[10px] font-black text-rose-400 leading-tight">🔋 Kadmiyum</div>
+          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Akü ve pil toksik metali.</div>
+        </div>
+
+        <!-- Alt Dokunma İpucu -->
+        <div id="xrayTapHint" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 text-[10px] font-bold text-[#38bdf8] bg-[#38bdf8]/15 border border-[#38bdf8]/35 px-3 py-0.5 rounded-full whitespace-nowrap">
+          👆 X-Ray taramak için sigaraya dokun
+        </div>
       </div>
 
-      <!-- İlerleme Özeti -->
+      <!-- İlerleme Özeti & Tümünü Tara -->
       <div class="glass-panel rounded-2xl p-2.5 flex items-center justify-between border border-amber-500/20">
-        <span class="text-xs text-slate-300">Açığa çıkarılan madde:</span>
-        <span id="revealedCountBadge" class="text-xs font-extrabold text-amber-400 bg-amber-500/15 px-3 py-1 rounded-full">0 / 6 Açıldı</span>
+        <span class="text-xs text-slate-300">X-Ray tespit edilen madde:</span>
+        <div class="flex items-center gap-1.5">
+          <button id="revealAllXrayBtn" type="button" class="text-[10px] font-bold text-[#38bdf8] bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/30 px-2.5 py-1 rounded-full active:scale-95 transition-all cursor-pointer">
+            Tümünü Tara
+          </button>
+          <span id="revealedCountBadge" class="text-xs font-extrabold text-amber-400 bg-amber-500/15 px-3 py-1 rounded-full">0 / 6 Açıldı</span>
+        </div>
       </div>
     </section>
 
@@ -1039,20 +1586,52 @@
         </span>
       </div>
 
-      <!-- Orta İzmarit Sönüşü & Tütün Endüstrisi Mesajı -->
+      <!-- Orta Gerçekçi Sönen İzmarit & Tütün Endüstrisi Mesajı -->
       <div id="finaleDefaultBody" class="relative z-10 my-auto flex flex-col items-center max-w-[335px]">
-        <!-- Sönen İzmarit & Yükselen Son Duman SVG -->
+        <!-- Gerçekçi Sönen İzmarit & Yükselen Son Duman SVG -->
         <div class="relative mb-2">
-          <svg viewBox="0 0 220 105" class="w-48 h-auto overflow-visible">
-            <path class="smoke-wisp-1" d="M168,52 C162,34 180,23 170,6" fill="none" stroke="rgba(148,163,184,0.5)" stroke-width="4" stroke-linecap="round"/>
-            <path class="smoke-wisp-2" d="M174,54 C184,36 164,20 176,2" fill="none" stroke="rgba(203,213,225,0.35)" stroke-width="3" stroke-linecap="round"/>
+          <svg viewBox="0 0 220 112" class="w-52 h-auto overflow-visible">
+            <defs>
+              <linearGradient id="buttFilterCyl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#92400e"/>
+                <stop offset="28%" stop-color="#f59e0b"/>
+                <stop offset="72%" stop-color="#b45309"/>
+                <stop offset="100%" stop-color="#451a03"/>
+              </linearGradient>
+              <linearGradient id="buttPaperCyl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#94a3b8"/>
+                <stop offset="30%" stop-color="#e2e8f0"/>
+                <stop offset="75%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+              <linearGradient id="buttAshGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#475569"/>
+                <stop offset="40%" stop-color="#94a3b8"/>
+                <stop offset="80%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Kıvrılarak Sönen Son Duman İzleri -->
+            <path class="smoke-wisp-1" filter="url(#smokeBlurSoft)" d="M168,52 C160,34 182,22 169,2" fill="none" stroke="rgba(203,213,225,0.52)" stroke-width="4.5" stroke-linecap="round"/>
+            <path class="smoke-wisp-2" filter="url(#smokeBlurSoft)" d="M174,54 C185,36 162,18 176,-4" fill="none" stroke="rgba(148,163,184,0.38)" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- İzmarit Alt Gölge -->
+            <ellipse cx="105" cy="75" rx="74" ry="4" fill="rgba(0,0,0,0.75)"/>
+
             <!-- İzmarit Filtre -->
-            <rect x="35" y="52" width="52" height="18" rx="4" fill="#d97706"/>
-            <!-- Yanmış Kısa Kağıt -->
-            <rect x="87" y="52" width="66" height="18" fill="#cbd5e1"/>
-            <!-- Küle Dönüşmüş Uç -->
-            <path d="M153,52 L172,54 L175,61 L170,68 L153,70 Z" fill="#1e293b"/>
-            <path id="finalEmberCore" d="M153,53 L167,56 L169,61 L166,66 L153,69 Z" fill="#ff5722" class="ember-dying"/>
+            <rect x="35" y="52" width="54" height="19" rx="4" fill="url(#buttFilterCyl)"/>
+            <rect x="35" y="52" width="54" height="19" rx="4" fill="url(#corkDots)"/>
+            <rect x="87" y="52" width="2.5" height="19" fill="#78350f"/>
+
+            <!-- Yanmış Kısa ve Buruşmuş Kağıt -->
+            <rect x="89.5" y="52" width="56" height="19" fill="url(#buttPaperCyl)"/>
+            <path d="M137,52 L145.5,52.5 L146.5,61 L145,70.5 L137,71 Z" fill="url(#paperCharEdge)"/>
+
+            <!-- Sönen Kor & Küle Dönüşmüş Uç -->
+            <path id="finalEmberCore" d="M145,53 L156,55 L158,61 L155,67 L145,70 Z" fill="#ff5722" class="ember-dying"/>
+            <path d="M153,52.5 L172,54.5 L175,61 L170,68 L153,70.5 L155,61 Z" fill="url(#buttAshGrad)"/>
+            <path d="M157,57 L169,58 M156,64 L168,63" stroke="#0f172a" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
           </svg>
         </div>
 
@@ -1413,6 +1992,29 @@
       let bpmInterval = null;
       let heartbeatAudioInterval = null;
       let revealedChemicals = 0;
+      let smokeIntensityMultiplier = 1;
+
+      // Üst İlerleme Çubuğu Segmentlerini Oluştur
+      if (progressContainer) {
+        progressContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+          const track = document.createElement('button');
+          track.type = 'button';
+          track.ariaLabel = `${i + 1}. slayta git`;
+          track.className = 'h-1.5 rounded-full bg-white/15 overflow-hidden cursor-pointer focus:outline-none';
+          const fill = document.createElement('div');
+          fill.id = `prog-${i}`;
+          fill.className = 'h-full bg-gradient-to-r from-[#38bdf8] to-[#ff5722] transition-all duration-300';
+          fill.style.width = i === 0 ? '100%' : '0%';
+          track.appendChild(fill);
+          track.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playUiTap(500);
+            goToSlide(i);
+          });
+          progressContainer.appendChild(track);
+        }
+      }
 
       // =========================================================
       // WEB AUDIO API SES SENTEZLEYİCİ MOTORU (HARİCİ DOSYA YOK)
@@ -1431,19 +2033,17 @@
         bgMusicAudio.volume = BG_MUSIC_VOLUME;
       }
 
-      // Harici dosya olmadan çalışan, atmosfere uygun derin ambient synth arka plan müziği
       function startSynthAmbientMusic() {
         if (!isSoundEnabled || isAmbientRunning) return;
         ensureAudioContext();
         if (!audioCtx) return;
 
         isAmbientRunning = true;
-        // D minör atmosferik akor dizisi (Dm9 -> Bbmaj7 -> Gm7 -> Am7)
         const chords = [
-          [146.83, 220.00, 261.63, 329.63], // Dm9
-          [116.54, 174.61, 220.00, 293.66], // Bbmaj7
-          [98.00, 146.83, 174.61, 233.08],  // Gm7
-          [110.00, 164.81, 196.00, 261.63]  // Am7
+          [146.83, 220.00, 261.63, 329.63],
+          [116.54, 174.61, 220.00, 293.66],
+          [98.00, 146.83, 174.61, 233.08],
+          [110.00, 164.81, 196.00, 261.63]
         ];
         let step = 0;
 
@@ -1453,7 +2053,6 @@
           const notes = chords[step % chords.length];
           step++;
 
-          // Derin sıcak bas pad (%50 ses düzeyine uygun güçlendirilmiş kazanç)
           const bassOsc = audioCtx.createOscillator();
           const bassFilter = audioCtx.createBiquadFilter();
           const bassGain = audioCtx.createGain();
@@ -1472,7 +2071,6 @@
           bassOsc.start(now);
           bassOsc.stop(now + 4.4);
 
-          // Yumuşak ambient synth akor katmanları (%50 ses düzeyine uygun kazanç)
           notes.forEach((freq, idx) => {
             const osc = audioCtx.createOscillator();
             const filter = audioCtx.createBiquadFilter();
@@ -1480,7 +2078,6 @@
 
             osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
             osc.frequency.setValueAtTime(freq, now);
-            // Hafif detune ile sinematik genişlik
             osc.detune.setValueAtTime((idx - 1.5) * 6, now);
 
             filter.type = 'lowpass';
@@ -1517,13 +2114,10 @@
         if (!bgMusicAudio) return;
         bgMusicAudio.volume = BG_MUSIC_VOLUME;
         if (bgMusicAudio.paused) {
-          bgMusicAudio.play().catch(() => {
-            // MP3 dosyası yoksa synth ambient müzik arka planda çalmaya devam eder
-          });
+          bgMusicAudio.play().catch(() => {});
         }
       }
 
-      // Kullanıcının ekrandaki ilk dokunuşunda arka plan müziğini otomatik başlat
       ['click', 'touchstart'].forEach((evt) => {
         document.addEventListener(evt, () => {
           if (isSoundEnabled) {
@@ -1574,7 +2168,6 @@
         });
       }
 
-      // Yumuşak UI geçiş tıkı
       function playUiTap(freq = 520) {
         if (!isSoundEnabled) return;
         ensureAudioContext();
@@ -1593,14 +2186,12 @@
         osc.stop(now + 0.065);
       }
 
-      // 1. Slayt: Çakmak Kıvılcımı + Tütün Çıtırtısı + Nefes Çekme Sesi
       function playLighterAndInhale() {
         if (!isSoundEnabled) return;
         ensureAudioContext();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
 
-        // Çakmak metalik kıvılcım sesi (kısa yüksek frekans darbesi)
         const sparkOsc = audioCtx.createOscillator();
         const sparkGain = audioCtx.createGain();
         sparkOsc.type = 'triangle';
@@ -1613,7 +2204,6 @@
         sparkOsc.start(now);
         sparkOsc.stop(now + 0.065);
 
-        // Alev tutuşma + nefes çekme & tütün yanma hışırtısı (Bandpass beyaz gürültü)
         const bufferSize = Math.floor(audioCtx.sampleRate * 0.95);
         const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
@@ -1642,7 +2232,6 @@
         noise.start(now + 0.04);
       }
 
-      // 2. Slayt: Nöron Sinyali & 7. Saniye Dopamin Patlama Efekti
       function playSynapsePulse(isPeak = false) {
         if (!isSoundEnabled) return;
         ensureAudioContext();
@@ -1673,14 +2262,12 @@
         }
       }
 
-      // 3. Slayt: Gerçekçi Kalp Atışı (Lub-Dub) + Tıbbi EKG Bip Sesi
       function playHeartbeatAndEkg() {
         if (!isSoundEnabled || currentSlide !== 2) return;
         ensureAudioContext();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
 
-        // "LUB" (Düşük frekanslı derin kalp vuruşu)
         const lubOsc = audioCtx.createOscillator();
         const lubGain = audioCtx.createGain();
         lubOsc.type = 'sine';
@@ -1693,7 +2280,6 @@
         lubOsc.start(now);
         lubOsc.stop(now + 0.15);
 
-        // "DUB" (Hemen ardından ikinci kalp kasılması)
         const dubOsc = audioCtx.createOscillator();
         const dubGain = audioCtx.createGain();
         dubOsc.type = 'sine';
@@ -1706,11 +2292,10 @@
         dubOsc.start(now + 0.16);
         dubOsc.stop(now + 0.30);
 
-        // EKG Monitör Bip Sesi (Yüksek ve net tıbbi bip)
         const ekgOsc = audioCtx.createOscillator();
         const ekgGain = audioCtx.createGain();
         ekgOsc.type = 'sine';
-        ekgOsc.frequency.setValueAtTime(1046, now + 0.04); // C6 notası EKG bipi
+        ekgOsc.frequency.setValueAtTime(1046, now + 0.04);
         ekgGain.gain.setValueAtTime(0.075, now + 0.04);
         ekgGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         ekgOsc.connect(ekgGain);
@@ -1725,7 +2310,7 @@
         playHeartbeatAndEkg();
         heartbeatAudioInterval = setInterval(() => {
           playHeartbeatAndEkg();
-        }, 620); // ~97-105 BPM hızlı nabız ritmiyle senkron
+        }, 620);
       }
 
       function stopHeartbeatAndEkgLoop() {
@@ -1735,26 +2320,64 @@
         }
       }
 
-      // 4. Slayt: X-Ray Kimyasal Tarama Sesi
       function playXrayScanSound() {
         if (!isSoundEnabled) return;
         ensureAudioContext();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.11);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.13);
+
+        const beamOsc = audioCtx.createOscillator();
+        const beamFilter = audioCtx.createBiquadFilter();
+        const beamGain = audioCtx.createGain();
+
+        beamOsc.type = 'sawtooth';
+        beamOsc.frequency.setValueAtTime(460, now);
+        beamOsc.frequency.exponentialRampToValueAtTime(1320, now + 0.24);
+        beamOsc.frequency.exponentialRampToValueAtTime(760, now + 0.44);
+
+        beamFilter.type = 'bandpass';
+        beamFilter.frequency.setValueAtTime(950, now);
+        beamFilter.Q.value = 3.2;
+
+        beamGain.gain.setValueAtTime(0.001, now);
+        beamGain.gain.linearRampToValueAtTime(0.065, now + 0.06);
+        beamGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        beamOsc.connect(beamFilter);
+        beamFilter.connect(beamGain);
+        beamGain.connect(audioCtx.destination);
+        beamOsc.start(now);
+        beamOsc.stop(now + 0.46);
+
+        const laserOsc = audioCtx.createOscillator();
+        const laserGain = audioCtx.createGain();
+        laserOsc.type = 'sine';
+        laserOsc.frequency.setValueAtTime(1480, now);
+        laserOsc.frequency.exponentialRampToValueAtTime(2240, now + 0.34);
+
+        laserGain.gain.setValueAtTime(0.001, now);
+        laserGain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+        laserGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+
+        laserOsc.connect(laserGain);
+        laserGain.connect(audioCtx.destination);
+        laserOsc.start(now);
+        laserOsc.stop(now + 0.37);
+
+        const pingOsc = audioCtx.createOscillator();
+        const pingGain = audioCtx.createGain();
+        pingOsc.type = 'sine';
+        pingOsc.frequency.setValueAtTime(1567.98, now + 0.36);
+        pingOsc.frequency.setValueAtTime(2093.00, now + 0.43);
+        pingGain.gain.setValueAtTime(0.055, now + 0.36);
+        pingGain.gain.exponentialRampToValueAtTime(0.001, now + 0.54);
+
+        pingOsc.connect(pingGain);
+        pingGain.connect(audioCtx.destination);
+        pingOsc.start(now + 0.36);
+        pingOsc.stop(now + 0.55);
       }
 
-      // 5. Slayt: 3D Kart Çevirme Efekti
       function playCardFlipSound() {
         if (!isSoundEnabled) return;
         ensureAudioContext();
@@ -1773,7 +2396,6 @@
         osc.stop(now + 0.16);
       }
 
-      // 6. Slayt: Hesaplayıcı Kaydırıcı (Slider) Mekanik Tik Sesi
       function playSliderTick() {
         if (!isSoundEnabled) return;
         const nowMs = Date.now();
@@ -1795,14 +2417,12 @@
         osc.stop(now + 0.03);
       }
 
-      // Final: İzmarit Sönüşü & İğneleyici Kasa Tahsilat Sesi
       function playExtinguishAndRegister() {
         if (!isSoundEnabled) return;
         ensureAudioContext();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
 
-        // Cızırdayarak sönme efekti
         const bufferSize = Math.floor(audioCtx.sampleRate * 0.45);
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -1825,12 +2445,11 @@
         hissGain.connect(audioCtx.destination);
         hiss.start(now);
 
-        // İğneleyici "Kasa Tahsilatı" çift tonu
         const coin1 = audioCtx.createOscillator();
         const coinGain = audioCtx.createGain();
         coin1.type = 'triangle';
-        coin1.frequency.setValueAtTime(987.77, now + 0.35); // B5
-        coin1.frequency.setValueAtTime(1318.51, now + 0.47); // E6
+        coin1.frequency.setValueAtTime(987.77, now + 0.35);
+        coin1.frequency.setValueAtTime(1318.51, now + 0.47);
         coinGain.gain.setValueAtTime(0.11, now + 0.35);
         coinGain.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
         coin1.connect(coinGain);
@@ -1840,7 +2459,7 @@
       }
 
       // =========================================================
-      // 2. MERKEZİ SLAYT GEÇİŞ FONKSİYONU
+      // MERKEZİ SLAYT GEÇİŞ FONKSİYONU
       // =========================================================
       function goToSlide(index) {
         if (index < 0 || index >= totalSlides) return;
@@ -1856,7 +2475,6 @@
 
         currentSlide = index;
 
-        // İlerleme çubuklarını güncelle
         for (let i = 0; i < totalSlides; i++) {
           const fill = document.getElementById(`prog-${i}`);
           if (fill) {
@@ -1864,7 +2482,6 @@
           }
         }
 
-        // Sayaç ve alt buton durumları
         slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
         prevBtn.disabled = currentSlide === 0;
 
@@ -1896,7 +2513,7 @@
       }
 
       // =========================================================
-      // 3. ALT NAVİGASYON & ÖZEL BUTON EVENT LISTENER'LARI
+      // ALT NAVİGASYON & ÖZEL BUTON EVENT LISTENER'LARI
       // =========================================================
       prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1924,7 +2541,7 @@
         });
       }
 
-      // Slayt 1: Sigara SVG dokunma animasyonu (kor parlama & yoğun duman + yakma sesi)
+      // Slayt 1: Sigara SVG dokunma animasyonu (kor parlama & gerçekçi yoğun duman + yakma sesi)
       const cigaretteTouchZone = document.getElementById('cigaretteTouchZone');
       if (cigaretteTouchZone) {
         cigaretteTouchZone.addEventListener('click', (e) => {
@@ -1934,38 +2551,91 @@
           const smokeGroup = document.getElementById('smokeGroup');
           const emberStatus = document.getElementById('emberStatusText');
 
-          emberTip.style.transform = 'scale(1.18)';
-          smokeGroup.classList.remove('opacity-55');
+          emberTip.style.transform = 'scale(1.16)';
+          smokeGroup.classList.remove('opacity-75');
           smokeGroup.classList.add('opacity-100');
-          emberStatus.textContent = '🔥 Nikotin ve 7.000 kimyasal serbest kaldı!';
+          smokeIntensityMultiplier = 2.2;
+          emberStatus.textContent = '🔥 Kor alevlendi! Nikotin ve 7.000 kimyasal serbest kaldı!';
           emberStatus.classList.replace('text-orange-300/90', 'text-rose-400');
 
           setTimeout(() => {
             emberTip.style.transform = 'scale(1)';
-          }, 350);
+            smokeIntensityMultiplier = 1;
+          }, 1200);
         });
       }
 
-      // Slayt 4: X-Ray Kimyasal Kartları
-      document.querySelectorAll('.chem-card').forEach((card) => {
-        card.addEventListener('click', (e) => {
+      // Slayt 4: 3D Sigara X-Ray Tarama Çizgileri ve Maddeler
+      const xray3dStage = document.getElementById('xray3dStage');
+      const cig3dModel = document.getElementById('cig3dModel');
+      const xrayClickSweep = document.getElementById('xrayClickSweep');
+      const cigBodyScanBeam = document.getElementById('cigBodyScanBeam');
+      const xrayTapHint = document.getElementById('xrayTapHint');
+      const revealAllXrayBtn = document.getElementById('revealAllXrayBtn');
+      const totalXrayItems = 6;
+
+      function triggerXrayScanWave() {
+        if (xrayClickSweep) {
+          xrayClickSweep.classList.remove('scanning');
+          void xrayClickSweep.offsetWidth;
+          xrayClickSweep.classList.add('scanning');
+        }
+        if (cigBodyScanBeam) {
+          cigBodyScanBeam.classList.remove('scanning');
+          void cigBodyScanBeam.offsetWidth;
+          cigBodyScanBeam.classList.add('scanning');
+        }
+        if (cig3dModel) {
+          cig3dModel.classList.add('pulse-hit');
+          setTimeout(() => cig3dModel.classList.remove('pulse-hit'), 480);
+        }
+      }
+
+      function revealXrayItem(idx) {
+        if (idx >= totalXrayItems) return;
+        const line = document.getElementById(`xrayLine-${idx}`);
+        const dot = document.getElementById(`xrayDot-${idx}`);
+        const tag = document.getElementById(`xrayTag-${idx}`);
+        if (!line || !tag || tag.dataset.opened === 'true') return;
+
+        tag.dataset.opened = 'true';
+        revealedChemicals++;
+        line.classList.add('revealed');
+        if (dot) dot.setAttribute('opacity', '1');
+        tag.classList.add('revealed');
+
+        document.getElementById('revealedCountBadge').textContent = `${revealedChemicals} / 6 Açıldı`;
+        if (revealedChemicals >= totalXrayItems && xrayTapHint) {
+          xrayTapHint.textContent = '☢️ 6 toksik bileşen X-Ray ile tespit edildi!';
+          xrayTapHint.className = 'absolute bottom-2 left-1/2 -translate-x-1/2 z-30 text-[10px] font-bold text-amber-300 bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 rounded-full whitespace-nowrap';
+        } else if (xrayTapHint) {
+          xrayTapHint.textContent = `👆 Tekrar tara (${revealedChemicals}/6 tespit edildi)`;
+        }
+      }
+
+      if (xray3dStage) {
+        xray3dStage.addEventListener('click', (e) => {
           e.stopPropagation();
           playXrayScanSound();
-          if (card.dataset.opened === 'true') return;
-          card.dataset.opened = 'true';
-          revealedChemicals++;
+          triggerXrayScanWave();
 
-          card.classList.add('border-amber-400/60', 'bg-amber-950/30');
-          card.querySelector('.chem-hint').classList.add('hidden');
-          card.querySelector('.chem-secret').classList.remove('hidden');
-
-          const badge = card.querySelector('.chem-badge');
-          badge.textContent = 'AÇILDI ✓';
-          badge.className = 'chem-badge text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/25 text-amber-300';
-
-          document.getElementById('revealedCountBadge').textContent = `${revealedChemicals} / 6 Açıldı`;
+          if (revealedChemicals < totalXrayItems) {
+            const targetIdx = revealedChemicals;
+            setTimeout(() => revealXrayItem(targetIdx), 210);
+          }
         });
-      });
+      }
+
+      if (revealAllXrayBtn) {
+        revealAllXrayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playXrayScanSound();
+          triggerXrayScanWave();
+          for (let i = 0; i < totalXrayItems; i++) {
+            setTimeout(() => revealXrayItem(i), 160 + i * 110);
+          }
+        });
+      }
 
       // Slayt 5: 3D Flip Kartlar
       document.querySelectorAll('.flip-card').forEach((card) => {
@@ -1984,7 +2654,7 @@
         document.getElementById('cigCountDisplay').textContent = daily;
 
         const yearlyCigs = daily * 365;
-        const yearlyTL = yearlyCigs * 4; // Ortalama paket 80 TL -> dal başı 4 TL
+        const yearlyTL = yearlyCigs * 4;
         const yearlyHours = Math.round((yearlyCigs * 5) / 60);
         const yearlyTarGrams = ((yearlyCigs * 10) / 1000).toFixed(1);
 
@@ -2036,7 +2706,7 @@
         const adetEl = document.getElementById('ertelemeAdet');
         if (!sureEl || !btnEl || !adetEl) return;
 
-        let kalanSaniye = 300; // 5 dakika
+        let kalanSaniye = 300;
         let zamanlayici = null;
         let ertelemeSayisi = 0;
 
@@ -2118,14 +2788,13 @@
       }
 
       // =========================================================
-      // 5. SLAYT 2 & 3 CANLI SAYAÇ + SES ANİMASYONLARI
+      // SLAYT 2 & 3 CANLI SAYAÇ + SES ANİMASYONLARI
       // =========================================================
       function handleSlideAnimations(slideIdx) {
         clearInterval(brainTimerInterval);
         clearInterval(bpmInterval);
         stopHeartbeatAndEkgLoop();
 
-        // Slayt 2: 0.0 -> 7.0 saniye sayacı + nöron & dopamin sesi
         if (slideIdx === 1) {
           let sec = 0.0;
           let tickCounter = 0;
@@ -2148,7 +2817,6 @@
           }, 45);
         }
 
-        // Slayt 3: 72 -> 108 BPM canlı nabız artışı + Kalp Atışı & EKG Bip Sesi
         if (slideIdx === 2) {
           let bpm = 72;
           const bpmEl = document.getElementById('bpmCounter');
@@ -2166,7 +2834,7 @@
       }
 
       // =========================================================
-      // 6. İĞNELEYİCİ KAPANIŞ OVERLAYİ ("BİR DAL DAHA YAK")
+      // İĞNELEYİCİ KAPANIŞ OVERLAYİ
       // =========================================================
       function triggerAshFinale(mode = 'default') {
         stopHeartbeatAndEkgLoop();
@@ -2223,7 +2891,7 @@
       }
 
       // =========================================================
-      // 7. YARDIMCI FONKSİYONLAR (KOPYALAMA, PAYLAŞIM, TOAST)
+      // YARDIMCI FONKSİYONLAR (KOPYALAMA, PAYLAŞIM, TOAST)
       // =========================================================
       function copyPhoneNumber(number, label) {
         playUiTap(740);
@@ -2263,7 +2931,7 @@
       }
 
       // =========================================================
-      // 8. ARKA PLAN DUMAN & KOR PARÇACIK CANVAS ANİMASYONU
+      // GERÇEKÇİ TÜRBÜLANSLI DUMAN & PARLAYAN KOR PARÇACIK CANVAS'I
       // =========================================================
       const canvas = document.getElementById('smokeCanvas');
       const ctx = canvas.getContext('2d');
@@ -2276,39 +2944,54 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      class Particle {
+      class RealisticSmokeParticle {
         constructor() {
-          this.reset();
+          this.reset(true);
         }
-        reset() {
+        reset(initial = false) {
           this.x = Math.random() * canvas.width;
-          this.y = canvas.height + Math.random() * 60;
-          this.size = Math.random() * 16 + 5;
-          this.speedY = Math.random() * 0.65 + 0.25;
-          this.speedX = (Math.random() - 0.5) * 0.4;
-          this.alpha = Math.random() * 0.14 + 0.03;
-          this.isEmber = Math.random() < 0.24;
+          this.y = initial ? Math.random() * canvas.height : canvas.height + Math.random() * 50;
+          this.isEmber = Math.random() < 0.22;
+          this.baseSize = this.isEmber ? (Math.random() * 1.8 + 0.9) : (Math.random() * 26 + 14);
+          this.size = this.baseSize;
+          this.speedY = this.isEmber ? (Math.random() * 0.9 + 0.45) : (Math.random() * 0.55 + 0.22);
+          this.phase = Math.random() * Math.PI * 2;
+          this.swayAmp = this.isEmber ? (Math.random() * 0.8 + 0.3) : (Math.random() * 1.4 + 0.5);
+          this.alpha = this.isEmber ? (Math.random() * 0.55 + 0.25) : (Math.random() * 0.11 + 0.025);
         }
         update() {
-          this.y -= this.speedY;
-          this.x += this.speedX;
-          if (this.y < -30) this.reset();
+          this.phase += 0.018;
+          this.y -= this.speedY * (smokeIntensityMultiplier > 1 ? 1.35 : 1);
+          this.x += Math.sin(this.phase) * this.swayAmp;
+          if (!this.isEmber) {
+            this.size += 0.08;
+          }
+          if (this.y < -60) this.reset(false);
         }
         draw() {
-          ctx.beginPath();
           if (this.isEmber) {
-            ctx.fillStyle = `rgba(255, 87, 34, ${this.alpha * 2.2})`;
-            ctx.arc(this.x, this.y, 1.8, 0, Math.PI * 2);
-          } else {
-            ctx.fillStyle = `rgba(148, 163, 184, ${this.alpha})`;
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(255, 110, 48, ${this.alpha})`;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#ff5722';
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          } else {
+            const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+            grad.addColorStop(0, `rgba(226, 232, 240, ${this.alpha * 1.15})`);
+            grad.addColorStop(0.55, `rgba(148, 163, 184, ${this.alpha * 0.55})`);
+            grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.fill();
         }
       }
 
-      for (let i = 0; i < 28; i++) {
-        particles.push(new Particle());
+      for (let i = 0; i < 36; i++) {
+        particles.push(new RealisticSmokeParticle());
       }
 
       function animateParticles() {
