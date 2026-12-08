@@ -290,8 +290,8 @@
 
     <!-- Üst Hikaye İlerleme Çubukları & Rozet -->
     <header class="absolute top-0 left-0 right-0 z-40 pt-3 px-4 pb-2 bg-gradient-to-b from-[#060d18] via-[#060d18]/80 to-transparent">
-      <div class="grid grid-cols-8 gap-1.5 mb-2.5" id="progressContainer">
-        <!-- JS ile 8 adet tıklanabilir segment oluşturulacak -->
+      <div class="grid grid-cols-9 gap-1.5 mb-2.5" id="progressContainer">
+        <!-- JS ile 9 adet tıklanabilir segment oluşturulacak -->
       </div>
       <div class="flex items-center justify-between text-xs pointer-events-none">
         <!-- Gizli Yönetici Tetikleyicisi: "MAVİ ALAN • CANLI AKIŞ" yazısına 3 kez hızlıca dokun -->
@@ -304,7 +304,7 @@
             <span id="soundIcon">🔊</span>
             <span id="soundLabel">Ses Açık</span>
           </button>
-          <span id="slideCounter" class="text-slate-300 font-semibold text-[11px] bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">1 / 8</span>
+          <span id="slideCounter" class="text-slate-300 font-semibold text-[11px] bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">1 / 9</span>
         </div>
       </div>
     </header>
@@ -392,7 +392,7 @@
 
       <div class="flex items-center justify-between text-xs text-slate-400 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
         <span>👆 Ekrana dokun</span>
-        <span class="text-[#38bdf8] font-semibold">8 Adımda Sende Fark Et!</span>
+        <span class="text-[#38bdf8] font-semibold">9 Adımda Sende Fark Et!</span>
       </div>
     </section>
 
@@ -833,13 +833,8 @@
         </div>
       </div>
 
-      <!-- Destek Sayfasına Geçiş -->
+      <!-- Paylaşım Butonu -->
       <div class="space-y-2">
-        <button id="goSupportBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-600/30 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-          <span>🤝</span>
-          <span>Desteğe İhtiyacın Var mı?</span>
-        </button>
-
         <button id="shareBtnSlide7" type="button" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-[#38bdf8] bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/25 active:scale-95 transition-all flex items-center justify-center gap-2">
           <span>📤</span>
           <span>Mavi Alandaki Arkadaşına Gönder</span>
@@ -848,9 +843,73 @@
     </section>
 
     <!-- =========================================================
-         SLAYT 8: DESTEĞE İHTİYACIN VAR MI? + İĞNELEYİCİ FİNAL
+         SLAYT 8 (YENİ ARA SLAYT): İLK 5 DAKİKA ERTELEME KARTI
          ========================================================= -->
     <section class="slide" data-slide="7">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/30 mb-1.5">
+          ⏱️ İLK 5 DAKİKA KURALI
+        </span>
+        <h2 class="text-2xl sm:text-[26px] font-black leading-tight text-white">
+          İstek Dalgası<br>
+          <span class="text-[#38bdf8]">3–5 Dakikada İner.</span>
+        </h2>
+        <p class="text-slate-300 text-xs mt-1 leading-relaxed">
+          Kendine tamamen bırakma sözü vermek zorunda değilsin; <strong class="text-white">sadece şu anı ertele.</strong>
+        </p>
+      </div>
+
+      <!-- 3 Hızlı Adım & Mini Zamanlayıcı Kartı -->
+      <div class="glass-panel rounded-3xl p-3.5 my-1 space-y-2.5 border border-[#38bdf8]/25">
+        <div class="space-y-2">
+          <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-2.5">
+            <span class="text-base shrink-0">🌬️</span>
+            <p class="text-[11px] text-slate-200 leading-snug">
+              <strong class="text-white">1. Nefes (60 sn):</strong> 4 sn burnundan al, 4 sn tut, 6 sn yavaşça ver.
+            </p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-2.5">
+            <span class="text-base shrink-0">🚶</span>
+            <p class="text-[11px] text-slate-200 leading-snug">
+              <strong class="text-white">2. Yer Değiştir:</strong> Mavi alandan 10 adım uzaklaş veya oturduğun noktayı değiştir.
+            </p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-2.5">
+            <span class="text-base shrink-0">💧</span>
+            <p class="text-[11px] text-slate-200 leading-snug">
+              <strong class="text-white">3. Kısa Oyalanma:</strong> Bir bardak su iç ya da 2 dakikalık bir şeyle dikkatini dağıt.
+            </p>
+          </div>
+        </div>
+
+        <!-- Etkileşimli 05:00 Erteleme Sayacı -->
+        <div class="bg-gradient-to-r from-[#38bdf8]/15 to-emerald-500/15 border border-[#38bdf8]/30 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Kalan Süre</div>
+            <div id="ertelemeSayac" class="text-2xl font-black text-white font-mono leading-none mt-0.5">05:00</div>
+            <div class="text-[10px] text-emerald-300 mt-1">Erteleme kaydı: <strong id="ertelemeAdet">0</strong> kez</div>
+          </div>
+          <button type="button" id="ertelemeBaslatBtn" class="px-3.5 py-2.5 rounded-xl font-extrabold text-xs text-slate-950 bg-[#38bdf8] hover:brightness-110 active:scale-95 transition-all shadow-md shadow-[#38bdf8]/25 cursor-pointer shrink-0">
+            5 Dk Ertele
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center text-[11px] text-slate-300 bg-white/5 border border-white/10 rounded-2xl py-2 px-3">
+        5 dakika geçtiğinde hâlâ istersen karar senin. Destek almak istersen bir sonraki ekranda yanındayız.
+      </div>
+
+      <!-- Destek Sayfasına Geçiş Butonu -->
+      <button id="goSupportBtnSlide8" type="button" class="w-full py-3 px-4 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-600/30 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span>🤝</span>
+        <span>Desteğe İhtiyacın Var mı?</span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         SLAYT 9: DESTEĞE İHTİYACIN VAR MI? + İĞNELEYİCİ FİNAL
+         ========================================================= -->
+    <section class="slide" data-slide="8">
       <div>
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1.5">
           ÜCRETSİZ &amp; GİZLİ DESTEK • YALNIZ DEĞİLSİN
@@ -1144,7 +1203,7 @@
           <p class="text-xs text-slate-300 leading-relaxed">
             QR kod üzerinden gelen canlı katılımcı verilerini görüntülemek için yönetici şifresini girin.
           </p>
-          <input id="adminPasswordInput" type="password" inputmode="numeric" placeholder="Yönetici Şifresi (Varsayılan: 1710)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-center text-sm font-mono text-white focus:outline-none focus:border-[#38bdf8]">
+          <input id="adminPasswordInput" type="password" inputmode="numeric" placeholder="Yönetici Şifresi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-center text-sm font-mono text-white focus:outline-none focus:border-[#38bdf8]">
           <p id="adminErrorText" class="hidden text-[11px] font-semibold text-rose-400">Hatalı şifre! Tekrar deneyin.</p>
           <button id="adminLoginSubmitBtn" type="button" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs text-slate-950 bg-[#38bdf8] hover:brightness-110 active:scale-95 transition-all">
             Panele Giriş Yap →
@@ -1186,17 +1245,37 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================
-    // FIREBASE VERİTABANI KATILIMCI SAYACI & YÖNETİCİ PANELİ
-    // =========================================================
-    const ADMIN_PASSCODE = "2941"; // Yönetici giriş şifresi
+    // =========================================================================
+    // 🔥 BURAYA FIREBASE AYARLARINI YAPIŞTIR (Firebase Console -> Project Settings)
+    // =========================================================================
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "BURAYA_API_KEY_YAZ",
+      authDomain: "BURAYA_AUTH_DOMAIN_YAZ",
+      projectId: "BURAYA_PROJECT_ID_YAZ",
+      storageBucket: "BURAYA_STORAGE_BUCKET_YAZ",
+      messagingSenderId: "BURAYA_SENDER_ID_YAZ",
+      appId: "BURAYA_APP_ID_YAZ"
+    };
+    // =========================================================================
+
+    const ADMIN_PASSCODE = "2941"; // Yönetici giriş şifresi (Sol üst "MAVİ ALAN • CANLI AKIŞ" yazısına 3 kez bas)
     const participantCountDisplay = document.getElementById('participantCountDisplay');
     const lastVisitTimeDisplay = document.getElementById('lastVisitTimeDisplay');
 
     async function initAnalyticsAndAdmin() {
       try {
-        if (typeof __firebase_config === 'undefined') return;
-        const firebaseConfig = JSON.parse(__firebase_config);
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== 'undefined') {
+          firebaseConfig = JSON.parse(__firebase_config);
+        } else if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.apiKey !== "BURAYA_API_KEY_YAZ") {
+          firebaseConfig = MANUAL_FIREBASE_CONFIG;
+        }
+
+        if (!firebaseConfig) {
+          console.warn("Firebase ayarları henüz girilmedi. MANUAL_FIREBASE_CONFIG alanını doldurun.");
+          return;
+        }
+
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'mavi-alan-projesi';
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -1931,16 +2010,7 @@
         updateCalculator(false);
       }
 
-      // Slayt 7: Destek Sayfası ve Paylaşım Butonları
-      const goSupportBtn = document.getElementById('goSupportBtn');
-      if (goSupportBtn) {
-        goSupportBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          playUiTap(640);
-          goToSlide(7);
-        });
-      }
-
+      // Slayt 7: Paylaşım Butonu
       const shareBtnSlide7 = document.getElementById('shareBtnSlide7');
       if (shareBtnSlide7) {
         shareBtnSlide7.addEventListener('click', (e) => {
@@ -1949,7 +2019,69 @@
         });
       }
 
-      // Slayt 8: Numara Kopyalama & İğneleyici Final Butonu
+      // Slayt 8: Destek Sayfası Butonu
+      const goSupportBtnSlide8 = document.getElementById('goSupportBtnSlide8');
+      if (goSupportBtnSlide8) {
+        goSupportBtnSlide8.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playUiTap(640);
+          goToSlide(8);
+        });
+      }
+
+      // Slayt 8 (Ara Slayt): İlk 5 Dakika Erteleme Sayacı
+      (function () {
+        const sureEl = document.getElementById('ertelemeSayac');
+        const btnEl = document.getElementById('ertelemeBaslatBtn');
+        const adetEl = document.getElementById('ertelemeAdet');
+        if (!sureEl || !btnEl || !adetEl) return;
+
+        let kalanSaniye = 300; // 5 dakika
+        let zamanlayici = null;
+        let ertelemeSayisi = 0;
+
+        function formatSure(sn) {
+          const dk = String(Math.floor(sn / 60)).padStart(2, '0');
+          const s = String(sn % 60).padStart(2, '0');
+          return `${dk}:${s}`;
+        }
+
+        btnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playUiTap(620);
+
+          if (zamanlayici) {
+            clearInterval(zamanlayici);
+            zamanlayici = null;
+            btnEl.textContent = 'Devam Et';
+            return;
+          }
+
+          if (kalanSaniye === 300) {
+            ertelemeSayisi += 1;
+            adetEl.textContent = String(ertelemeSayisi);
+            showToast('5 dakikalık erteleme başlatıldı ⏱️');
+          }
+          btnEl.textContent = 'Duraklat';
+
+          zamanlayici = setInterval(() => {
+            if (kalanSaniye > 0) {
+              kalanSaniye -= 1;
+              sureEl.textContent = formatSure(kalanSaniye);
+            } else {
+              clearInterval(zamanlayici);
+              zamanlayici = null;
+              kalanSaniye = 300;
+              sureEl.textContent = formatSure(kalanSaniye);
+              btnEl.textContent = '5 Dk Ertele';
+              playUiTap(820);
+              showToast('Tebrikler! 5 dakikalık krizi erteledin 💚');
+            }
+          }, 1000);
+        });
+      })();
+
+      // Slayt 9: Numara Kopyalama & İğneleyici Final Butonu
       document.querySelectorAll('.copy-phone-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
