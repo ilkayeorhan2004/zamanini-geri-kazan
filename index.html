@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mavi Alan — İşte Şu An Bir Sigara Yaktın</title>
+  <title>0. Saniye — İşte Şu An Bir Sigara Yaktın</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #060d18;
+      background-color: #090a0f;
       color: #f8fafc;
       margin: 0;
       padding: 0;
@@ -29,14 +29,14 @@
       user-select: none;
     }
 
-    /* Masaüstü arka plan ambiyansı */
+    /* Masaüstü arka plan ambiyansı (Kömür & Kehribar/Kızıl Tonları) */
     .ambient-bg {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(255, 87, 34, 0.14), transparent 45%),
-        #060d18;
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(239, 68, 68, 0.14), transparent 45%),
+        #090a0f;
       z-index: 0;
       pointer-events: none;
     }
@@ -46,7 +46,7 @@
       position: relative;
       width: 100%;
       height: 100dvh;
-      background: #060d18;
+      background: #090a0f;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -59,10 +59,10 @@
         height: 820px;
         max-height: 92dvh;
         border-radius: 32px;
-        border: 1px solid rgba(56, 189, 248, 0.2);
+        border: 1px solid rgba(245, 158, 11, 0.22);
         box-shadow:
-          0 25px 70px -15px rgba(0, 0, 0, 0.85),
-          0 0 40px rgba(56, 189, 248, 0.12);
+          0 25px 70px -15px rgba(0, 0, 0, 0.88),
+          0 0 40px rgba(245, 158, 11, 0.12);
       }
     }
 
@@ -119,7 +119,7 @@
     /* Gerçekçi Kor, Kül ve Kıvrılarak Yükselen Duman Animasyonları */
     @keyframes emberPulse {
       0%, 100% {
-        filter: drop-shadow(0 0 6px #ff5722) drop-shadow(0 0 14px rgba(239, 68, 68, 0.85));
+        filter: drop-shadow(0 0 6px #f97316) drop-shadow(0 0 14px rgba(239, 68, 68, 0.85));
         opacity: 0.88;
       }
       50% {
@@ -217,11 +217,6 @@
       animation: monitorSweep 2.1s linear infinite;
     }
 
-    @keyframes ekgScroll {
-      0% { stroke-dashoffset: 600; }
-      100% { stroke-dashoffset: 0; }
-    }
-
     @keyframes synapseFlow {
       0% { stroke-dashoffset: 240; opacity: 0.3; }
       50% { opacity: 1; }
@@ -308,7 +303,7 @@
     .cig-3d-object.pulse-hit {
       animation: none;
       transform: rotateX(6deg) rotateY(0deg) rotateZ(-20deg) scale(1.07);
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85));
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.85));
     }
 
     .xray-scanner-beam {
@@ -321,8 +316,8 @@
       right: 6%;
       top: 6%;
       height: 22px;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.24) 50%, rgba(125, 211, 252, 0.95) 52%, rgba(56, 189, 248, 0) 100%);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0) 0%, rgba(245, 158, 11, 0.24) 50%, rgba(253, 224, 71, 0.95) 52%, rgba(245, 158, 11, 0) 100%);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.85);
       pointer-events: none;
       opacity: 0;
       z-index: 25;
@@ -338,8 +333,8 @@
       bottom: 0;
       left: -35%;
       width: 34%;
-      background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.95) 50%, transparent 100%);
-      box-shadow: 0 0 16px #38bdf8;
+      background: linear-gradient(90deg, transparent 0%, rgba(254, 240, 138, 0.95) 50%, transparent 100%);
+      box-shadow: 0 0 16px #f59e0b;
       opacity: 0;
       pointer-events: none;
     }
@@ -450,7 +445,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8 0%, #ff5722 55%, #ef4444 100%);
+      background: linear-gradient(90deg, #f59e0b 0%, #f97316 55%, #ef4444 100%);
       outline: none;
       cursor: pointer;
     }
@@ -461,8 +456,8 @@
       height: 26px;
       border-radius: 50%;
       background: #ffffff;
-      border: 4px solid #ff5722;
-      box-shadow: 0 0 18px rgba(255, 87, 34, 0.85);
+      border: 4px solid #f97316;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.85);
       cursor: pointer;
       transition: transform 0.15s ease;
     }
@@ -470,12 +465,12 @@
       transform: scale(1.18);
     }
 
-    /* Cam Efekti Kartlar */
+    /* Cam Efekti Kartlar (Kömür & Sıcak Kehribar Kenarlık) */
     .glass-panel {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(20, 22, 31, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.16);
     }
 
     /* Kül & İzmarit Sönüş Kapanış Perdesi Animasyonları */
@@ -485,7 +480,7 @@
     }
 
     @keyframes emberDieOut {
-      0% { filter: drop-shadow(0 0 18px #ff5722); opacity: 1; transform: scale(1); }
+      0% { filter: drop-shadow(0 0 18px #f97316); opacity: 1; transform: scale(1); }
       45% { filter: drop-shadow(0 0 28px #ef4444); opacity: 1; transform: scale(1.08); }
       100% { filter: drop-shadow(0 0 0px #000); opacity: 0.12; transform: scale(0.92); }
     }
@@ -513,22 +508,22 @@
     <canvas id="smokeCanvas"></canvas>
 
     <!-- Üst Hikaye İlerleme Çubukları & Rozet -->
-    <header class="absolute top-0 left-0 right-0 z-40 pt-3 px-4 pb-2 bg-gradient-to-b from-[#060d18] via-[#060d18]/80 to-transparent">
+    <header class="absolute top-0 left-0 right-0 z-40 pt-3 px-4 pb-2 bg-gradient-to-b from-[#090a0f] via-[#090a0f]/85 to-transparent">
       <div class="grid grid-cols-9 gap-1.5 mb-2.5" id="progressContainer">
         <!-- JS ile 9 adet tıklanabilir segment oluşturulacak -->
       </div>
       <div class="flex items-center justify-between text-xs pointer-events-none">
-        <!-- Gizli Yönetici Tetikleyicisi: "MAVİ ALAN • CANLI AKIŞ" yazısına 3 kez hızlıca dokun -->
+        <!-- Gizli Yönetici Tetikleyicisi: "0. SANİYE • FARKINDALIK" yazısına 3 kez hızlıca dokun -->
         <div id="secretAdminTrigger" class="flex items-center gap-2 pointer-events-auto cursor-default py-1 pr-2">
-          <span class="inline-flex h-2.5 w-2.5 rounded-full bg-[#38bdf8] animate-ping"></span>
-          <span class="font-bold tracking-wider uppercase text-[#38bdf8] text-[11px]">MAVİ ALAN • CANLI AKIŞ</span>
+          <span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping"></span>
+          <span class="font-bold tracking-wider uppercase text-amber-300 text-[11px]">0. SANİYE • FARKINDALIK</span>
         </div>
         <div class="flex items-center gap-1.5 pointer-events-auto">
-          <button id="soundToggleBtn" type="button" title="Müzik ve Efektleri Aç/Kapat" class="flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 hover:bg-[#38bdf8]/25 active:scale-90 transition-all cursor-pointer">
+          <button id="soundToggleBtn" type="button" title="Müzik ve Efektleri Aç/Kapat" class="flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35 hover:bg-amber-500/25 active:scale-90 transition-all cursor-pointer">
             <span id="soundIcon">🔊</span>
             <span id="soundLabel">Ses Açık</span>
           </button>
-          <span id="slideCounter" class="text-slate-300 font-semibold text-[11px] bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">1 / 9</span>
+          <span id="slideCounter" class="text-stone-300 font-semibold text-[11px] bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">1 / 9</span>
         </div>
       </div>
     </header>
@@ -537,24 +532,24 @@
     <audio id="bgMusicAudio" src="arkaplan.mp3" loop preload="auto"></audio>
 
     <!-- =========================================================
-         SLAYT 1: 0. SANİYE — MAVİ ALAN GİRİŞİ & İĞNELEYİCİ BUTON
+         SLAYT 1: 0. SANİYE — GİRİŞ & VÜCUDUNDA NELER OLUYOR BUTONU
          ========================================================= -->
     <section class="slide active" data-slide="0">
       <div class="mt-1">
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30 mb-2.5">
-          0. SANİYE • MAVİ ALAN MOLASI
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-2.5">
+          0. SANİYE • KISA BİR MOLA
         </span>
         <h1 class="text-3xl sm:text-[32px] font-black leading-[1.12] tracking-tight text-white">
           İşte şu an<br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5722] via-orange-400 to-red-500">bir sigara yaktın...</span>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f97316] via-amber-400 to-rose-500">bir sigara yaktın...</span>
         </h1>
-        <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
-          Mavi alanda <span class="text-[#38bdf8] font-semibold">"özgürlük" molası</span>... Bakalım ilk saniyede içeride neler oluyor?
+        <p class="text-stone-300 text-xs sm:text-sm mt-2 leading-relaxed">
+          Kısa bir <span class="text-amber-300 font-semibold">"özgürlük" molası</span> verdin... Peki ilk saniyeden itibaren içeride neler başlıyor?
         </p>
       </div>
 
       <!-- Gerçekçi İnteraktif Sigara & Katmanlı Duman Sahnesi -->
-      <div class="relative flex flex-col items-center justify-center my-1.5 py-4 px-3 rounded-3xl glass-panel border-[#38bdf8]/25">
+      <div class="relative flex flex-col items-center justify-center my-1.5 py-4 px-3 rounded-3xl glass-panel border-amber-400/25">
         <div id="cigaretteTouchZone" role="button" tabindex="0" aria-label="Sigara görseline dokun" class="w-full flex flex-col items-center cursor-pointer group">
           <svg viewBox="0 0 320 185" class="w-full max-w-[295px] h-auto overflow-visible">
             <defs>
@@ -619,8 +614,8 @@
               </filter>
             </defs>
 
-            <!-- Mavi Alan Zemin Parıltısı & Sigara Alt Gölgesi -->
-            <ellipse cx="160" cy="148" rx="118" ry="11" fill="rgba(56,189,248,0.14)"/>
+            <!-- Zemin Parıltısı & Sigara Alt Gölgesi -->
+            <ellipse cx="160" cy="148" rx="118" ry="11" fill="rgba(245, 158, 11, 0.14)"/>
             <ellipse cx="152" cy="140" rx="108" ry="5.5" fill="rgba(2, 6, 23, 0.78)" filter="url(#softGroundShadow)"/>
 
             <!-- Gerçekçi Çok Katmanlı Kıvrılan Duman Dalgaları -->
@@ -691,23 +686,23 @@
               </g>
             </g>
 
-            <!-- Mavi Alan Çerçeve Çizgisi -->
-            <rect x="12" y="10" width="296" height="162" rx="20" fill="none" stroke="rgba(56, 189, 248, 0.28)" stroke-dasharray="6 6"/>
+            <!-- Çerçeve Çizgisi -->
+            <rect x="12" y="10" width="296" height="162" rx="20" fill="none" stroke="rgba(245, 158, 11, 0.28)" stroke-dasharray="6 6"/>
           </svg>
-          <span id="emberStatusText" class="text-[11px] text-orange-300/90 font-medium -mt-1 mb-2">
+          <span id="emberStatusText" class="text-[11px] text-amber-300/90 font-medium -mt-1 mb-2">
             🔥 Uçtaki kor 850°C’de yanıyor, nefes çekmek için dokun.
           </span>
         </div>
 
-        <!-- İğneleyici Ana Aksiyon Butonu -->
-        <button id="igniteBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm tracking-wide text-white bg-gradient-to-r from-[#ff5722] to-red-600 shadow-lg shadow-[#ff5722]/35 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 border border-orange-300/30">
-          <span>Zehri Ciğerine Gönder →</span>
+        <!-- Güncellenmiş Ana Aksiyon Butonu -->
+        <button id="igniteBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm tracking-wide text-white bg-gradient-to-r from-[#f97316] to-rose-600 shadow-lg shadow-[#f97316]/35 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 border border-amber-300/30">
+          <span>Vücudunda neler oluyor? →</span>
         </button>
       </div>
 
-      <div class="flex items-center justify-between text-xs text-slate-400 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
+      <div class="flex items-center justify-between text-xs text-stone-400 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
         <span>👆 Ekrana dokun</span>
-        <span class="text-[#38bdf8] font-semibold">9 Adımda Sende Fark Et!</span>
+        <span class="text-amber-300 font-semibold">9 Adımda Sende Fark Et!</span>
       </div>
     </section>
 
@@ -717,7 +712,7 @@
     <section class="slide" data-slide="1">
       <div>
         <div class="flex items-center justify-between mb-2">
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#ff5722]/20 text-orange-300 border border-[#ff5722]/35">
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#f97316]/20 text-orange-300 border border-[#f97316]/35">
             00:07 SANİYE • NÖROLOJİK ETKİ
           </span>
           <span id="brainTimerBadge" class="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-400/20">
@@ -726,38 +721,38 @@
         </div>
         <h2 class="text-2xl sm:text-[28px] font-black leading-tight text-white">
           7 saniye geçti.<br>
-          <span class="text-[#ff5722]">Nikotin beynine ulaştı bile.</span>
+          <span class="text-[#f97316]">Nikotin beynine ulaştı bile.</span>
         </h2>
-        <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
+        <p class="text-stone-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
           Damar yoluyla enjeksiyondan bile hızlı! Beynin ödül merkezine yapay bir <strong class="text-white">dopamin patlaması</strong> gönderdi.
         </p>
       </div>
 
       <!-- Gerçekçi Anatomik Beyin, Korteks Kıvrımları & Sinaptik Ödül Yolu Sahnesi -->
-      <div class="relative glass-panel rounded-3xl p-3.5 my-1.5 flex flex-col items-center border border-[#38bdf8]/25 shadow-[0_12px_32px_rgba(255,87,34,0.12)] overflow-hidden">
+      <div class="relative glass-panel rounded-3xl p-3.5 my-1.5 flex flex-col items-center border border-amber-400/25 shadow-[0_12px_32px_rgba(249,115,22,0.12)] overflow-hidden">
         <div class="relative w-full flex items-center justify-center">
           <svg viewBox="0 0 320 185" class="w-full max-w-[295px] h-auto overflow-visible">
             <defs>
               <!-- Korteks 3D Hacim Gradyanı -->
               <radialGradient id="realisticCortexGrad" cx="42%" cy="38%" r="62%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-                <stop offset="48%" stop-color="#1e293b" stop-opacity="0.92"/>
-                <stop offset="85%" stop-color="#0f172a" stop-opacity="0.96"/>
-                <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/>
+                <stop offset="48%" stop-color="#1e202b" stop-opacity="0.92"/>
+                <stop offset="85%" stop-color="#11131a" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#050608" stop-opacity="1"/>
               </radialGradient>
 
               <!-- Ödül Merkezi (Nucleus Accumbens / VTA) Sıcak Ateş Parıltısı -->
               <radialGradient id="rewardCoreGlow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
-                <stop offset="28%" stop-color="#ff5722" stop-opacity="0.72"/>
+                <stop offset="28%" stop-color="#f97316" stop-opacity="0.72"/>
                 <stop offset="65%" stop-color="#e11d48" stop-opacity="0.25"/>
-                <stop offset="100%" stop-color="#ff5722" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
               </radialGradient>
 
               <!-- Beyincik (Cerebellum) Gradyanı -->
               <linearGradient id="cerebellumGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1e3a5f"/>
-                <stop offset="100%" stop-color="#090f1d"/>
+                <stop offset="0%" stop-color="#3b2618"/>
+                <stop offset="100%" stop-color="#120e0c"/>
               </linearGradient>
 
               <!-- Nöron Parlama Filtresi -->
@@ -771,20 +766,20 @@
             </defs>
 
             <!-- Arka Plan Tarama Halkaları -->
-            <circle cx="160" cy="92" r="78" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="1" stroke-dasharray="4 4"/>
-            <circle cx="160" cy="92" r="56" fill="none" stroke="rgba(255,87,34,0.14)" stroke-width="1"/>
+            <circle cx="160" cy="92" r="78" fill="none" stroke="rgba(245,158,11,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="160" cy="92" r="56" fill="none" stroke="rgba(249,115,22,0.16)" stroke-width="1"/>
 
             <!-- Beyin Sapı (Brainstem / Pons & Medulla) -->
             <path d="M148,128 C147,144 143,160 139,174 L158,176 C161,161 164,146 167,130 Z"
-                  fill="url(#cerebellumGrad)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.6"/>
+                  fill="url(#cerebellumGrad)" stroke="#f59e0b" stroke-width="1.3" stroke-opacity="0.6"/>
             <!-- Beyin Sapı Sinir Lifleri -->
-            <path d="M153,134 L148,171 M159,134 L154,172" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="2 3"/>
+            <path d="M153,134 L148,171 M159,134 L154,172" stroke="#f59e0b" stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="2 3"/>
 
             <!-- Beyincik (Cerebellum - Arka Alt Lob) -->
             <path d="M167,124 C184,126 208,128 218,142 C224,152 214,164 196,164 C179,164 166,154 163,140 Z"
-                  fill="url(#cerebellumGrad)" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.65"/>
+                  fill="url(#cerebellumGrad)" stroke="#f59e0b" stroke-width="1.4" stroke-opacity="0.65"/>
             <!-- Beyincik Yaprak Kıvrımları (Folia) -->
-            <g stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35" fill="none">
+            <g stroke="#f59e0b" stroke-width="0.9" stroke-opacity="0.35" fill="none">
               <path d="M172,135 Q194,134 212,141"/>
               <path d="M170,143 Q193,143 214,149"/>
               <path d="M171,151 Q192,152 208,156"/>
@@ -799,10 +794,10 @@
                      C226,34 244,52 248,74
                      C252,95 241,116 221,125
                      C204,132 184,128 167,124 Z"
-                  fill="url(#realisticCortexGrad)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+                  fill="url(#realisticCortexGrad)" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
 
             <!-- İç Korteks Kıvrımları (Gyrus ve Sulcus Anatomik Katmanları) -->
-            <g fill="none" stroke="#38bdf8" stroke-linecap="round" opacity="0.34">
+            <g fill="none" stroke="#f59e0b" stroke-linecap="round" opacity="0.34">
               <!-- Frontal Lob Kıvrımları -->
               <path d="M76,74 C90,68 104,74 114,66 C122,59 116,46 126,38" stroke-width="1.4"/>
               <path d="M84,96 C98,92 108,98 122,92" stroke-width="1.3"/>
@@ -816,43 +811,34 @@
               <path d="M132,118 C150,113 170,114 192,118" stroke-width="1.2"/>
             </g>
 
-            <!-- Mezolimbik Ödül Merkezi Işık Halesi (VTA -> Nucleus Accumbens -> Prefrontal) -->
+            <!-- Mezolimbik Ödül Merkezi Işık Halesi -->
             <circle cx="152" cy="92" r="46" fill="url(#rewardCoreGlow)" class="brain-core-aura"/>
 
             <!-- Anatomik Nöron İletim Yolları (Arka Plan İzleri) -->
             <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
-              <!-- Beyin Sapından Ödül Merkezine (VTA) -->
-              <path d="M149,170 C151,148 153,124 152,96" stroke="#ff5722" stroke-width="2.6"/>
-              <!-- VTA -> Nucleus Accumbens -> Prefrontal Korteks -->
+              <path d="M149,170 C151,148 153,124 152,96" stroke="#f97316" stroke-width="2.6"/>
               <path d="M152,96 C136,84 114,76 84,74" stroke="#facc15" stroke-width="2.4"/>
-              <!-- VTA -> Amigdala & Hipokampus (Bağımlılık Hafızası) -->
               <path d="M152,96 C168,104 186,106 206,100" stroke="#fb7185" stroke-width="2.2"/>
-              <!-- VTA -> Üst Motor/Duyusal Korteks -->
-              <path d="M152,96 C158,72 168,50 184,34" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M152,96 C158,72 168,50 184,34" stroke="#f59e0b" stroke-width="2"/>
               <path d="M152,96 C140,68 134,46 128,28" stroke="#fb923c" stroke-width="2"/>
             </g>
 
             <!-- Yüksek Hızlı Ateşlenen Nikotin & Dopamin İmpuls Paketleri -->
             <g fill="none" stroke-linecap="round" filter="url(#neuralGlowFilter)">
-              <path class="neural-impulse" d="M149,170 C151,148 153,124 152,96" stroke="#ff5722" stroke-width="3.2"/>
+              <path class="neural-impulse" d="M149,170 C151,148 153,124 152,96" stroke="#f97316" stroke-width="3.2"/>
               <path class="neural-impulse" d="M152,96 C136,84 114,76 84,74" stroke="#fef08a" stroke-width="3" style="animation-delay: 0.22s"/>
               <path class="neural-impulse" d="M152,96 C168,104 186,106 206,100" stroke="#fb7185" stroke-width="2.6" style="animation-delay: 0.42s"/>
-              <path class="neural-impulse" d="M152,96 C158,72 168,50 184,34" stroke="#38bdf8" stroke-width="2.5" style="animation-delay: 0.58s"/>
+              <path class="neural-impulse" d="M152,96 C158,72 168,50 184,34" stroke="#f59e0b" stroke-width="2.5" style="animation-delay: 0.58s"/>
               <path class="neural-impulse" d="M152,96 C140,68 134,46 128,28" stroke="#fb923c" stroke-width="2.5" style="animation-delay: 0.74s"/>
             </g>
 
             <!-- Sinaptik Reseptör Düğümleri ve Halka Vurguları -->
             <g filter="url(#neuralGlowFilter)">
-              <!-- Ana Ödül Merkezi (Nucleus Accumbens) -->
-              <circle cx="152" cy="96" r="11" fill="none" stroke="#ff5722" stroke-width="1.2" opacity="0.75"/>
-              <circle class="dopamine-node" cx="152" cy="96" r="6.5" fill="#fef08a" stroke="#ff5722" stroke-width="2"/>
-
-              <!-- Prefrontal Korteks (Karar Mekanizması) -->
+              <circle cx="152" cy="96" r="11" fill="none" stroke="#f97316" stroke-width="1.2" opacity="0.75"/>
+              <circle class="dopamine-node" cx="152" cy="96" r="6.5" fill="#fef08a" stroke="#f97316" stroke-width="2"/>
               <circle class="dopamine-node" cx="84" cy="74" r="5" fill="#facc15" style="animation-delay: 0.25s"/>
-              <!-- Amigdala (Duygusal Tetikleyici) -->
               <circle class="dopamine-node" cx="206" cy="100" r="4.8" fill="#fb7185" style="animation-delay: 0.45s"/>
-              <!-- Üst Korteks Bağlantıları -->
-              <circle class="dopamine-node" cx="184" cy="34" r="4.5" fill="#38bdf8" style="animation-delay: 0.65s"/>
+              <circle class="dopamine-node" cx="184" cy="34" r="4.5" fill="#f59e0b" style="animation-delay: 0.65s"/>
               <circle class="dopamine-node" cx="128" cy="28" r="4.5" fill="#fb923c" style="animation-delay: 0.85s"/>
             </g>
           </svg>
@@ -860,24 +846,24 @@
 
         <!-- Bilgi Kartları -->
         <div class="grid grid-cols-2 gap-2.5 w-full mt-1.5">
-          <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-2.5">
+          <div class="bg-stone-950/75 border border-amber-400/25 rounded-2xl p-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] text-slate-400">Sahte Ödül</span>
+              <span class="text-[11px] text-stone-400">Sahte Ödül</span>
             </div>
             <div class="text-sm font-extrabold text-amber-400 mt-0.5">+%200 Dopamin</div>
-            <div class="text-[11px] text-slate-300 mt-1 leading-snug">Anlık rahatlama hissi aslında yoksunluğun geçici susmasıdır.</div>
+            <div class="text-[11px] text-stone-300 mt-1 leading-snug">Anlık rahatlama hissi aslında yoksunluğun geçici susmasıdır.</div>
           </div>
-          <div class="bg-slate-950/75 border border-rose-500/25 rounded-2xl p-2.5">
+          <div class="bg-stone-950/75 border border-rose-500/25 rounded-2xl p-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] text-slate-400">20 Dakika Sonra</span>
+              <span class="text-[11px] text-stone-400">20 Dakika Sonra</span>
             </div>
             <div class="text-sm font-extrabold text-rose-400 mt-0.5">Reseptör Açlığı</div>
-            <div class="text-[11px] text-slate-300 mt-1 leading-snug">Seviye hızla düşer ve beyin bir sonrakini istemeye başlar.</div>
+            <div class="text-[11px] text-stone-300 mt-1 leading-snug">Seviye hızla düşer ve beyin bir sonrakini istemeye başlar.</div>
           </div>
         </div>
       </div>
 
-      <div class="text-center text-xs font-medium text-orange-300 bg-[#ff5722]/15 border border-[#ff5722]/25 rounded-2xl py-2.5 px-3">
+      <div class="text-center text-xs font-medium text-orange-300 bg-[#f97316]/15 border border-[#f97316]/25 rounded-2xl py-2.5 px-3">
         ⚡ Stresi azaltmaz; sadece bir önceki sigaranın yarattığı gerginliği erteler.
       </div>
     </section>
@@ -894,8 +880,8 @@
           Kalbin şu an dakikada<br>
           <span class="text-rose-500">+25 atım daha hızlı</span> çarpıyor.
         </h2>
-        <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
-          Sen mavi alanda dinlendiğini sanırken kalbin ve damarların yoğun bir stres tepkisi veriyor!
+        <p class="text-stone-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
+          Sen mola verip dinlendiğini sanırken kalbin ve damarların yoğun bir stres tepkisi veriyor!
         </p>
       </div>
 
@@ -933,9 +919,9 @@
 
                 <!-- Vena Cava (Toplardamar) Gradyanı -->
                 <linearGradient id="venaGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#38bdf8"/>
-                  <stop offset="55%" stop-color="#1d4ed8"/>
-                  <stop offset="100%" stop-color="#1e1b4b"/>
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="55%" stop-color="#b45309"/>
+                  <stop offset="100%" stop-color="#451a03"/>
                 </linearGradient>
 
                 <!-- Islak Organik Yüzey Parıltısı -->
@@ -945,8 +931,8 @@
               </defs>
 
               <!-- Üst Ana Toplardamar (Superior Vena Cava) -->
-              <path d="M44,44 L44,20 C44,16 53,16 53,20 L53,46 Z" fill="url(#venaGrad)" stroke="#0f172a" stroke-width="0.8"/>
-              <ellipse cx="48.5" cy="19.5" rx="4.5" ry="1.8" fill="#0284c7"/>
+              <path d="M44,44 L44,20 C44,16 53,16 53,20 L53,46 Z" fill="url(#venaGrad)" stroke="#1c1917" stroke-width="0.8"/>
+              <ellipse cx="48.5" cy="19.5" rx="4.5" ry="1.8" fill="#d97706"/>
 
               <!-- Aort Kemeri ve 3 Üst Dalı -->
               <path d="M57,48 C55,24 84,18 92,36 C96,45 92,54 86,58 L75,54 C79,48 79,36 70,35 C64,35 64,45 65,50 Z"
@@ -958,7 +944,7 @@
 
               <!-- Akciğer Atardamarı (Pulmonary Trunk) -->
               <path d="M66,54 C68,40 86,36 102,41 C105,42 104,48 100,48 C88,46 77,48 75,58 Z"
-                    fill="url(#venaGrad)" opacity="0.92" stroke="#1e1b4b" stroke-width="0.8"/>
+                    fill="url(#venaGrad)" opacity="0.92" stroke="#451a03" stroke-width="0.8"/>
 
               <!-- Sağ Kulakçık (Right Atrium) Hacmi -->
               <path d="M46,45 C32,48 26,64 32,78 C36,87 46,90 52,85 Z"
@@ -973,11 +959,10 @@
 
               <!-- Koroner Damar Ağı (Kasılma ile Parlayan Atardamarlar) -->
               <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Ana Ön İnen Koroner Arter (LAD) -->
                 <path class="coronary-vein" d="M66,52 C68,66 64,84 61,116" stroke="#fecdd3" stroke-width="1.9"/>
                 <path class="coronary-vein" d="M66,68 C76,74 84,82 91,92" stroke="#fda4af" stroke-width="1.4"/>
                 <path class="coronary-vein" d="M65,84 C73,90 80,98 84,106" stroke="#fda4af" stroke-width="1.2"/>
-                <path class="coronary-vein" d="M64,74 C55,80 48,88 44,96" stroke="#93c5fd" stroke-width="1.3"/>
+                <path class="coronary-vein" d="M64,74 C55,80 48,88 44,96" stroke="#fcd34d" stroke-width="1.3"/>
                 <path class="coronary-vein" d="M78,56 C86,62 94,70 98,80" stroke="#fda4af" stroke-width="1.2"/>
               </g>
 
@@ -988,24 +973,24 @@
           </div>
 
           <!-- Canlı Telemetri & BPM Monitör Kartı -->
-          <div class="flex-1 bg-slate-950/80 border border-rose-500/25 rounded-2xl p-3 text-left">
+          <div class="flex-1 bg-stone-950/80 border border-rose-500/25 rounded-2xl p-3 text-left">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Kardiyak Hız</span>
+              <span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Kardiyak Hız</span>
               <span class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> TAŞİKARDİ
               </span>
             </div>
             <div class="flex items-baseline gap-1.5 my-0.5">
               <span id="bpmCounter" class="text-4xl font-black text-rose-400 font-mono tracking-tight">72</span>
-              <span class="text-xs font-bold text-slate-400">BPM</span>
+              <span class="text-xs font-bold text-stone-400">BPM</span>
             </div>
             <div class="grid grid-cols-2 gap-1.5 mt-1.5 pt-1.5 border-t border-white/10 text-[10px]">
               <div>
-                <span class="text-slate-400 block">Tansiyon</span>
+                <span class="text-stone-400 block">Tansiyon</span>
                 <span class="font-bold text-amber-300">138 / 92 mmHg</span>
               </div>
               <div>
-                <span class="text-slate-400 block">Adrenalin</span>
+                <span class="text-stone-400 block">Adrenalin</span>
                 <span class="font-bold text-rose-300">Pik Seviye</span>
               </div>
             </div>
@@ -1013,7 +998,7 @@
         </div>
 
         <!-- Gerçekçi Medikal Monitör EKG Ekranı -->
-        <div class="relative w-full bg-[#040911] rounded-2xl p-2.5 border border-rose-500/30 overflow-hidden shadow-inner">
+        <div class="relative w-full bg-[#07080c] rounded-2xl p-2.5 border border-rose-500/30 overflow-hidden shadow-inner">
           <!-- Tıbbi EKG Milimetrik Izgara -->
           <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, rgba(244,63,94,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,63,94,0.35) 1px, transparent 1px); background-size: 14px 14px;"></div>
           <!-- Tarayıcı Monitör Işığı -->
@@ -1035,18 +1020,18 @@
         <!-- Damar Daralması (Vazokonstriksiyon) Kıyaslama Çubuğu -->
         <div class="w-full mt-3 bg-white/5 rounded-2xl p-2.5 border border-white/10">
           <div class="flex justify-between text-[11px] mb-1.5">
-            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
+            <span class="text-stone-300 font-semibold flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-rose-500"></span> Periferik Damar Genişliği
             </span>
             <span class="text-rose-400 font-extrabold font-mono">-%30 Daraldı</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-white/10">
-            <div class="h-full bg-gradient-to-r from-rose-600 via-rose-500 to-[#ff5722] w-[70%] rounded-full shadow-[0_0_10px_rgba(244,63,94,0.65)]"></div>
+          <div class="w-full h-2.5 bg-stone-900 rounded-full overflow-hidden p-0.5 border border-white/10">
+            <div class="h-full bg-gradient-to-r from-rose-600 via-rose-500 to-[#f97316] w-[70%] rounded-full shadow-[0_0_10px_rgba(244,63,94,0.65)]"></div>
           </div>
         </div>
       </div>
 
-      <div class="text-center text-xs text-slate-300 bg-white/5 border border-white/10 rounded-2xl py-2.5 px-3">
+      <div class="text-center text-xs text-stone-300 bg-white/5 border border-white/10 rounded-2xl py-2.5 px-3">
         💨 Karbonmonoksit kandaki oksijenin yerini almaya başladı bile; artık satürasyonun düşüyor!
       </div>
     </section>
@@ -1063,19 +1048,19 @@
           İçine çektiğin<br>
           <span class="text-amber-400">sadece duman değil.</span>
         </h2>
-        <p class="text-slate-300 text-xs mt-1">
+        <p class="text-stone-300 text-xs mt-1">
          Sigaraya <strong class="text-white">dokun</strong>; içindeki zehirler açığa çıksın!
         </p>
       </div>
 
       <!-- 3D Etkileşimli X-Ray Sigara Sahnesi -->
-      <div id="xray3dStage" role="button" tabindex="0" aria-label="3D X-Ray Sigaraya Dokun" class="relative w-full h-[335px] sm:h-[360px] glass-panel rounded-3xl border border-[#38bdf8]/30 my-1 overflow-hidden cursor-pointer xray-stage-3d flex items-center justify-center">
+      <div id="xray3dStage" role="button" tabindex="0" aria-label="3D X-Ray Sigaraya Dokun" class="relative w-full h-[335px] sm:h-[360px] glass-panel rounded-3xl border border-amber-400/30 my-1 overflow-hidden cursor-pointer xray-stage-3d flex items-center justify-center">
         <!-- Arka Plan Radar / X-Ray Izgara -->
-        <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(rgba(56,189,248,0.45) 1px, transparent 1px); background-size: 18px 18px;"></div>
-        <div class="absolute w-44 h-44 rounded-full bg-[#38bdf8]/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(rgba(245,158,11,0.45) 1px, transparent 1px); background-size: 18px 18px;"></div>
+        <div class="absolute w-44 h-44 rounded-full bg-amber-500/15 blur-2xl pointer-events-none"></div>
 
         <!-- Sürekli Hafif Bekleme Tarayıcısı -->
-        <div class="xray-scanner-beam absolute left-1/2 top-1/2 w-[82%] h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent shadow-[0_0_16px_#38bdf8] pointer-events-none z-20"></div>
+        <div class="xray-scanner-beam absolute left-1/2 top-1/2 w-[82%] h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_16px_#f59e0b] pointer-events-none z-20"></div>
 
         <!-- Her Tıklamada Yukarıdan Aşağıya Geçen Aktif X-Ray Tarama Dalgası -->
         <div id="xrayClickSweep" class="xray-active-sweep"></div>
@@ -1083,8 +1068,8 @@
         <!-- SVG Bağlantı Çizgileri ve Düğüm Noktaları (300x340 koordinat sistemi) -->
         <svg viewBox="0 0 300 340" class="absolute inset-0 w-full h-full pointer-events-none z-20">
           <!-- 1. Karbonmonoksit (Sol Üst) -->
-          <polyline id="xrayLine-0" class="xray-callout-line" points="124,148 92,82 68,82" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-          <circle id="xrayDot-0" cx="124" cy="148" r="3.5" fill="#38bdf8" opacity="0"/>
+          <polyline id="xrayLine-0" class="xray-callout-line" points="124,148 92,82 68,82" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-0" cx="124" cy="148" r="3.5" fill="#f59e0b" opacity="0"/>
 
           <!-- 2. Katran (Sağ Üst) -->
           <polyline id="xrayLine-1" class="xray-callout-line" points="168,132 204,76 232,76" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
@@ -1099,8 +1084,8 @@
           <circle id="xrayDot-3" cx="186" cy="166" r="3.5" fill="#fb923c" opacity="0"/>
 
           <!-- 5. Aseton (Sol Alt) -->
-          <polyline id="xrayLine-4" class="xray-callout-line" points="104,196 84,262 66,262" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-          <circle id="xrayDot-4" cx="104" cy="196" r="3.5" fill="#38bdf8" opacity="0"/>
+          <polyline id="xrayLine-4" class="xray-callout-line" points="104,196 84,262 66,262" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
+          <circle id="xrayDot-4" cx="104" cy="196" r="3.5" fill="#facc15" opacity="0"/>
 
           <!-- 6. Kadmiyum (Sağ Alt) -->
           <polyline id="xrayLine-5" class="xray-callout-line" points="154,186 198,262 232,262" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>
@@ -1116,17 +1101,17 @@
             <div class="absolute right-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-amber-700 via-yellow-300 to-amber-900"></div>
           </div>
 
-          <!-- Yarı Saydam X-Ray Gövde (İçindeki Kıyılmış Tütün Lifleri ve Toksik Damarlar Görünür) -->
-          <div class="w-[140px] h-full relative overflow-hidden border-y border-[#38bdf8]/75 shadow-[0_0_26px_rgba(56,189,248,0.38),inset_0_6px_10px_rgba(255,255,255,0.28),inset_0_-7px_12px_rgba(2,132,199,0.65)]" style="background: linear-gradient(180deg, rgba(186,230,253,0.42) 0%, rgba(15,23,42,0.88) 50%, rgba(56,189,248,0.35) 100%);">
+          <!-- Yarı Saydam X-Ray Gövde -->
+          <div class="w-[140px] h-full relative overflow-hidden border-y border-amber-400/75 shadow-[0_0_26px_rgba(245,158,11,0.38),inset_0_6px_10px_rgba(255,255,255,0.28),inset_0_-7px_12px_rgba(217,119,6,0.65)]" style="background: linear-gradient(180deg, rgba(254,243,199,0.36) 0%, rgba(20,22,31,0.88) 50%, rgba(245,158,11,0.32) 100%);">
             <!-- İç X-Ray Kıyılmış Tütün & Toksik Reçine Lifleri -->
-            <div class="absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[18px] rounded-full opacity-95" style="background: repeating-linear-gradient(115deg, rgba(217,119,6,0.75) 0px, rgba(120,53,15,0.85) 4px, rgba(244,63,94,0.8) 8px, rgba(56,189,248,0.7) 13px);"></div>
+            <div class="absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[18px] rounded-full opacity-95" style="background: repeating-linear-gradient(115deg, rgba(217,119,6,0.75) 0px, rgba(120,53,15,0.85) 4px, rgba(244,63,94,0.8) 8px, rgba(245,158,11,0.7) 13px);"></div>
             <!-- X-Ray İskelet & Kağıt Halka Çizgileri -->
             <div class="absolute inset-0 flex justify-around opacity-45">
-              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
-              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
-              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
-              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
-              <span class="w-[1px] h-full bg-[#7dd3fc]"></span>
+              <span class="w-[1px] h-full bg-amber-300"></span>
+              <span class="w-[1px] h-full bg-amber-300"></span>
+              <span class="w-[1px] h-full bg-amber-300"></span>
+              <span class="w-[1px] h-full bg-amber-300"></span>
+              <span class="w-[1px] h-full bg-amber-300"></span>
             </div>
             <!-- Üst Silindirik Cam Parlaması -->
             <div class="absolute inset-x-1 top-[3px] h-[3px] rounded-full bg-white/45"></div>
@@ -1143,52 +1128,52 @@
 
         <!-- 6 Adet Çizgi Ucu Madde Etiketi -->
         <!-- 1. Karbonmonoksit -->
-        <div id="xrayTag-0" class="xray-callout-tag absolute top-3 left-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-[#38bdf8]/60 rounded-xl px-2 py-1.5 shadow-lg">
-          <div class="text-[10px] font-black text-[#38bdf8] leading-tight">🚗 Karbonmonoksit</div>
-          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Egzoz zehri; oksijenin bağlanmasını engeller.</div>
+        <div id="xrayTag-0" class="xray-callout-tag absolute top-3 left-2.5 z-30 max-w-[132px] bg-stone-950/90 border border-amber-400/60 rounded-xl px-2 py-1.5 shadow-lg">
+          <div class="text-[10px] font-black text-amber-300 leading-tight">🚗 Karbonmonoksit</div>
+          <div class="text-[9px] text-stone-300 leading-tight mt-0.5">Egzoz zehri; oksijenin bağlanmasını engeller.</div>
         </div>
 
         <!-- 2. Katran -->
-        <div id="xrayTag-1" class="xray-callout-tag absolute top-3 right-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-amber-400/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
+        <div id="xrayTag-1" class="xray-callout-tag absolute top-3 right-2.5 z-30 max-w-[132px] bg-stone-950/90 border border-amber-400/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
           <div class="text-[10px] font-black text-amber-300 leading-tight">🛣️ Katran</div>
-          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Asfalt zifti; akciğeri kaplar.</div>
+          <div class="text-[9px] text-stone-300 leading-tight mt-0.5">Asfalt zifti; akciğeri kaplar.</div>
         </div>
 
         <!-- 3. Arsenik -->
-        <div id="xrayTag-2" class="xray-callout-tag absolute top-1/2 -translate-y-1/2 left-2 z-30 max-w-[114px] bg-slate-950/90 border border-rose-400/60 rounded-xl px-2 py-1.5 shadow-lg">
+        <div id="xrayTag-2" class="xray-callout-tag absolute top-1/2 -translate-y-1/2 left-2 z-30 max-w-[114px] bg-stone-950/90 border border-rose-400/60 rounded-xl px-2 py-1.5 shadow-lg">
           <div class="text-[10px] font-black text-rose-400 leading-tight">☠️ Arsenik</div>
-          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Fare zehri ağır metali; hücre DNA'sına zarar verir. </div>
+          <div class="text-[9px] text-stone-300 leading-tight mt-0.5">Fare zehri ağır metali; hücre DNA'sına zarar verir.</div>
         </div>
 
         <!-- 4. Formaldehit -->
-        <div id="xrayTag-3" class="xray-callout-tag absolute top-1/2 -translate-y-1/2 right-2 z-30 max-w-[114px] bg-slate-950/90 border border-orange-400/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
+        <div id="xrayTag-3" class="xray-callout-tag absolute top-1/2 -translate-y-1/2 right-2 z-30 max-w-[114px] bg-stone-950/90 border border-orange-400/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
           <div class="text-[10px] font-black text-orange-300 leading-tight">🧬 Formaldehit</div>
-          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Kadavra koruma sıvısı; solunum yollarında tahribat yaratır. </div>
+          <div class="text-[9px] text-stone-300 leading-tight mt-0.5">Kadavra koruma sıvısı; solunum yollarında tahribat yaratır.</div>
         </div>
 
         <!-- 5. Aseton -->
-        <div id="xrayTag-4" class="xray-callout-tag absolute bottom-8 left-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-[#38bdf8]/60 rounded-xl px-2 py-1.5 shadow-lg">
-          <div class="text-[10px] font-black text-[#38bdf8] leading-tight">💅 Aseton</div>
-          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Endüstriyel boya çözücü; akciğer dokusunu yıpratır.</div>
+        <div id="xrayTag-4" class="xray-callout-tag absolute bottom-8 left-2.5 z-30 max-w-[132px] bg-stone-950/90 border border-yellow-400/60 rounded-xl px-2 py-1.5 shadow-lg">
+          <div class="text-[10px] font-black text-yellow-300 leading-tight">💅 Aseton</div>
+          <div class="text-[9px] text-stone-300 leading-tight mt-0.5">Endüstriyel boya çözücü; akciğer dokusunu yıpratır.</div>
         </div>
 
         <!-- 6. Kadmiyum -->
-        <div id="xrayTag-5" class="xray-callout-tag absolute bottom-8 right-2.5 z-30 max-w-[132px] bg-slate-950/90 border border-rose-500/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
+        <div id="xrayTag-5" class="xray-callout-tag absolute bottom-8 right-2.5 z-30 max-w-[132px] bg-stone-950/90 border border-rose-500/60 rounded-xl px-2 py-1.5 shadow-lg text-right">
           <div class="text-[10px] font-black text-rose-400 leading-tight">🔋 Kadmiyum</div>
-          <div class="text-[9px] text-slate-300 leading-tight mt-0.5">Akü ve pil toksik metali; böbrek ve akciğerlerde birikir.</div>
+          <div class="text-[9px] text-stone-300 leading-tight mt-0.5">Akü ve pil toksik metali; böbrek ve akciğerlerde birikir.</div>
         </div>
 
         <!-- Alt Dokunma İpucu -->
-        <div id="xrayTapHint" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 text-[10px] font-bold text-[#38bdf8] bg-[#38bdf8]/15 border border-[#38bdf8]/35 px-3 py-0.5 rounded-full whitespace-nowrap">
+        <div id="xrayTapHint" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-3 py-0.5 rounded-full whitespace-nowrap">
           👆 X-Ray taramak için sigaraya dokun
         </div>
       </div>
 
       <!-- İlerleme Özeti & Tümünü Tara -->
       <div class="glass-panel rounded-2xl p-2.5 flex items-center justify-between border border-amber-500/20">
-        <span class="text-xs text-slate-300">X-Ray tespit edilen madde:</span>
+        <span class="text-xs text-stone-300">X-Ray tespit edilen madde:</span>
         <div class="flex items-center gap-1.5">
-          <button id="revealAllXrayBtn" type="button" class="text-[10px] font-bold text-[#38bdf8] bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/30 px-2.5 py-1 rounded-full active:scale-95 transition-all cursor-pointer">
+          <button id="revealAllXrayBtn" type="button" class="text-[10px] font-bold text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 px-2.5 py-1 rounded-full active:scale-95 transition-all cursor-pointer">
             Tümünü Tara
           </button>
           <span id="revealedCountBadge" class="text-xs font-extrabold text-amber-400 bg-amber-500/15 px-3 py-1 rounded-full">0 / 6 Açıldı</span>
@@ -1201,14 +1186,14 @@
          ========================================================= -->
     <section class="slide" data-slide="4">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-purple-500/20 text-purple-300 border border-purple-400/30 mb-1.5">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-orange-500/20 text-orange-300 border border-orange-400/30 mb-1.5">
           Tütün Endüstrisi • PERDE ARKASI
         </span>
         <h2 class="text-2xl sm:text-[26px] font-black leading-tight text-white">
-          Bunu gerçekten <span class="text-[#38bdf8]">sen mi seçtin,</span><br>
+          Bunu gerçekten <span class="text-amber-400">sen mi seçtin,</span><br>
           yoksa öyle hissettirilmek mi istendin?
         </h2>
-        <p class="text-slate-300 text-xs mt-1">
+        <p class="text-stone-300 text-xs mt-1">
           Endüstrinin illüzyonunu ters çevirmek için kartlara dokun:
         </p>
       </div>
@@ -1218,16 +1203,16 @@
         <!-- Flip Kart 1 -->
         <div class="flip-card h-[94px]">
           <div class="flip-card-inner">
-            <div class="flip-front glass-panel border border-[#38bdf8]/25">
+            <div class="flip-front glass-panel border border-amber-400/25">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#38bdf8] uppercase tracking-wider">İllüzyon #1 • Özgürlük</span>
-                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-slate-300">Çevir ↻</span>
+                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">İllüzyon #1 • Özgürlük</span>
+                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-stone-300">Çevir ↻</span>
               </div>
-              <p class="text-xs sm:text-sm font-bold text-white">"Mavi alanda kendi kararım, kendi özgürlüğüm..."</p>
+              <p class="text-xs sm:text-sm font-bold text-white">"Bu molada kendi kararım, kendi özgürlüğüm..."</p>
             </div>
-            <div class="flip-back bg-gradient-to-r from-rose-950/95 to-slate-900 border border-rose-500/40">
+            <div class="flip-back bg-gradient-to-r from-rose-950/95 to-stone-900 border border-rose-500/40">
               <div class="text-[10px] font-bold text-rose-400 uppercase">Gerçek Strateji</div>
-              <p class="text-[11px] text-slate-200 leading-snug">
+              <p class="text-[11px] text-stone-200 leading-snug">
                 Her 45 dakikada bir nikotin emriyle dışarı çıkmak özgürlük değil; kimyasal bir takvime bağlanmaktır. Özgür müsün? Bıraksana..
               </p>
             </div>
@@ -1237,16 +1222,16 @@
         <!-- Flip Kart 2 -->
         <div class="flip-card h-[94px]">
           <div class="flip-card-inner">
-            <div class="flip-front glass-panel border border-[#38bdf8]/25">
+            <div class="flip-front glass-panel border border-amber-400/25">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#38bdf8] uppercase tracking-wider">İllüzyon #2 • Stres Azaltma</span>
-                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-slate-300">Çevir ↻</span>
+                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">İllüzyon #2 • Stres Azaltma</span>
+                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-stone-300">Çevir ↻</span>
               </div>
-              <p class="text-xs sm:text-sm font-bold text-white">"Sınav ve ders stresini anında alıyor..."</p>
+              <p class="text-xs sm:text-sm font-bold text-white">"Günlük yoğunluğu ve stresi anında alıyor..."</p>
             </div>
-            <div class="flip-back bg-gradient-to-r from-orange-950/95 to-slate-900 border border-[#ff5722]/40">
+            <div class="flip-back bg-gradient-to-r from-orange-950/95 to-stone-900 border border-[#f97316]/40">
               <div class="text-[10px] font-bold text-orange-400 uppercase">Gerçek Strateji</div>
-              <p class="text-[11px] text-slate-200 leading-snug">
+              <p class="text-[11px] text-stone-200 leading-snug">
                 Sigara sadece kendi yarattığı nikotin yoksunluğu stresini bastırır; içmeyen biri o gerginliği hiç yaşamaz.
               </p>
             </div>
@@ -1256,16 +1241,16 @@
         <!-- Flip Kart 3 -->
         <div class="flip-card h-[94px]">
           <div class="flip-card-inner">
-            <div class="flip-front glass-panel border border-[#38bdf8]/25">
+            <div class="flip-front glass-panel border border-amber-400/25">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#38bdf8] uppercase tracking-wider">İllüzyon #3 • Tasarım &amp; Aroma</span>
-                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-slate-300">Çevir ↻</span>
+                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">İllüzyon #3 • Tasarım &amp; Aroma</span>
+                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-stone-300">Çevir ↻</span>
               </div>
               <p class="text-xs sm:text-sm font-bold text-white">"İnce tasarım, ferah aroma, modern cihazlar..."</p>
             </div>
-            <div class="flip-back bg-gradient-to-r from-purple-950/95 to-slate-900 border border-purple-500/40">
-              <div class="text-[10px] font-bold text-purple-300 uppercase">Gerçek Strateji</div>
-              <p class="text-[11px] text-slate-200 leading-snug">
+            <div class="flip-back bg-gradient-to-r from-amber-950/95 to-stone-900 border border-amber-500/40">
+              <div class="text-[10px] font-bold text-amber-300 uppercase">Gerçek Strateji</div>
+              <p class="text-[11px] text-stone-200 leading-snug">
                 Tütün devleri her yıl kaybettiği <strong>8 milyon</strong> kullanıcının yerine gençleri "yedek müşteri" olarak hedefler. Sadık bir müşteri olduğun için ödüllendirildin mi?
               </p>
             </div>
@@ -1273,36 +1258,36 @@
         </div>
       </div>
 
-      <div class="text-center text-xs text-purple-200 bg-purple-500/15 border border-purple-400/25 rounded-2xl py-2 px-3 font-medium">
-        🎯 Bağımlılık bir tercih değil, milyar dolarlık bir iş modelidir. Sende bunun bir ortağısın ama kazancın yok!
+      <div class="text-center text-xs text-amber-200 bg-amber-500/15 border border-amber-400/25 rounded-2xl py-2 px-3 font-medium">
+        🎯 Bağımlılık bir tercih değil, milyar dolarlık bir iş modelidir. Sen de bunun bir ortağısın ama kazancın yok!
       </div>
     </section>
 
     <!-- =========================================================
-         SLAYT 6: MAVİ ALAN & BÜTÇE / ZAMAN HESAPLAYICI
+         SLAYT 6: MOLA & BÜTÇE / ZAMAN HESAPLAYICI
          ========================================================= -->
     <section class="slide" data-slide="5">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/30 mb-1.5">
-         ONUN SANA FATURASI VAR •
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1.5">
+         ONUN SANA FATURASI VAR
         </span>
         <h2 class="text-2xl sm:text-[26px] font-black leading-tight text-white">
-          Mavi alandaki molaların<br>
-          <span class="text-[#ff5722]">1 yıllık bilançosu:</span>
+          Sigara molalarının<br>
+          <span class="text-[#f97316]">1 yıllık bilançosu:</span>
         </h2>
       </div>
 
       <!-- Etkileşimli Slider & Canlı Sonuçlar -->
-      <div class="glass-panel rounded-3xl p-4 my-1 space-y-3 border border-[#38bdf8]/20">
+      <div class="glass-panel rounded-3xl p-4 my-1 space-y-3 border border-amber-400/20">
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-semibold text-slate-300">Günde kaç dal içiyorsun?</span>
-            <span class="px-3 py-1 rounded-xl bg-[#ff5722]/20 border border-[#ff5722]/40 text-orange-300 font-black font-mono text-sm">
+            <span class="text-xs font-semibold text-stone-300">Günde kaç dal içiyorsun?</span>
+            <span class="px-3 py-1 rounded-xl bg-[#f97316]/20 border border-[#f97316]/40 text-orange-300 font-black font-mono text-sm">
               <span id="cigCountDisplay">10</span> dal / gün
             </span>
           </div>
           <input type="range" id="cigSlider" min="1" max="40" value="10" aria-label="Günlük sigara adedi">
-          <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+          <div class="flex justify-between text-[10px] text-stone-400 mt-1 font-mono">
             <span>1 dal</span>
             <span>1 paket (20)</span>
             <span>2 paket (40)</span>
@@ -1311,7 +1296,7 @@
 
         <!-- 3 Büyük Metrik Kartı -->
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="col-span-2 bg-gradient-to-r from-[#ff5722]/20 to-rose-500/15 border border-[#ff5722]/35 rounded-2xl p-3 flex items-center justify-between">
+          <div class="col-span-2 bg-gradient-to-r from-[#f97316]/20 to-rose-500/15 border border-[#f97316]/35 rounded-2xl p-3 flex items-center justify-between">
             <div>
               <div class="text-[11px] text-orange-200 font-semibold">Yıllık Yakılan Para</div>
               <div id="yearlyCost" class="text-2xl font-black text-white font-mono mt-0.5">14.600 ₺</div>
@@ -1321,20 +1306,20 @@
           </div>
 
           <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <div class="text-[10px] text-slate-400">Duman Altı Süre</div>
-            <div id="yearlyHours" class="text-lg font-black text-[#38bdf8] font-mono mt-0.5">304 saat</div>
-            <div class="text-[10px] text-slate-300 mt-0.5">Mavi alanda geçen ömür</div>
+            <div class="text-[10px] text-stone-400">Duman Altı Süre</div>
+            <div id="yearlyHours" class="text-lg font-black text-amber-300 font-mono mt-0.5">304 saat</div>
+            <div class="text-[10px] text-stone-300 mt-0.5">Molalarda geçen ömür</div>
           </div>
 
           <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <div class="text-[10px] text-slate-400">Ciğere İnen Katran</div>
+            <div class="text-[10px] text-stone-400">Ciğere İnen Katran</div>
             <div id="yearlyTar" class="text-lg font-black text-rose-400 font-mono mt-0.5">~36.5 gram</div>
-            <div id="yearlyCigTotal" class="text-[10px] text-slate-300 mt-0.5">3.650 Adet Sigara</div>
+            <div id="yearlyCigTotal" class="text-[10px] text-stone-300 mt-0.5">3.650 Adet Sigara</div>
           </div>
         </div>
       </div>
 
-      <div class="text-center text-xs text-slate-300 bg-white/5 border border-white/10 rounded-2xl py-2 px-3">
+      <div class="text-center text-xs text-stone-300 bg-white/5 border border-white/10 rounded-2xl py-2 px-3">
         📊 Sürgüyü kaydırarak kendi faturanı gör.
       </div>
     </section>
@@ -1344,22 +1329,22 @@
          ========================================================= -->
     <section class="slide" data-slide="6">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/30 mb-1.5">
-          YÜZLEŞME • 
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1.5">
+          YÜZLEŞME • FARKINDALIK
         </span>
         <h2 class="text-2xl sm:text-[28px] font-black leading-tight text-white">
           Peki şimdi<br>
-          <span class="text-[#38bdf8]">ne yapacaksın?</span>
+          <span class="text-amber-400">ne yapacaksın?</span>
         </h2>
       </div>
 
       <!-- Özet Karşılaştırma Tablosu -->
-      <div class="glass-panel rounded-3xl p-4 my-1.5 space-y-2.5 border border-[#38bdf8]/25">
+      <div class="glass-panel rounded-3xl p-4 my-1.5 space-y-2.5 border border-amber-400/25">
         <div class="flex items-start gap-2.5 pb-2 border-b border-white/10">
           <span class="text-lg">⏱️</span>
           <div>
             <div class="text-xs font-extrabold text-white">20 Dakika İçinde</div>
-            <p class="text-[11px] text-slate-300">Sigarayı söndürdüğün an nabzın ve tansiyonun normale dönmeye başlar.</p>
+            <p class="text-[11px] text-stone-300">Sigarayı söndürdüğün an nabzın ve tansiyonun normale dönmeye başlar.</p>
           </div>
         </div>
 
@@ -1367,7 +1352,15 @@
           <span class="text-lg">🫁</span>
           <div>
             <div class="text-xs font-extrabold text-white">12 Saat İçinde</div>
-            <p class="text-[11px] text-slate-300">Kandaki zehirli karbonmonoksit seviyesi tamamen temizlenir, oksijen yükselir.</p>
+            <p class="text-[11px] text-stone-300">Kandaki zehirli karbonmonoksit seviyesi tamamen temizlenir, oksijen yükselir.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2.5 pb-2 border-b border-white/10">
+          <span class="text-lg">🌿</span>
+          <div>
+            <div class="text-xs font-extrabold text-white">48 Saat İçinde</div>
+            <p class="text-[11px] text-stone-300">Vücuttaki nikotin tamamen atılır; tat ve koku alma duyuların yeniden canlanır.</p>
           </div>
         </div>
 
@@ -1375,75 +1368,61 @@
           <span class="text-lg">🧠</span>
           <div>
             <div class="text-xs font-extrabold text-white">Kontrol Yeniden Sende</div>
-            <p class="text-[11px] text-slate-300">Kimse sana nutuk atmak için bu QR kodu koymadı. Sadece elindeki sigaraya dışarıdan bakmanı ve aslında ne kadar kontrolsüz olduğunu hatırlatmak istedik.</p>
+            <p class="text-[11px] text-stone-300">Kimse sana nutuk atmak için bu deneyimi hazırlamadı. Sadece elindeki sigaraya dışarıdan bakmanı ve kontrolü yeniden eline alabileceğini hatırlatmak istedik.</p>
           </div>
         </div>
       </div>
 
       <!-- Paylaşım Butonu -->
       <div class="space-y-2">
-        <button id="shareBtnSlide7" type="button" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-[#38bdf8] bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/25 active:scale-95 transition-all flex items-center justify-center gap-2">
+        <button id="shareBtnSlide7" type="button" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/25 active:scale-95 transition-all flex items-center justify-center gap-2">
           <span>📤</span>
-          <span>Mavi Alandaki Arkadaşına Gönder</span>
+          <span>Bir Arkadaşına Gönder</span>
         </button>
       </div>
     </section>
 
     <!-- =========================================================
-         SLAYT 8 (YENİ ARA SLAYT): İLK 5 DAKİKA ERTELEME KARTI
+         SLAYT 8: İSTEK DALGASINI YÖNET (SAYAÇ KALDIRILDI, GENEL HİTAP)
          ========================================================= -->
     <section class="slide" data-slide="7">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/30 mb-1.5">
-          ⏱️ İLK 5 DAKİKA KURALI
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1.5">
+          🌊 İSTEK DALGASI KURALI
         </span>
         <h2 class="text-2xl sm:text-[26px] font-black leading-tight text-white">
-          İstek Dalgası<br>
-          <span class="text-[#38bdf8]">5 Dakikada Söner.</span>
+          İstek Dalgasını<br>
+          <span class="text-amber-400">Yönetebilirsin.</span>
         </h2>
-        <p class="text-slate-300 text-xs mt-1 leading-relaxed">
-          Kendine şu an tamamen bırakma sözü vermek zorunda değilsin; <strong class="text-white">ama bir adım at ve anı ertele!</strong>
+        <p class="text-stone-300 text-xs mt-1 leading-relaxed">
+          Kendine şu an tamamen bırakma sözü vermek zorunda değilsin; <strong class="text-white">sadece küçük bir adımla o anki isteği ertele!</strong>
         </p>
       </div>
 
-      <!-- 3 Hızlı Adım & Mini Zamanlayıcı Kartı -->
-      <div class="glass-panel rounded-3xl p-3.5 my-1 space-y-2.5 border border-[#38bdf8]/25">
-        <div class="space-y-2">
-          <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <span class="text-base shrink-0">🌬️</span>
-            <p class="text-[11px] text-slate-200 leading-snug">
-              <strong class="text-white">1. Nefes (60 sn):</strong> 4 sn burnundan al, 4 sn tut, 6 sn yavaşça ver.
-            </p>
-          </div>
-          <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <span class="text-base shrink-0">🚶</span>
-            <p class="text-[11px] text-slate-200 leading-snug">
-              <strong class="text-white">2. Yer Değiştir:</strong> Mavi alandan 10 adım uzaklaş veya oturduğun noktayı değiştir.
-            </p>
-          </div>
-          <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-2.5">
-            <span class="text-base shrink-0">💧</span>
-            <p class="text-[11px] text-slate-200 leading-snug">
-              <strong class="text-white">3. Kısa Oyalanma:</strong> Bir bardak su iç ya da 2 dakikalık bir şeyle dikkatini dağıt.
-            </p>
-          </div>
+      <!-- 3 Hızlı Adım Kartı -->
+      <div class="glass-panel rounded-3xl p-4 my-1 space-y-2.5 border border-amber-400/25">
+        <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-3">
+          <span class="text-base shrink-0">🌬️</span>
+          <p class="text-xs text-stone-200 leading-snug">
+            <strong class="text-white">1. Derin Nefes Al:</strong> 4 saniye burnundan nefes al, 4 saniye tut, 6 saniyede yavaşça ver.
+          </p>
         </div>
-
-        <!-- Etkileşimli 05:00 Erteleme Sayacı -->
-        <div class="bg-gradient-to-r from-[#38bdf8]/15 to-emerald-500/15 border border-[#38bdf8]/30 rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Kalan Süre</div>
-            <div id="ertelemeSayac" class="text-2xl font-black text-white font-mono leading-none mt-0.5">05:00</div>
-            <div class="text-[10px] text-emerald-300 mt-1">Erteleme kaydı: <strong id="ertelemeAdet">0</strong> kez</div>
-          </div>
-          <button type="button" id="ertelemeBaslatBtn" class="px-3.5 py-2.5 rounded-xl font-extrabold text-xs text-slate-950 bg-[#38bdf8] hover:brightness-110 active:scale-95 transition-all shadow-md shadow-[#38bdf8]/25 cursor-pointer shrink-0">
-            5 Dk Ertele
-          </button>
+        <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-3">
+          <span class="text-base shrink-0">🚶</span>
+          <p class="text-xs text-stone-200 leading-snug">
+            <strong class="text-white">2. Ortamını Değiştir:</strong> Bulunduğun noktadan birkaç adım uzaklaş veya kısa bir yürüyüş yap.
+          </p>
+        </div>
+        <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-2xl p-3">
+          <span class="text-base shrink-0">💧</span>
+          <p class="text-xs text-stone-200 leading-snug">
+            <strong class="text-white">3. Kısa Oyalanma:</strong> Bir bardak su iç ya da kısa bir uğraşla dikkatini başka yöne çevir.
+          </p>
         </div>
       </div>
 
-      <div class="text-center text-[11px] text-slate-300 bg-white/5 border border-white/10 rounded-2xl py-2 px-3">
-        5 dakika geçtiğinde hâlâ istersen karar senin. Ama destek almak istersen bir sonraki ekranda yanındayız.
+      <div class="text-center text-[11px] text-stone-300 bg-white/5 border border-white/10 rounded-2xl py-2 px-3">
+        İstek dalgası kısa sürede zayıflar. Destek almak istersen bir sonraki ekranda yanındayız.
       </div>
 
       <!-- Destek Sayfasına Geçiş Butonu -->
@@ -1465,7 +1444,7 @@
           Desteğe İhtiyacın<br>
           <span class="text-emerald-400">Var mı?</span>
         </h2>
-        <p class="text-slate-300 text-xs mt-1 leading-relaxed">
+        <p class="text-stone-300 text-xs mt-1 leading-relaxed">
           Bırakmak veya sadece bilgi almak istediğinde ücretsiz ve gizli destek hatları yanında:
         </p>
       </div>
@@ -1473,7 +1452,7 @@
       <!-- 3 Şık Destek Hattı Kartı -->
       <div class="space-y-2 my-1">
         <!-- 1. ALO 171 -->
-        <div class="glass-panel rounded-2xl p-2.5 border border-emerald-400/30 bg-gradient-to-r from-emerald-950/40 to-slate-900/70 flex items-center justify-between gap-2">
+        <div class="glass-panel rounded-2xl p-2.5 border border-emerald-400/30 bg-gradient-to-r from-emerald-950/40 to-stone-900/70 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-base shrink-0 float-soft">
               📞
@@ -1483,61 +1462,61 @@
                 <span class="text-sm font-black text-white">ALO 171</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">7/24</span>
               </div>
-              <p class="text-[11px] text-slate-300 truncate">Sigara Bırakma Danışma Hattı</p>
+              <p class="text-[11px] text-stone-300 truncate">Sigara Bırakma Danışma Hattı</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-copy="171" data-label="ALO 171" class="copy-phone-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+            <button type="button" data-copy="171" data-label="ALO 171" class="copy-phone-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
               📋
             </button>
-            <a href="tel:171" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md shadow-emerald-500/25 active:scale-95 transition-all">
+            <a href="tel:171" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs shadow-md shadow-emerald-500/25 active:scale-95 transition-all">
               Ara
             </a>
           </div>
         </div>
 
         <!-- 2. ALO 115 (YEDAM) -->
-        <div class="glass-panel rounded-2xl p-2.5 border border-[#38bdf8]/30 bg-gradient-to-r from-sky-950/40 to-slate-900/70 flex items-center justify-between gap-2">
+        <div class="glass-panel rounded-2xl p-2.5 border border-amber-400/30 bg-gradient-to-r from-amber-950/40 to-stone-900/70 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-[#38bdf8]/20 border border-[#38bdf8]/30 flex items-center justify-center text-base shrink-0 float-soft" style="animation-delay: 0.4s">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-base shrink-0 float-soft" style="animation-delay: 0.4s">
               💚
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-sm font-black text-white">ALO 115 YEDAM</span>
               </div>
-              <p class="text-[11px] text-slate-300 truncate">Yeşilay Danışmanlık Merkezi</p>
+              <p class="text-[11px] text-stone-300 truncate">Yeşilay Danışmanlık Merkezi</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-copy="115" data-label="ALO 115 YEDAM" class="copy-phone-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+            <button type="button" data-copy="115" data-label="ALO 115 YEDAM" class="copy-phone-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
               📋
             </button>
-            <a href="tel:115" class="px-3 py-2 rounded-xl bg-[#38bdf8] hover:brightness-110 text-slate-950 font-extrabold text-xs shadow-md shadow-[#38bdf8]/25 active:scale-95 transition-all">
+            <a href="tel:115" class="px-3 py-2 rounded-xl bg-amber-400 hover:brightness-110 text-stone-950 font-extrabold text-xs shadow-md shadow-amber-500/25 active:scale-95 transition-all">
               Ara
             </a>
           </div>
         </div>
 
         <!-- 3. Mediko (0312 305 15 27) -->
-        <div class="glass-panel rounded-2xl p-2.5 border border-amber-400/30 bg-gradient-to-r from-amber-950/35 to-slate-900/70 flex items-center justify-between gap-2">
+        <div class="glass-panel rounded-2xl p-2.5 border border-orange-400/30 bg-gradient-to-r from-orange-950/35 to-stone-900/70 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-base shrink-0 float-soft" style="animation-delay: 0.8s">
+            <div class="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-base shrink-0 float-soft" style="animation-delay: 0.8s">
               🏥
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-sm font-black text-white">Mediko</span>
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">0312 305 15 27</span>
+                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300">0312 305 15 27</span>
               </div>
-              <p class="text-[11px] text-slate-300 truncate">Üniversite Sağlık ve Psikolojik Danışma</p>
+              <p class="text-[11px] text-stone-300 truncate">Üniversite Sağlık ve Psikolojik Danışma</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-copy="03123051527" data-label="Mediko (0312 305 15 27)" class="copy-phone-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+            <button type="button" data-copy="03123051527" data-label="Mediko (0312 305 15 27)" class="copy-phone-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
               📋
             </button>
-            <a href="tel:03123051527" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md shadow-amber-500/25 active:scale-95 transition-all">
+            <a href="tel:03123051527" class="px-3 py-2 rounded-xl bg-orange-400 hover:bg-orange-300 text-stone-950 font-extrabold text-xs shadow-md shadow-orange-500/25 active:scale-95 transition-all">
               Ara
             </a>
           </div>
@@ -1546,36 +1525,36 @@
 
       <!-- İğneleyici Final Butonu -->
       <div class="space-y-1.5">
-        <button id="sarcasticFinaleBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-black text-xs sm:text-sm text-white bg-gradient-to-r from-rose-600 via-[#ff5722] to-amber-600 shadow-lg shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 border border-orange-300/30">
+        <button id="sarcasticFinaleBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-black text-xs sm:text-sm text-white bg-gradient-to-r from-rose-600 via-[#f97316] to-amber-600 shadow-lg shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 border border-orange-300/30">
           <span>Peki devam mı? 🚬</span>
         </button>
       </div>
     </section>
 
-    <!-- Alt Navigasyon Çubuğu (Her Zaman En Üstte ve Tıklanabilir) -->
-    <footer class="absolute bottom-0 left-0 right-0 z-50 px-4 py-3 bg-gradient-to-t from-[#060d18] via-[#060d18]/95 to-transparent flex items-center justify-between gap-3">
-      <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 bg-white/10 hover:bg-white/15 border border-white/10 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer">
+    <!-- Alt Navigasyon Çubuğu -->
+    <footer class="absolute bottom-0 left-0 right-0 z-50 px-4 py-3 bg-gradient-to-t from-[#090a0f] via-[#090a0f]/95 to-transparent flex items-center justify-between gap-3">
+      <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-stone-300 bg-white/10 hover:bg-white/15 border border-white/10 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer">
         ← Geri
       </button>
 
-      <div class="text-[11px] text-slate-400 font-medium text-center pointer-events-none" id="navHintText">
+      <div class="text-[11px] text-stone-400 font-medium text-center pointer-events-none" id="navHintText">
         Devam etmek için dokun
       </div>
 
-      <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#38bdf8] to-[#ff5722] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+      <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-amber-500 to-[#f97316] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
         Devam Et →
       </button>
     </footer>
 
     <!-- Bildirim Toast Mesajı -->
-    <div id="toastMsg" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-slate-800/95 border border-[#38bdf8]/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="toastMsg" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-stone-800/95 border border-amber-400/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
       Bilgi kopyalandı!
     </div>
 
     <!-- =========================================================
-         İĞNELEYİCİ KAPANIŞ OVERLAYİ ("BİR DAL DAHA YAK" ETKİLEŞİMİ)
+         İĞNELEYİCİ KAPANIŞ OVERLAYİ
          ========================================================= -->
-    <div id="ashFinaleOverlay" class="hidden absolute inset-0 z-[60] bg-[#060d18]/95 backdrop-blur-xl flex flex-col items-center justify-between p-6 text-center overflow-hidden">
+    <div id="ashFinaleOverlay" class="hidden absolute inset-0 z-[60] bg-[#090a0f]/95 backdrop-blur-xl flex flex-col items-center justify-between p-6 text-center overflow-hidden">
       <!-- Düşen Kül Parçacıkları Konteyneri -->
       <div id="ashParticlesLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
@@ -1629,36 +1608,36 @@
             <path d="M137,52 L145.5,52.5 L146.5,61 L145,70.5 L137,71 Z" fill="url(#paperCharEdge)"/>
 
             <!-- Sönen Kor & Küle Dönüşmüş Uç -->
-            <path id="finalEmberCore" d="M145,53 L156,55 L158,61 L155,67 L145,70 Z" fill="#ff5722" class="ember-dying"/>
+            <path id="finalEmberCore" d="M145,53 L156,55 L158,61 L155,67 L145,70 Z" fill="#f97316" class="ember-dying"/>
             <path d="M153,52.5 L172,54.5 L175,61 L170,68 L153,70.5 L155,61 Z" fill="url(#buttAshGrad)"/>
             <path d="M157,57 L169,58 M156,64 L168,63" stroke="#0f172a" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
           </svg>
         </div>
 
         <h3 class="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
-          Tebrikler! Tütün endüstrisi az önce senden <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5722] via-rose-400 to-amber-300">bir taksit daha tahsil etti.</span>
+          Tebrikler! Tütün endüstrisi az önce senden <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f97316] via-rose-400 to-amber-300">bir taksit daha tahsil etti.</span>
         </h3>
 
-        <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-          Mavi alandaki bu kısa molanın faturası ciğerlerine yazıldı.
+        <p class="text-xs sm:text-sm text-stone-300 mt-3 leading-relaxed">
+          Bu kısa molanın faturası yine ciğerlerine ve bütçene yazıldı.
         </p>
 
         <!-- İğneleyici Endüstri Fişi Kartı -->
         <div class="w-full mt-4 glass-panel rounded-2xl p-3.5 border border-rose-500/35 text-left space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/10 pb-1.5">
+          <div class="flex items-center justify-between text-[11px] text-stone-400 border-b border-white/10 pb-1.5">
             <span>TAHSİLAT MAKBUZU</span>
-            <span class="font-mono text-rose-400 font-bold">#MAVİ-ALAN</span>
+            <span class="font-mono text-rose-400 font-bold">#0-SANIYE</span>
           </div>
           <div class="flex items-center justify-between text-xs pt-0.5">
-            <span class="text-slate-400">Tahsilat Alanı:</span>
-            <span class="font-bold text-[#38bdf8]">Mavi Alan</span>
+            <span class="text-stone-400">Ödeyen Taraf:</span>
+            <span class="font-bold text-amber-300">Ciğerlerin &amp; Bütçen</span>
           </div>
           <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-400">Fatura:</span>
-            <span class="font-bold text-rose-400">Ciğerlerinize kesildi</span>
+            <span class="text-stone-400">Fatura:</span>
+            <span class="font-bold text-rose-400">Sağlığına kesildi</span>
           </div>
           <div class="flex items-center justify-between text-xs border-t border-white/10 pt-1.5">
-            <span class="text-slate-400">Endüstri:</span>
+            <span class="text-stone-400">Endüstri:</span>
             <span class="font-extrabold text-amber-300">+1 Abone Kazandı</span>
           </div>
         </div>
@@ -1672,14 +1651,14 @@
         <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight">
           Bekliyoruz...
         </h3>
-        <p class="text-xs text-slate-300 mt-1.5 mb-3.5 leading-relaxed">
-          Mavi alandan özgürlüğüne atacağın ilk adımda her zaman yanındayız.
+        <p class="text-xs text-stone-300 mt-1.5 mb-3.5 leading-relaxed">
+          Kendi özgürlüğüne ve sağlığına atacağın ilk adımda her zaman yanındayız.
         </p>
 
         <!-- Bekliyoruz Ekranı Destek Hatları (ALO 171, ALO 115 YEDAM, Mediko) -->
         <div class="w-full space-y-2 text-left">
           <!-- 1. ALO 171 -->
-          <div class="glass-panel rounded-2xl p-2.5 border border-emerald-400/30 bg-gradient-to-r from-emerald-950/50 to-slate-900/80 flex items-center justify-between gap-2">
+          <div class="glass-panel rounded-2xl p-2.5 border border-emerald-400/30 bg-gradient-to-r from-emerald-950/50 to-stone-900/80 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-sm shrink-0">
                 📞
@@ -1689,61 +1668,61 @@
                   <span class="text-xs font-black text-white">ALO 171</span>
                   <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">7/24</span>
                 </div>
-                <p class="text-[10px] text-slate-300 truncate">Sigara Bırakma Danışma Hattı</p>
+                <p class="text-[10px] text-stone-300 truncate">Sigara Bırakma Danışma Hattı</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-copy="171" data-label="ALO 171" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+              <button type="button" data-copy="171" data-label="ALO 171" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
                 📋
               </button>
-              <a href="tel:171" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md shadow-emerald-500/25 active:scale-95 transition-all">
+              <a href="tel:171" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs shadow-md shadow-emerald-500/25 active:scale-95 transition-all">
                 Ara
               </a>
             </div>
           </div>
 
           <!-- 2. ALO 115 (YEDAM) -->
-          <div class="glass-panel rounded-2xl p-2.5 border border-[#38bdf8]/30 bg-gradient-to-r from-sky-950/50 to-slate-900/80 flex items-center justify-between gap-2">
+          <div class="glass-panel rounded-2xl p-2.5 border border-amber-400/30 bg-gradient-to-r from-amber-950/50 to-stone-900/80 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-[#38bdf8]/20 border border-[#38bdf8]/30 flex items-center justify-center text-sm shrink-0">
+              <div class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-sm shrink-0">
                 💚
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-black text-white">ALO 115 YEDAM</span>
                 </div>
-                <p class="text-[10px] text-slate-300 truncate">Yeşilay Danışmanlık Merkezi</p>
+                <p class="text-[10px] text-stone-300 truncate">Yeşilay Danışmanlık Merkezi</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-copy="115" data-label="ALO 115 YEDAM" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+              <button type="button" data-copy="115" data-label="ALO 115 YEDAM" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
                 📋
               </button>
-              <a href="tel:115" class="px-2.5 py-1.5 rounded-xl bg-[#38bdf8] hover:brightness-110 text-slate-950 font-extrabold text-xs shadow-md shadow-[#38bdf8]/25 active:scale-95 transition-all">
+              <a href="tel:115" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:brightness-110 text-stone-950 font-extrabold text-xs shadow-md shadow-amber-500/25 active:scale-95 transition-all">
                 Ara
               </a>
             </div>
           </div>
 
           <!-- 3. Mediko (0312 305 15 27) -->
-          <div class="glass-panel rounded-2xl p-2.5 border border-amber-400/30 bg-gradient-to-r from-amber-950/45 to-slate-900/80 flex items-center justify-between gap-2">
+          <div class="glass-panel rounded-2xl p-2.5 border border-orange-400/30 bg-gradient-to-r from-orange-950/45 to-stone-900/80 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-sm shrink-0">
+              <div class="w-8 h-8 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-sm shrink-0">
                 🏥
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-black text-white">Mediko</span>
-                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">0312 305 15 27</span>
+                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300">0312 305 15 27</span>
                 </div>
-                <p class="text-[10px] text-slate-300 truncate">Üniversite Sağlık ve Psikolojik Danışma</p>
+                <p class="text-[10px] text-stone-300 truncate">Üniversite Sağlık ve Psikolojik Danışma</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-copy="03123051527" data-label="Mediko (0312 305 15 27)" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
+              <button type="button" data-copy="03123051527" data-label="Mediko (0312 305 15 27)" class="copy-phone-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs active:scale-90 transition-all" title="Numarayı Kopyala">
                 📋
               </button>
-              <a href="tel:03123051527" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md shadow-amber-500/25 active:scale-95 transition-all">
+              <a href="tel:03123051527" class="px-2.5 py-1.5 rounded-xl bg-orange-400 hover:bg-orange-300 text-stone-950 font-extrabold text-xs shadow-md shadow-orange-500/25 active:scale-95 transition-all">
                 Ara
               </a>
             </div>
@@ -1765,34 +1744,34 @@
     <!-- =========================================================
          GİZLİ YÖNETİCİ GİRİŞ & CANLI KATILIMCI İSTATİSTİK PANELİ
          ========================================================= -->
-    <div id="adminModalOverlay" class="hidden absolute inset-0 z-[80] bg-[#060d18]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center">
-      <div class="w-full max-w-[340px] glass-panel rounded-3xl p-5 border border-[#38bdf8]/35 shadow-2xl space-y-4">
+    <div id="adminModalOverlay" class="hidden absolute inset-0 z-[80] bg-[#090a0f]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center">
+      <div class="w-full max-w-[340px] glass-panel rounded-3xl p-5 border border-amber-400/35 shadow-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-white/10 pb-3">
           <div class="flex items-center gap-2">
             <span class="text-base">🔐</span>
-            <span class="text-xs font-black tracking-wider uppercase text-[#38bdf8]">Proje Yönetici Paneli</span>
+            <span class="text-xs font-black tracking-wider uppercase text-amber-300">Proje Yönetici Paneli</span>
           </div>
-          <button id="closeAdminModalBtn" type="button" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold flex items-center justify-center">
+          <button id="closeAdminModalBtn" type="button" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-stone-300 text-xs font-bold flex items-center justify-center">
             ✕
           </button>
         </div>
 
         <!-- Şifre Giriş Ekranı -->
         <div id="adminLoginSection" class="space-y-3">
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <p class="text-xs text-stone-300 leading-relaxed">
             QR kod üzerinden gelen canlı katılımcı verilerini görüntülemek için yönetici şifresini girin.
           </p>
-          <input id="adminPasswordInput" type="password" inputmode="numeric" placeholder="Yönetici Şifresi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-center text-sm font-mono text-white focus:outline-none focus:border-[#38bdf8]">
+          <input id="adminPasswordInput" type="password" inputmode="numeric" placeholder="Yönetici Şifresi" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900/90 border border-white/15 text-center text-sm font-mono text-white focus:outline-none focus:border-amber-400">
           <p id="adminErrorText" class="hidden text-[11px] font-semibold text-rose-400">Hatalı şifre! Tekrar deneyin.</p>
-          <button id="adminLoginSubmitBtn" type="button" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs text-slate-950 bg-[#38bdf8] hover:brightness-110 active:scale-95 transition-all">
+          <button id="adminLoginSubmitBtn" type="button" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs text-stone-950 bg-amber-400 hover:brightness-110 active:scale-95 transition-all">
             Panele Giriş Yap →
           </button>
         </div>
 
         <!-- Giriş Başarılı: Veritabanı Katılımcı Sayacı -->
         <div id="adminDashboardSection" class="hidden space-y-3.5">
-          <div class="bg-gradient-to-br from-[#38bdf8]/20 to-emerald-500/15 border border-[#38bdf8]/35 rounded-2xl p-4">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Toplam Gelen Katılımcı</div>
+          <div class="bg-gradient-to-br from-amber-500/20 to-emerald-500/15 border border-amber-400/35 rounded-2xl p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-stone-300">Toplam Gelen Katılımcı</div>
             <div id="participantCountDisplay" class="text-4xl font-black text-white font-mono my-1">0</div>
             <div class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
@@ -1802,16 +1781,16 @@
 
           <div class="grid grid-cols-2 gap-2 text-left">
             <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
-              <div class="text-[10px] text-slate-400">Aktif Oturum</div>
-              <div class="text-xs font-extrabold text-[#38bdf8] mt-0.5">Mavi Alan QR</div>
+              <div class="text-[10px] text-stone-400">Aktif Oturum</div>
+              <div class="text-xs font-extrabold text-amber-300 mt-0.5">Farkındalık QR</div>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
-              <div class="text-[10px] text-slate-400">Son Güncelleme</div>
-              <div id="lastVisitTimeDisplay" class="text-xs font-extrabold text-slate-200 mt-0.5">Az önce</div>
+              <div class="text-[10px] text-stone-400">Son Güncelleme</div>
+              <div id="lastVisitTimeDisplay" class="text-xs font-extrabold text-stone-200 mt-0.5">Az önce</div>
             </div>
           </div>
 
-          <button id="adminLogoutBtn" type="button" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs text-slate-300 bg-white/10 hover:bg-white/15 border border-white/10 active:scale-95 transition-all">
+          <button id="adminLogoutBtn" type="button" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs text-stone-300 bg-white/10 hover:bg-white/15 border border-white/10 active:scale-95 transition-all">
             Paneli Kapat
           </button>
         </div>
@@ -1825,7 +1804,7 @@
     import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 🔥 BURAYA FIREBASE AYARLARINI YAPIŞTIR (Firebase Console -> Project Settings)
+    // 🔥 FIREBASE AYARLARI
     // =========================================================================
     const MANUAL_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAAKyxRhj82H95r9u-JYpD741Gcp2bcQtg",
@@ -1837,7 +1816,7 @@
     };
     // =========================================================================
 
-    const ADMIN_PASSCODE = "2941"; // Yönetici giriş şifresi (Sol üst "MAVİ ALAN • CANLI AKIŞ" yazısına 3 kez bas)
+    const ADMIN_PASSCODE = "2941";
     const participantCountDisplay = document.getElementById('participantCountDisplay');
     const lastVisitTimeDisplay = document.getElementById('lastVisitTimeDisplay');
 
@@ -1851,7 +1830,7 @@
         }
 
         if (!firebaseConfig) {
-          console.warn("Firebase ayarları henüz girilmedi. MANUAL_FIREBASE_CONFIG alanını doldurun.");
+          console.warn("Firebase ayarları henüz girilmedi.");
           return;
         }
 
@@ -1869,16 +1848,15 @@
         const user = auth.currentUser;
         if (!user) return;
 
-        // Her katılımcı girişini benzersiz ziyaret kaydı olarak veritabanına ekle
+        // Mevcut koleksiyon yolu korunarak katılımcı kaydı eklenir
         const visitsCol = collection(db, 'artifacts', appId, 'public', 'data', 'mavi_alan_katilimcilar');
         const visitId = `${user.uid}_${Date.now()}`;
         await setDoc(doc(visitsCol, visitId), {
           uid: user.uid,
           enteredAt: new Date().toISOString(),
-          area: 'Mavi Alan'
+          campaign: '0-Saniye-Farkindalik'
         });
 
-        // Yönetici paneli için toplam katılımcı sayısını canlı dinle
         onSnapshot(visitsCol, (snapshot) => {
           const totalVisitors = snapshot.size;
           if (participantCountDisplay) {
@@ -1898,7 +1876,7 @@
 
     initAnalyticsAndAdmin();
 
-    // Gizli Yönetici Tetikleyicisi (Üst sol "MAVİ ALAN • CANLI AKIŞ" yazısına 3 kez hızlıca dokun)
+    // Gizli Yönetici Tetikleyicisi (Üst sol başlığa 3 kez hızlıca dokun)
     const secretAdminTrigger = document.getElementById('secretAdminTrigger');
     const adminModalOverlay = document.getElementById('adminModalOverlay');
     const closeAdminModalBtn = document.getElementById('closeAdminModalBtn');
@@ -2004,7 +1982,7 @@
           track.className = 'h-1.5 rounded-full bg-white/15 overflow-hidden cursor-pointer focus:outline-none';
           const fill = document.createElement('div');
           fill.id = `prog-${i}`;
-          fill.className = 'h-full bg-gradient-to-r from-[#38bdf8] to-[#ff5722] transition-all duration-300';
+          fill.className = 'h-full bg-gradient-to-r from-amber-400 to-[#f97316] transition-all duration-300';
           fill.style.width = i === 0 ? '100%' : '0%';
           track.appendChild(fill);
           track.addEventListener('click', (e) => {
@@ -2017,7 +1995,7 @@
       }
 
       // =========================================================
-      // WEB AUDIO API SES SENTEZLEYİCİ MOTORU (HARİCİ DOSYA YOK)
+      // WEB AUDIO API SES SENTEZLEYİCİ MOTORU
       // =========================================================
       let audioCtx = null;
       let isSoundEnabled = true;
@@ -2152,7 +2130,7 @@
             tryStartBgMusic();
             soundIcon.textContent = '🔊';
             soundLabel.textContent = 'Ses Açık';
-            soundToggleBtn.className = 'flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 hover:bg-[#38bdf8]/25 active:scale-90 transition-all cursor-pointer';
+            soundToggleBtn.className = 'flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35 hover:bg-amber-500/25 active:scale-90 transition-all cursor-pointer';
             playUiTap(680);
             if (currentSlide === 2) startHeartbeatAndEkgLoop();
           } else {
@@ -2162,7 +2140,7 @@
             }
             soundIcon.textContent = '🔇';
             soundLabel.textContent = 'Sessiz';
-            soundToggleBtn.className = 'flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-400 border border-white/15 hover:bg-white/15 active:scale-90 transition-all cursor-pointer';
+            soundToggleBtn.className = 'flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-stone-400 border border-white/15 hover:bg-white/15 active:scale-90 transition-all cursor-pointer';
             stopHeartbeatAndEkgLoop();
           }
         });
@@ -2487,11 +2465,11 @@
 
         if (currentSlide === totalSlides - 1) {
           nextBtn.textContent = 'Tamamla';
-          nextBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-rose-600 to-[#ff5722] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer';
+          nextBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-rose-600 to-[#f97316] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer';
           navHint.textContent = 'Karar senin...';
         } else {
           nextBtn.textContent = 'Devam Et →';
-          nextBtn.className = 'px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#38bdf8] to-[#ff5722] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer';
+          nextBtn.className = 'px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-amber-500 to-[#f97316] shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer';
           navHint.textContent = 'Devam etmek için dokun';
         }
 
@@ -2531,7 +2509,7 @@
         nextSlide();
       });
 
-      // Slayt 1: "Zehri Ciğerine Gönder →" butonu
+      // Slayt 1: "Vücudunda neler oluyor? →" butonu
       const igniteBtn = document.getElementById('igniteBtn');
       if (igniteBtn) {
         igniteBtn.addEventListener('click', (e) => {
@@ -2541,7 +2519,7 @@
         });
       }
 
-      // Slayt 1: Sigara SVG dokunma animasyonu (kor parlama & gerçekçi yoğun duman + yakma sesi)
+      // Slayt 1: Sigara SVG dokunma animasyonu
       const cigaretteTouchZone = document.getElementById('cigaretteTouchZone');
       if (cigaretteTouchZone) {
         cigaretteTouchZone.addEventListener('click', (e) => {
@@ -2556,7 +2534,7 @@
           smokeGroup.classList.add('opacity-100');
           smokeIntensityMultiplier = 2.2;
           emberStatus.textContent = '🔥 Kor alevlendi! Nikotin ve 7.000 kimyasal serbest kaldı!';
-          emberStatus.classList.replace('text-orange-300/90', 'text-rose-400');
+          emberStatus.classList.replace('text-amber-300/90', 'text-rose-400');
 
           setTimeout(() => {
             emberTip.style.transform = 'scale(1)';
@@ -2689,6 +2667,52 @@
         });
       }
 
+      // Dokunmatik Sağa/Sola Kaydırma (Swipe) ve Klavye Ok Tuşları ile Geçiş
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      if (storyContainer) {
+        storyContainer.addEventListener('touchstart', (e) => {
+          if (e.target.closest('input[type="range"]')) return;
+          touchStartX = e.changedTouches[0].screenX;
+          touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        storyContainer.addEventListener('touchend', (e) => {
+          if (e.target.closest('input[type="range"]')) return;
+          const adminOpen = !document.getElementById('adminModalOverlay')?.classList.contains('hidden');
+          const finaleOpen = !document.getElementById('ashFinaleOverlay')?.classList.contains('hidden');
+          if (adminOpen || finaleOpen) return;
+
+          const deltaX = e.changedTouches[0].screenX - touchStartX;
+          const deltaY = e.changedTouches[0].screenY - touchStartY;
+
+          if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+            if (deltaX < 0 && currentSlide < totalSlides - 1) {
+              playUiTap(560);
+              nextSlide();
+            } else if (deltaX > 0 && currentSlide > 0) {
+              playUiTap(440);
+              prevSlide();
+            }
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const adminOpen = !document.getElementById('adminModalOverlay')?.classList.contains('hidden');
+        const finaleOpen = !document.getElementById('ashFinaleOverlay')?.classList.contains('hidden');
+        if (adminOpen || finaleOpen) return;
+
+        if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+          playUiTap(560);
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+          playUiTap(440);
+          prevSlide();
+        }
+      });
+
       // Slayt 8: Destek Sayfası Butonu
       const goSupportBtnSlide8 = document.getElementById('goSupportBtnSlide8');
       if (goSupportBtnSlide8) {
@@ -2698,58 +2722,6 @@
           goToSlide(8);
         });
       }
-
-      // Slayt 8 (Ara Slayt): İlk 5 Dakika Erteleme Sayacı
-      (function () {
-        const sureEl = document.getElementById('ertelemeSayac');
-        const btnEl = document.getElementById('ertelemeBaslatBtn');
-        const adetEl = document.getElementById('ertelemeAdet');
-        if (!sureEl || !btnEl || !adetEl) return;
-
-        let kalanSaniye = 300;
-        let zamanlayici = null;
-        let ertelemeSayisi = 0;
-
-        function formatSure(sn) {
-          const dk = String(Math.floor(sn / 60)).padStart(2, '0');
-          const s = String(sn % 60).padStart(2, '0');
-          return `${dk}:${s}`;
-        }
-
-        btnEl.addEventListener('click', (e) => {
-          e.stopPropagation();
-          playUiTap(620);
-
-          if (zamanlayici) {
-            clearInterval(zamanlayici);
-            zamanlayici = null;
-            btnEl.textContent = 'Devam Et';
-            return;
-          }
-
-          if (kalanSaniye === 300) {
-            ertelemeSayisi += 1;
-            adetEl.textContent = String(ertelemeSayisi);
-            showToast('5 dakikalık erteleme başlatıldı ⏱️');
-          }
-          btnEl.textContent = 'Duraklat';
-
-          zamanlayici = setInterval(() => {
-            if (kalanSaniye > 0) {
-              kalanSaniye -= 1;
-              sureEl.textContent = formatSure(kalanSaniye);
-            } else {
-              clearInterval(zamanlayici);
-              zamanlayici = null;
-              kalanSaniye = 300;
-              sureEl.textContent = formatSure(kalanSaniye);
-              btnEl.textContent = '5 Dk Ertele';
-              playUiTap(820);
-              showToast('Tebrikler! 5 dakikalık krizi erteledin 💚');
-            }
-          }, 1000);
-        });
-      })();
 
       // Slayt 9: Numara Kopyalama & İğneleyici Final Butonu
       document.querySelectorAll('.copy-phone-btn').forEach((btn) => {
@@ -2870,7 +2842,7 @@
             flake.style.width = `${size}px`;
             flake.style.height = `${size * 0.7}px`;
             flake.style.borderRadius = '2px';
-            flake.style.background = Math.random() > 0.3 ? 'rgba(148, 163, 184, 0.55)' : 'rgba(255, 87, 34, 0.75)';
+            flake.style.background = Math.random() > 0.3 ? 'rgba(168, 162, 158, 0.55)' : 'rgba(249, 115, 22, 0.75)';
             flake.style.animation = `ashParticleDrop ${2.3 + Math.random() * 2.1}s linear ${Math.random() * 1.1}s infinite`;
             particlesLayer.appendChild(flake);
           }
@@ -2912,10 +2884,10 @@
       }
 
       function shareExperience() {
-        const shareText = 'Mavi alandasın. İşte şu an bir sigara yaktın ve bedeninde neler oldu? İnteraktif deneyimi incele:';
+        const shareText = 'İşte şu an bir sigara yaktın ve vücudunda neler oldu? İnteraktif farkındalık deneyimini incele:';
         if (navigator.share) {
           navigator.share({
-            title: 'Mavi Alan — Tütün Farkındalık Deneyimi',
+            title: '0. Saniye — Tütün Farkındalık Deneyimi',
             text: shareText,
             url: window.location.href
           }).catch(() => {});
@@ -2971,17 +2943,17 @@
         draw() {
           if (this.isEmber) {
             ctx.beginPath();
-            ctx.fillStyle = `rgba(255, 110, 48, ${this.alpha})`;
+            ctx.fillStyle = `rgba(249, 115, 22, ${this.alpha})`;
             ctx.shadowBlur = 8;
-            ctx.shadowColor = '#ff5722';
+            ctx.shadowColor = '#f97316';
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
             ctx.shadowBlur = 0;
           } else {
             const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
-            grad.addColorStop(0, `rgba(226, 232, 240, ${this.alpha * 1.15})`);
-            grad.addColorStop(0.55, `rgba(148, 163, 184, ${this.alpha * 0.55})`);
-            grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
+            grad.addColorStop(0, `rgba(231, 229, 228, ${this.alpha * 1.15})`);
+            grad.addColorStop(0.55, `rgba(168, 162, 158, ${this.alpha * 0.55})`);
+            grad.addColorStop(1, 'rgba(168, 162, 158, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
