@@ -121,10 +121,11 @@
     }
 
     /* Slayt Görünürlük & Tıklama İzolasyonu */
+    /* Yazı boyutu çubuğuna yer açmak için üst boşluk 98px olarak ayarlandı */
     .slide {
       position: absolute;
       inset: 0;
-      padding: 68px 20px 84px 20px;
+      padding: 98px 20px 84px 20px;
       display: none;
       flex-direction: column;
       justify-content: space-between;
@@ -542,6 +543,226 @@
     .ember-dying {
       animation: emberDieOut 1.8s ease-out forwards;
     }
+
+    /* =========================================================
+       3 AŞAMALI YAZI BOYUTU KONTROLÜ (A / A+ / A++)
+       Üst/alt sabit barlar ölçeklenmez; yalnızca slayt ve pencere metinleri büyür.
+       ========================================================= */
+    .font-size-btn {
+      color: #57534e;
+      background-color: transparent;
+    }
+    .font-size-btn:hover {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: #92400e;
+    }
+    .font-size-btn.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+    }
+
+    /* Aşama 2: Büyük (A+) */
+    html[data-font-size="md"] .slide .text-\[9px\],
+    html[data-font-size="md"] #ashFinaleOverlay .text-\[9px\],
+    html[data-font-size="md"] #adminModalOverlay .text-\[9px\] { font-size: 10.5px; line-height: 1.32; }
+
+    html[data-font-size="md"] .slide .text-\[10px\],
+    html[data-font-size="md"] #ashFinaleOverlay .text-\[10px\],
+    html[data-font-size="md"] #adminModalOverlay .text-\[10px\] { font-size: 11.5px; line-height: 1.35; }
+
+    html[data-font-size="md"] .slide .text-\[11px\],
+    html[data-font-size="md"] #ashFinaleOverlay .text-\[11px\],
+    html[data-font-size="md"] #adminModalOverlay .text-\[11px\] { font-size: 12.5px; line-height: 1.38; }
+
+    html[data-font-size="md"] .slide .text-xs,
+    html[data-font-size="md"] #ashFinaleOverlay .text-xs,
+    html[data-font-size="md"] #adminModalOverlay .text-xs { font-size: 13.5px; line-height: 1.42; }
+
+    html[data-font-size="md"] .slide .text-sm,
+    html[data-font-size="md"] #ashFinaleOverlay .text-sm,
+    html[data-font-size="md"] #adminModalOverlay .text-sm { font-size: 15.5px; line-height: 1.42; }
+
+    html[data-font-size="md"] .slide .text-base,
+    html[data-font-size="md"] #ashFinaleOverlay .text-base,
+    html[data-font-size="md"] #adminModalOverlay .text-base { font-size: 17.5px; line-height: 1.42; }
+
+    html[data-font-size="md"] .slide .text-lg,
+    html[data-font-size="md"] #ashFinaleOverlay .text-lg,
+    html[data-font-size="md"] #adminModalOverlay .text-lg { font-size: 19.5px; line-height: 1.32; }
+
+    html[data-font-size="md"] .slide .text-xl,
+    html[data-font-size="md"] #ashFinaleOverlay .text-xl,
+    html[data-font-size="md"] #adminModalOverlay .text-xl { font-size: 21.5px; line-height: 1.26; }
+
+    html[data-font-size="md"] .slide .text-2xl,
+    html[data-font-size="md"] #ashFinaleOverlay .text-2xl,
+    html[data-font-size="md"] #adminModalOverlay .text-2xl { font-size: 26px; line-height: 1.2; }
+
+    html[data-font-size="md"] .slide .text-3xl,
+    html[data-font-size="md"] #ashFinaleOverlay .text-3xl,
+    html[data-font-size="md"] #adminModalOverlay .text-3xl { font-size: 32px; line-height: 1.15; }
+
+    html[data-font-size="md"] .slide .text-4xl,
+    html[data-font-size="md"] #ashFinaleOverlay .text-4xl,
+    html[data-font-size="md"] #adminModalOverlay .text-4xl { font-size: 38px; line-height: 1.08; }
+
+    @media (min-width: 640px) {
+      html[data-font-size="md"] .slide .sm\:text-sm,
+      html[data-font-size="md"] #ashFinaleOverlay .sm\:text-sm { font-size: 15.5px; line-height: 1.44; }
+      html[data-font-size="md"] .slide .sm\:text-2xl,
+      html[data-font-size="md"] #ashFinaleOverlay .sm\:text-2xl { font-size: 26px; line-height: 1.2; }
+      html[data-font-size="md"] .slide .sm\:text-3xl,
+      html[data-font-size="md"] #ashFinaleOverlay .sm\:text-3xl { font-size: 32px; line-height: 1.15; }
+      html[data-font-size="md"] .slide .sm\:text-\[26px\] { font-size: 28px; line-height: 1.2; }
+      html[data-font-size="md"] .slide .sm\:text-\[28px\] { font-size: 30px; line-height: 1.18; }
+      html[data-font-size="md"] .slide .sm\:text-\[32px\] { font-size: 34px; line-height: 1.14; }
+    }
+
+    /* Aşama 2 (A+) taşma ve sıkışma önleyici düzenlemeler */
+    html[data-font-size="md"] #xray3dStage { height: 405px; }
+    html[data-font-size="md"] #xrayTag-0,
+    html[data-font-size="md"] #xrayTag-1,
+    html[data-font-size="md"] #xrayTag-4,
+    html[data-font-size="md"] #xrayTag-5 { max-width: min(146px, 46%); }
+    html[data-font-size="md"] #xrayTag-2,
+    html[data-font-size="md"] #xrayTag-3 { max-width: min(132px, 43%); }
+    html[data-font-size="md"] #xrayTag-4,
+    html[data-font-size="md"] #xrayTag-5 { bottom: 38px; }
+    html[data-font-size="md"] #xrayTapHint { max-width: 94%; white-space: normal; text-align: center; line-height: 1.25; }
+    html[data-font-size="md"] .slide .flip-card { height: 112px; }
+    html[data-font-size="md"] .slide .flip-front,
+    html[data-font-size="md"] .slide .flip-back { overflow-y: auto; scrollbar-width: none; }
+    html[data-font-size="md"] #yearlyHours,
+    html[data-font-size="md"] #yearlyTar { font-size: 19px; letter-spacing: -0.02em; }
+    html[data-font-size="md"] .slide p.truncate,
+    html[data-font-size="md"] #finaleWaitingBody p.truncate { white-space: normal; overflow: visible; text-overflow: unset; line-height: 1.3; }
+    html[data-font-size="md"] .slide .min-w-0 > .flex.items-center.gap-1\.5,
+    html[data-font-size="md"] #finaleWaitingBody .min-w-0 > .flex.items-center.gap-1\.5 { flex-wrap: wrap; row-gap: 2px; }
+
+    /* Aşama 3: Çok Büyük (A++) */
+    html[data-font-size="lg"] .slide .text-\[9px\],
+    html[data-font-size="lg"] #ashFinaleOverlay .text-\[9px\],
+    html[data-font-size="lg"] #adminModalOverlay .text-\[9px\] { font-size: 12px; line-height: 1.34; }
+
+    html[data-font-size="lg"] .slide .text-\[10px\],
+    html[data-font-size="lg"] #ashFinaleOverlay .text-\[10px\],
+    html[data-font-size="lg"] #adminModalOverlay .text-\[10px\] { font-size: 13px; line-height: 1.36; }
+
+    html[data-font-size="lg"] .slide .text-\[11px\],
+    html[data-font-size="lg"] #ashFinaleOverlay .text-\[11px\],
+    html[data-font-size="lg"] #adminModalOverlay .text-\[11px\] { font-size: 14px; line-height: 1.4; }
+
+    html[data-font-size="lg"] .slide .text-xs,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-xs,
+    html[data-font-size="lg"] #adminModalOverlay .text-xs { font-size: 15px; line-height: 1.44; }
+
+    html[data-font-size="lg"] .slide .text-sm,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-sm,
+    html[data-font-size="lg"] #adminModalOverlay .text-sm { font-size: 17px; line-height: 1.45; }
+
+    html[data-font-size="lg"] .slide .text-base,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-base,
+    html[data-font-size="lg"] #adminModalOverlay .text-base { font-size: 19px; line-height: 1.42; }
+
+    html[data-font-size="lg"] .slide .text-lg,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-lg,
+    html[data-font-size="lg"] #adminModalOverlay .text-lg { font-size: 21px; line-height: 1.34; }
+
+    html[data-font-size="lg"] .slide .text-xl,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-xl,
+    html[data-font-size="lg"] #adminModalOverlay .text-xl { font-size: 23px; line-height: 1.28; }
+
+    html[data-font-size="lg"] .slide .text-2xl,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-2xl,
+    html[data-font-size="lg"] #adminModalOverlay .text-2xl { font-size: 28px; line-height: 1.22; }
+
+    html[data-font-size="lg"] .slide .text-3xl,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-3xl,
+    html[data-font-size="lg"] #adminModalOverlay .text-3xl { font-size: 34px; line-height: 1.16; }
+
+    html[data-font-size="lg"] .slide .text-4xl,
+    html[data-font-size="lg"] #ashFinaleOverlay .text-4xl,
+    html[data-font-size="lg"] #adminModalOverlay .text-4xl { font-size: 40px; line-height: 1.08; }
+
+    @media (min-width: 640px) {
+      html[data-font-size="lg"] .slide .sm\:text-sm,
+      html[data-font-size="lg"] #ashFinaleOverlay .sm\:text-sm { font-size: 17px; line-height: 1.46; }
+      html[data-font-size="lg"] .slide .sm\:text-2xl,
+      html[data-font-size="lg"] #ashFinaleOverlay .sm\:text-2xl { font-size: 28px; line-height: 1.22; }
+      html[data-font-size="lg"] .slide .sm\:text-3xl,
+      html[data-font-size="lg"] #ashFinaleOverlay .sm\:text-3xl { font-size: 34px; line-height: 1.16; }
+      html[data-font-size="lg"] .slide .sm\:text-\[26px\] { font-size: 30px; line-height: 1.2; }
+      html[data-font-size="lg"] .slide .sm\:text-\[28px\] { font-size: 32px; line-height: 1.18; }
+      html[data-font-size="lg"] .slide .sm\:text-\[32px\] { font-size: 36px; line-height: 1.14; }
+    }
+
+    /* Aşama 3 (A++) taşma ve sıkışma önleyici düzenlemeler */
+    html[data-font-size="lg"] #xray3dStage { height: 470px; }
+    html[data-font-size="lg"] #xrayTag-0,
+    html[data-font-size="lg"] #xrayTag-1,
+    html[data-font-size="lg"] #xrayTag-4,
+    html[data-font-size="lg"] #xrayTag-5 { max-width: min(158px, 46%); }
+    html[data-font-size="lg"] #xrayTag-2,
+    html[data-font-size="lg"] #xrayTag-3 { max-width: min(140px, 44%); top: 47%; }
+    html[data-font-size="lg"] #xrayTag-4,
+    html[data-font-size="lg"] #xrayTag-5 { bottom: 52px; }
+    html[data-font-size="lg"] #xrayTapHint { max-width: 94%; white-space: normal; text-align: center; line-height: 1.25; }
+    html[data-font-size="lg"] .slide .flip-card { height: 136px; }
+    html[data-font-size="lg"] .slide .flip-front,
+    html[data-font-size="lg"] .slide .flip-back { overflow-y: auto; scrollbar-width: none; }
+    html[data-font-size="lg"] #yearlyHours,
+    html[data-font-size="lg"] #yearlyTar { font-size: 19.5px; letter-spacing: -0.025em; }
+    html[data-font-size="lg"] .slide p.truncate,
+    html[data-font-size="lg"] #finaleWaitingBody p.truncate { white-space: normal; overflow: visible; text-overflow: unset; line-height: 1.32; }
+    html[data-font-size="lg"] .slide .min-w-0 > .flex.items-center.gap-1\.5,
+    html[data-font-size="lg"] #finaleWaitingBody .min-w-0 > .flex.items-center.gap-1\.5 { flex-wrap: wrap; row-gap: 2px; }
+
+    /* Ortak koruyucu hizalama kuralları */
+    html[data-font-size="md"] .flip-front > div:first-child > span:last-child,
+    html[data-font-size="lg"] .flip-front > div:first-child > span:last-child,
+    html[data-font-size="md"] #revealAllXrayBtn,
+    html[data-font-size="lg"] #revealAllXrayBtn,
+    html[data-font-size="md"] #revealedCountBadge,
+    html[data-font-size="lg"] #revealedCountBadge {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    html[data-font-size="md"] #cigCountDisplay,
+    html[data-font-size="lg"] #cigCountDisplay { white-space: nowrap; }
+    html[data-font-size="md"] [data-slide="5"] .px-3.py-1.rounded-xl,
+    html[data-font-size="lg"] [data-slide="5"] .px-3.py-1.rounded-xl { flex-shrink: 0; white-space: nowrap; }
+
+    html[data-font-size="md"] #ashFinaleOverlay,
+    html[data-font-size="lg"] #ashFinaleOverlay {
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    html[data-font-size="md"] #ashFinaleOverlay::-webkit-scrollbar,
+    html[data-font-size="lg"] #ashFinaleOverlay::-webkit-scrollbar {
+      display: none;
+    }
+
+    html[data-font-size="md"] #bpmCounter,
+    html[data-font-size="lg"] #bpmCounter { letter-spacing: -0.04em; }
+
+    /* Yazı büyüdüğünde X-Ray kartı alt çubuğu dar telefonlarda taşmasın */
+    html[data-font-size="lg"] [data-slide="3"] .glass-panel.rounded-2xl {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Kaydırma kolaylığı için modal iç alanı taşmaya karşı korumalı */
+    #adminModalOverlay > div {
+      max-height: 92%;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    #adminModalOverlay > div::-webkit-scrollbar {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -556,14 +777,14 @@
     <!-- Arka Plan Duman & Kor Parçacıkları -->
     <canvas id="smokeCanvas"></canvas>
 
-    <!-- Üst Hikaye İlerleme Çubukları & Rozet -->
-    <header class="absolute top-0 left-0 right-0 z-40 pt-3 px-4 pb-2 bg-gradient-to-b from-[#fcfbf8] via-[#fcfbf8]/90 to-transparent">
-      <div class="grid grid-cols-9 gap-1.5 mb-2.5" id="progressContainer">
+    <!-- Üst Hikaye İlerleme Çubukları, Rozet & 3 Aşamalı Yazı Boyutu Ayarı -->
+    <header class="absolute top-0 left-0 right-0 z-40 pt-2.5 px-4 pb-1.5 bg-gradient-to-b from-[#fcfbf8] via-[#fcfbf8]/95 to-transparent">
+      <div class="grid grid-cols-9 gap-1.5 mb-2" id="progressContainer">
         <!-- JS ile 9 adet tıklanabilir segment oluşturulacak -->
       </div>
       <div class="flex items-center justify-between text-xs pointer-events-none">
         <!-- Gizli Yönetici Tetikleyicisi: "0. SANİYE • FARKINDALIK" yazısına 3 kez hızlıca dokun -->
-        <div id="secretAdminTrigger" class="flex items-center gap-2 pointer-events-auto cursor-default py-1 pr-2">
+        <div id="secretAdminTrigger" class="flex items-center gap-2 pointer-events-auto cursor-default py-0.5 pr-2">
           <span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-500 animate-ping"></span>
           <span class="font-bold tracking-wider uppercase text-amber-800 text-[11px]">0. SANİYE • FARKINDALIK</span>
         </div>
@@ -573,6 +794,15 @@
             <span id="soundLabel">Ses Açık</span>
           </button>
           <span id="slideCounter" class="text-stone-700 font-semibold text-[11px] bg-stone-200/75 px-2.5 py-0.5 rounded-full border border-stone-300/80">1 / 9</span>
+        </div>
+      </div>
+      <!-- 3 Aşamalı Yazı Boyutu Ayarlama Kontrolü -->
+      <div class="flex items-center justify-end mt-1.5 pointer-events-none">
+        <div id="fontSizeControl" class="pointer-events-auto inline-flex items-center gap-0.5 p-0.5 pl-2.5 rounded-full bg-white/90 border border-amber-500/30 shadow-sm backdrop-blur-sm" role="group" aria-label="Yazı boyutu ayarı">
+          <span class="text-[10px] font-semibold text-stone-500 pr-1 select-none">Yazı:</span>
+          <button type="button" data-font-btn="sm" title="Normal yazı boyutu" aria-label="Normal yazı boyutu" aria-pressed="true" class="font-size-btn active min-w-[30px] h-[24px] px-2 rounded-full text-[11px] font-extrabold leading-none flex items-center justify-center transition-all cursor-pointer">A</button>
+          <button type="button" data-font-btn="md" title="Büyük yazı boyutu" aria-label="Büyük yazı boyutu" aria-pressed="false" class="font-size-btn min-w-[34px] h-[24px] px-2 rounded-full text-[12px] font-extrabold leading-none flex items-center justify-center transition-all cursor-pointer">A+</button>
+          <button type="button" data-font-btn="lg" title="Çok büyük yazı boyutu" aria-label="Çok büyük yazı boyutu" aria-pressed="false" class="font-size-btn min-w-[40px] h-[24px] px-2 rounded-full text-[12px] font-black leading-none flex items-center justify-center transition-all cursor-pointer">A++</button>
         </div>
       </div>
     </header>
@@ -1548,16 +1778,16 @@
       <div class="space-y-2 my-1">
         <!-- 1. ALO 171 -->
         <div class="glass-panel rounded-2xl p-2.5 border border-emerald-500/35 bg-gradient-to-r from-emerald-50/90 to-white flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
             <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-base shrink-0 float-soft">
               📞
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-sm font-black text-stone-900">ALO 171</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800">7/24</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                <span class="text-sm font-black text-stone-900 leading-tight">ALO 171</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 whitespace-nowrap">7/24</span>
               </div>
-              <p class="text-[11px] text-stone-600 truncate">T.C. Sağlık Bakanlığı Sigara Bırakma Danışma Hattı</p>
+              <p class="text-[11px] text-stone-600 leading-snug mt-0.5 whitespace-normal break-words">T.C. Sağlık Bakanlığı Sigara Bırakma Danışma Hattı</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1572,16 +1802,16 @@
         
         <!-- 3. Mediko (0312 305 15 27) -->
         <div class="glass-panel rounded-2xl p-2.5 border border-orange-500/35 bg-gradient-to-r from-orange-50/90 to-white flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
             <div class="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-base shrink-0 float-soft" style="animation-delay: 0.8s">
               🏥
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-sm font-black text-stone-900">Sıhhiye Sağlık Merkezi</span>
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-800">0312 305 15 27</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                <span class="text-sm font-black text-stone-900 leading-tight">Sıhhiye Sağlık Merkezi</span>
+                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-800 whitespace-nowrap">0312 305 15 27</span>
               </div>
-              <p class="text-[11px] text-stone-600 truncate">Sağlık ve Psikolojik Danışma</p>
+              <p class="text-[11px] text-stone-600 leading-snug mt-0.5 whitespace-normal break-words">Sağlık ve Psikolojik Danışma</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1731,16 +1961,16 @@
         <div class="w-full space-y-2 text-left">
           <!-- 1. ALO 171 -->
           <div class="glass-panel rounded-2xl p-2.5 border border-emerald-500/35 bg-gradient-to-r from-emerald-50/90 to-white flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
               <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-sm shrink-0">
                 📞
               </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-black text-stone-900">ALO 171</span>
-                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800">7/24</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span class="text-xs font-black text-stone-900 leading-tight">ALO 171</span>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-800 whitespace-nowrap">7/24</span>
                 </div>
-                <p class="text-[10px] text-stone-600 truncate">T.C. Sağlık Bakanlığı Sigara Bırakma Danışma Hattı</p>
+                <p class="text-[10px] text-stone-600 leading-snug mt-0.5 whitespace-normal break-words">T.C. Sağlık Bakanlığı Sigara Bırakma Danışma Hattı</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1758,16 +1988,16 @@
 
          <!-- 3. Mediko (0312 305 15 27) -->
           <div class="glass-panel rounded-2xl p-2.5 border border-orange-500/35 bg-gradient-to-r from-orange-50/90 to-white flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
               <div class="w-8 h-8 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-sm shrink-0">
                 🏥
               </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-black text-stone-900">Sıhhiye Sağlık Merkezi</span>
-                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-800">0312 305 15 27</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span class="text-xs font-black text-stone-900 leading-tight">Sıhhiye Sağlık Merkezi</span>
+                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-800 whitespace-nowrap">0312 305 15 27</span>
                 </div>
-                <p class="text-[10px] text-stone-600 truncate">Sağlık ve Psikolojik Danışma</p>
+                <p class="text-[10px] text-stone-600 leading-snug mt-0.5 whitespace-normal break-words">Sağlık ve Psikolojik Danışma</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -2023,6 +2253,62 @@
       let heartbeatAudioInterval = null;
       let revealedChemicals = 0;
       let smokeIntensityMultiplier = 1;
+
+      // =========================================================
+      // 3 AŞAMALI YAZI BOYUTU KONTROLÜ (Normal / Büyük / Çok Büyük)
+      // =========================================================
+      const fontSizeButtons = Array.from(document.querySelectorAll('[data-font-btn]'));
+      const FONT_SIZE_LABELS = {
+        sm: 'Normal',
+        md: 'Büyük',
+        lg: 'Çok Büyük'
+      };
+      const FONT_SIZE_TONES = {
+        sm: 480,
+        md: 560,
+        lg: 640
+      };
+
+      function applyFontSize(size, notify = false) {
+        const validSize = Object.prototype.hasOwnProperty.call(FONT_SIZE_LABELS, size) ? size : 'sm';
+        document.documentElement.setAttribute('data-font-size', validSize);
+
+        fontSizeButtons.forEach((btn) => {
+          const isActive = btn.getAttribute('data-font-btn') === validSize;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+
+        // Seçimi tarayıcıda güvenli şekilde sakla (kısıtlı ortamlarda hata vermez)
+        try {
+          localStorage.setItem('zeroSecondFontSize', validSize);
+        } catch (err) {}
+
+        if (notify) {
+          playUiTap(FONT_SIZE_TONES[validSize]);
+          showToast(`Yazı boyutu: ${FONT_SIZE_LABELS[validSize]}`);
+        }
+      }
+
+      fontSizeButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetSize = btn.getAttribute('data-font-btn');
+          applyFontSize(targetSize, true);
+        });
+      });
+
+      // Kayıtlı tercih varsa başlangıçta sessizce uygula
+      try {
+        const savedFontSize = localStorage.getItem('zeroSecondFontSize');
+        if (savedFontSize && Object.prototype.hasOwnProperty.call(FONT_SIZE_LABELS, savedFontSize)) {
+          applyFontSize(savedFontSize, false);
+        } else {
+          applyFontSize('sm', false);
+        }
+      } catch (err) {
+        applyFontSize('sm', false);
+      }
 
       // Üst İlerleme Çubuğu Segmentlerini Oluştur (Açık Tema Uyumlu)
       if (progressContainer) {
